@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+  /* Color Scheme Meta */
+  color-scheme: light dark;
+
+  /* Accent Palette (4 Core Colors) */
+  --color-accent-primary:   hsl(175, 84%, 32%); /* Teal / Emerald Green - Main brand & CTAs */
+  --color-accent-hover:     hsl(175, 77%, 26%); /* Darker Green - Hover & active states */
+  --color-accent-light:     hsl(167, 85%, 89%); /* Soft Green - Badges, active nav, highlights */
+  --color-accent-border:    hsl(168, 84%, 78%); /* Light Green - Borders & subtle focus rings */
+
+  /* Surface & Backgrounds */
+  --bg-main:                #ffffff; /* Main page background */
+  --bg-surface:             #f8fafc; /* Card, modal, or container surface */
+  --bg-elevated:            #f1f5f9; /* Inputs, dropdowns, hovered items */
+
+  /* Text & Content */
+  --text-primary:           #0f172a; /* Main body text & headers */
+  --text-secondary:         #475569; /* Subtitles, muted text, icons */
+  --text-on-accent:         #ffffff; /* Text rendered directly on top of accent-primary */
+
+  /* Utility / Borders */
+  --border-subtle:          #e2e8f0; /* Soft dividers & card outlines */
+  --border-strong:          #cbd5e1; /* Input borders, active outlines */
+  
+  /* Shadows */
+  --shadow-sm:              0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md:              0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Dark Mode (Prefers Color Scheme / Class Toggle) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Accent Palette (Dark Mode Counterpart - Adjusted for contrast) */
+    --color-accent-primary: #14b8a6; /* Brighter Green for high contrast on dark bg */
+    --color-accent-hover:   #2dd4bf; /* Lighter Green - Vibrant hover state */
+    --color-accent-light:   #132e2b; /* Deep Muted Green - Subtle highlights & badges */
+    --color-accent-border:  #115e59; /* Mid Green - Borders & outlines */
+
+    /* Surface & Backgrounds */
+    --bg-main:              #0f172a; /* Main page background */
+    --bg-surface:           #1e293b; /* Card & modal surface */
+    --bg-elevated:          #334155; /* Inputs & dropdowns */
+
+    /* Text & Content */
+    --text-primary:         #f8fafc; /* Main body text & headers */
+    --text-secondary:       #94a3b8; /* Subtitles & muted text */
+    --text-on-accent:       #0f172a; /* Dark text for bright accent background */
+
+    /* Utility / Borders */
+    --border-subtle:        #334155;
+    --border-strong:        #475569;
+
+    /* Shadows */
+    --shadow-sm:            0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md:            0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Optional: Override using a JS class (e.g., ) */
+[data-theme="dark"],
+.dark {
+  --color-accent-primary: #14b8a6;
+  --color-accent-hover:   #2dd4bf;
+  --color-accent-light:   #132e2b;
+  --color-accent-border:  #115e59;
+
+  --bg-main:              #0f172a;
+  --bg-surface:           #1e293b;
+  --bg-elevated:          #334155;
+
+  --text-primary:         #f8fafc;
+  --text-secondary:       #94a3b8;
+  --text-on-accent:       #0f172a;
+
+  --border-subtle:        #334155;
+  --border-strong:        #475569;
+}

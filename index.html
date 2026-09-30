@@ -5,32 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rey Resume</title>
     <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 </head>
 <body>
-    <!-- Header -->
-     <header>
-        <div class="author">
-            <div class="name">Rey Francisco</div>
-            <span>Never Stop Learning</span>
-        </div>
-
-        <ul class="navigations">
-            <li>intro</li>
-            <li>feature</li>
-            <li>project</li>
-            <li>experience</li>
-            <li>contact</li>
-        </ul>
-
-        <div class="nav-footer">
-            <ul class="social-links">
-                <li>lk</li>
-                <li>git</li>
-                <li>tel</li>
-                <li>What</li>
+    
+    <div class="page-layout">
+        
+        <!-- Header -->
+         <header>
+            <div class="author">
+                <div class="name">Rey Francisco</div>
+                <span>Never Stop Learning</span>
+            </div>
+    
+            <ul class="navigations">
+                <li><i data-lucide="house"> <a href="#"> intro </a> </i>intro</li>
+                <li><i data-lucide="star"> <a href="#"> featured </a> </i>feature</li>
+                <li><i data-lucide="folder"> <a href="#"> experience </a> </i>project</li>
+                <li><i data-lucide="building"> <a href="#"> projects </a> </i>experience</li>
+                <li><i data-lucide="mail"> <a href="#"> contacts </a> </i>contact</li>
             </ul>
-        </div>
-     </header>
+    
+            <div class="nav-footer">
+                <ul class="social-links">
+                    <li><i data-lucide="house"></i></li>
+                    <li><i data-lucide="house"></i></li>
+                    <li><i data-lucide="house"></i></li>
+                    <li><i data-lucide="house"></i></li>
+                </ul>
+                <span>Available for freelance, fulltime, profesional services</span>
+                <span>franciscorey702@gmail.com</span>
+                <span>Craft with Love with Rey</span>
+            </div>
+         </header>
 
     <!-- Intro Section -->
      <div class="intro-container">
@@ -42,12 +51,27 @@
         </div>
      </div>
 
+
+
     <!-- Feature section -->
+     <div class="featured-container">
+        <div class="project-1"></div>
+        <div class="project-1"></div>
+        <div class="project-1"></div>
+     </div>
+
+
 
     <!-- Project section -->
 
     <!-- experience section -->
 
     <!-- Contact section -->
+     </div>
 </body>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+        // Processes all data-lucide targets on the page into vectors
+        lucide.createIcons();
+    </script>
 </html>
