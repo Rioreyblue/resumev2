@@ -24,7 +24,6 @@ main{
     overflow-y: auto;
     padding-left: 20rem;
     padding-right: 20rem;
-
 }
 
 header{
@@ -134,14 +133,41 @@ span{
     padding-top: .2rem;
 }
 
+
+
+/* intro */
 .intro-container{
-    /* justify-content: center; */
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     height: 100vh;
-
 }
+.intro-container img{
+    height: 300px;
+    width: 300px;
+}
+.intro-container .right-section {
+    height: auto;
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.intro-container .right-section .greet{
+    font-size: 1.5rem;
+}
+.intro-container .right-section .quotes{
+    font-size: 3rem;
+    font-weight: bold;
+    line-height: 4rem;
+}
+.intro-container .right-section .intro-btn button{
+    padding: 14px 24px;
+}
+
+
+
+/* featured */
 .featured-container{
     height: 100vh;
 }
