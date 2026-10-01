@@ -77,12 +77,16 @@ header .navigations {
 header .navigations li{
     list-style: none;
     display: flex;
+    align-items: center;
     gap: .6rem;
 }
-header .navigations li .data-lucide{
-    height: 8px;
-    width: 8px;
+header .navigations li svg{
+    height: 1.1rem;
+    width: 1.1rem;
     display: inline-block;
+    align-items: center;
+    justify-content: center;
+    /* stroke-width: 1.6px; */
 }
 header .navigations li a{
     text-decoration: none;
@@ -115,7 +119,7 @@ span{
 }
 .nav-footer .description{
     border-bottom: solid .5px #ccc;
-    /* padding-bottom: 1em; */
+    padding-bottom: .8rem;
 }
 .nav-footer span{
     font-size: .9rem;
@@ -125,6 +129,9 @@ span{
 .nav-footer .highlight{
     color:rgb(0,51,26);
     font-weight: 700;
+}
+.nav-footer .credits{
+    padding-top: .2rem;
 }
 
 .intro-container{
