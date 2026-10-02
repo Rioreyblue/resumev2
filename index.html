@@ -8,19 +8,20 @@
     <link rel="stylesheet" href="style/responsive.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
     
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i data-lucide="menu"></i>
+    </button>
+    <div class="nav-overlay"></div>
     <div class="page-layout">
         
         <!-- Header -->
          <header>
 
-            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-                <i data-lucide="menu"></i>
-            </button>
-            <div class="nav-overlay"></div>
 
             <div class="author">
                 <div class="name">Rey Francisco</div>
@@ -86,7 +87,7 @@
                 <h1>Notable Projects</h3>
                 <p>a quick looks at what I do best</p>
                 </div>
-                
+
                 <div class="featured-1">
                     <div class="right-section">
                         <div class="img"></div>
@@ -127,9 +128,4 @@
 
      </div>
 </body>
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-    <script>
-        // Processes all data-lucide targets on the page into vectors
-        lucide.createIcons();
-    </script>
 </html>
