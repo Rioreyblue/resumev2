@@ -196,11 +196,6 @@ span{
     background-color: green;
     border: solid .5px #ccc
 }
-/* .featured-container .featured-1 .right-section, 
-.featured-container .featured-1 .left-section {
-    flex: 1;
-    min-width: 0;
-} */
 .featured-container .featured-1 .right-section{
     width: 100%;
     max-width: 500px;
