@@ -1,0 +1,196 @@
+@import '/style.css';
+@import '/constants.css';
+
+
+@media (max-width: 1024px) {
+    .page-layout {
+        grid-template-columns: 1fr;      /* ⭐ stack */
+        height: auto;
+        min-height: 100vh;
+    }
+
+    body {
+        overflow: auto;                  /* let body scroll, not just main */
+    }
+
+    header {
+        border-right: none;
+        border-bottom: solid .5px #ccc;
+        padding: 1.5rem;
+        flex-direction: row;
+        align-items: center;
+        /* justify-content: center;   */
+        gap: 1.5rem;
+        
+    }
+    header .author{
+        border-bottom: none;
+        /* justify-content: flex-start; */
+    }
+      header .theme-tooltip {
+        position: absolute;
+        right: 5vw;
+        top: 2.5%;
+    }
+    header .author,
+    header .author .name, 
+    header .theme-tooltip,
+    header .navigations
+    {
+
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+header .title, header .nav-footer,
+header .navigations li svg
+    {
+        display: none;
+    }
+header .navigations{
+    /* justify-content: center; */
+    margin-left: 14rem;
+}
+header .navigations li{
+    gap: 2rem;
+}
+  
+
+    /* nav becomes a horizontal row */
+    header .navigations {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    header .nav-footer {
+        margin-top: 1rem;                 /* no more auto push */
+    }
+
+    main {
+        padding-left: 0;
+        padding-right: 0;
+        overflow-y: visible;
+    }
+
+    .intro-container {
+        height: auto;
+        padding: 4rem 0;
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .featured-container {
+        height: auto;
+        padding-bottom: 4rem;
+    }
+
+    .featured-container .f-header {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    /* stack the two project columns */
+    .featured-container .featured-1 {
+        flex-direction: column;
+    }
+}
+
+/* phone */
+
+@media (max-width: 640px) {
+    /* show the toggle button */
+    .nav-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        z-index: 1100;
+        width: 2.5rem;
+        height: 2.5rem;
+        border: .5px solid rgb(0,51,26);
+        border-radius: .4rem;
+        background: rgb(240, 255, 253);
+        cursor: pointer;
+    }
+
+    /* sidebar becomes a slide-in drawer */
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 260px;
+        z-index: 1000;
+        background: rgb(240, 255, 253);
+        border-right: solid .5px #ccc;
+        border-bottom: none;
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+        overflow-y: auto;
+    }
+
+    /* when open */
+    body.nav-open header {
+        transform: translateX(0);
+    }
+
+    /* dim backdrop */
+    .nav-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, .4);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s ease;
+        z-index: 900;
+    }
+
+    body.nav-open .nav-overlay {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* nav back to vertical inside drawer */
+    header .navigations {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+    }
+
+    header .nav-footer {
+        margin-top: auto;
+    }
+
+    /* content: full width, room for the toggle button */
+    main {
+        padding: 4rem 1.25rem 2rem;
+    }
+
+    .intro-container {
+        padding: 2rem 0;
+    }
+
+    .featured-container .right-section .img {
+        height: 220px;
+    }
+
+    /* tighter pills and buttons */
+    .featured-container .left-section ul li div {
+        font-size: .8rem;
+        padding: 5px 10px;
+    }
+
+    .featured-container .left-section .f-btn {
+        flex-direction: column;
+    }
+
+    .featured-container .left-section .f-btn button {
+        width: 100%;
+    }
+}
