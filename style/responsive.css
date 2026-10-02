@@ -42,18 +42,18 @@
         padding-bottom: 0;
     }
 
-header .title, header .nav-footer,
-header .navigations li svg
+    header .title, header .nav-footer,
+    header .navigations li svg
     {
         display: none;
     }
-header .navigations{
-    /* justify-content: center; */
-    margin-left: 14rem;
-}
-header .navigations li{
-    gap: 2rem;
-}
+    header .navigations{
+        /* justify-content: center; */
+        margin-left: 14rem;
+    }
+    header .navigations li{
+        gap: 2rem;
+    }
   
 
     /* nav becomes a horizontal row */
