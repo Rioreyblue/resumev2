@@ -26,7 +26,9 @@ main{
     padding-left: 20rem;
     padding-right: 20rem;
 }
-
+header .nav-toggle, .nav-overlay{
+    display: none;
+}
 header{
     display: flex;
     flex-direction: column;
