@@ -12,6 +12,7 @@ body{
     color:rgb(0,51,26);
     background-color: rgb(240, 255, 253);
     overflow: hidden;
+    line-height: 1.5;
 }
 
 .page-layout{
@@ -209,14 +210,21 @@ span{
     flex-direction: column;
     gap: .5rem;
 }
+.featured-container .left-section h2{
+    font-weight: 200;
+    line-height: 1.5rem;
+}
+.featured-container .left-section .project-sumary{
+    font-size: 1.2rem;
+    color: rgb(70,111,92);
+}
 .featured-container .left-section ul{
     display: flex;
     gap: 1rem;
     align-items: center;
     flex-wrap: wrap;
-    margin: 0;
+    margin-top: 1rem;
     padding: 0;
-    /* justify-content: center; */
 }
 .featured-container .left-section ul li{
     list-style: none;
@@ -228,6 +236,16 @@ span{
     white-space: nowrap;
 
 }
-.featured-container .left-section .f-btn button{
+.f-btn{
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+.take-a-look{
     padding: 14px 24px;
+}
+.github-code{
+    border-radius: 999px;
+    padding: 14px 18px;
+    border-width: 1px;
 }
