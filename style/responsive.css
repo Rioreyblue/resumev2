@@ -1,7 +1,15 @@
 @import '/style.css';
 @import '/constants.css';
 
+@media (max-width: 1440px) {
+        main {
+        padding-left: 5rem;
+        padding-right: 5rem;
+        /* overflow-y: visible; */
+    }
+}
 
+/* tablet */
 @media (max-width: 1024px) {
     .page-layout {
         grid-template-columns: 1fr;      
@@ -104,21 +112,22 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        position: fixed;
+        position: absolute;
         top: .75rem;
         left: 1.2rem;
         z-index: 1100;
         width: 2.25rem;
         height: 2.25rem;
         padding: 0;
-        /* border: .5px solid rgb(120, 153, 140); */
-        /* border-radius: 50%; */
         border: none;
         background: inherit;
         color: rgb(0, 51, 26);
         cursor: pointer;
         transition: left .25s ease;
+        /* border: .5px solid rgb(120, 153, 140); */
+        /* border-radius: 50%; */
     }
+    
 
     .nav-toggle svg {
         width: 1.1rem;
@@ -184,7 +193,7 @@
     header .navigations {
         flex-direction: column;
         flex-wrap: nowrap;
-        gap: .9rem;
+        gap: 1.2rem;
         margin: 0;
         font-size: .9rem;
     }
