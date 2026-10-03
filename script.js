@@ -44,3 +44,25 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.innerWidth > 640) closeNav();
     });
 });
+
+// highlight the nav link whose section is in view
+const sections = document.querySelectorAll('main section[id], main div[id]');
+const links    = document.querySelectorAll('.navigations a');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        links.forEach(link => {
+            link.classList.toggle(
+                'active',
+                link.getAttribute('href') === `#${entry.target.id}`
+            );
+        });
+    });
+}, {
+    rootMargin: '-40% 0px -55% 0px',
+    threshold: 0
+});
+
+sections.forEach(s => observer.observe(s));
