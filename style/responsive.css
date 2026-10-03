@@ -107,7 +107,7 @@
         justify-content: center;
         position: fixed;
         top: .8rem;
-        left: 9.5rem;
+        left: 1rem;
         z-index: 1100;
         width: 1.5rem;
         height: 1.5rem;
@@ -115,6 +115,9 @@
         border-radius: .4rem;
         background: rgb(240, 255, 253);
         cursor: pointer;
+    }
+        body.nav-open .nav-toggle{
+        left: 9.3rem;
     }
 
     /* sidebar becomes a slide-in drawer */

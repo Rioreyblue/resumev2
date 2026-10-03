@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeNav() {
         document.body.classList.remove('nav-open');
         toggle.setAttribute('aria-expanded', 'false');
-        toggle.innerHTML = '<i data-lucide="text-align-start"></i>';
+        toggle.innerHTML = '<i data-lucide="chevrons-right"></i>';
         lucide.createIcons();
     }
 
