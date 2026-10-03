@@ -111,19 +111,6 @@ header .navigations li a.active {
     color: rgb(0, 204, 102);
 }
 
-/* header .navigations li a:hover{
-    color: rgb(0,204,102);
-} */
-/* header .navigations li.active{
-    color: rgb(0,204,102);
-} */
-/* header .navigations li.active:hover{
-    color: rgb(0,204,102);
-}
-header .navigations li svg.active{
-    background-color: red;
-} */
-
 header .navigations li a{
     text-decoration: none;
     color: inherit;
@@ -149,7 +136,7 @@ header .nav-footer .social-links{
     display: flex;
     gap: 14px;
 }
-span{
+header .nav-footer span{
     margin-top: 8px;
     margin-bottom: 8px;
 }

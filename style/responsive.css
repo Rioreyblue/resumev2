@@ -98,82 +98,163 @@
 /* phone */
 
 @media (max-width: 640px) {
-    /* show the toggle button */
+
+    /* ── TOGGLE ─────────────────────────────────────── */
     .nav-toggle {
         display: flex;
         align-items: center;
         justify-content: center;
         position: fixed;
-        top: .8rem;
-        left: 1rem;
+        top: .75rem;
+        left: 1.2rem;
         z-index: 1100;
-        width: 1.5rem;
-        height: 1.5rem;
-        border-radius: .4rem;
-        cursor: pointer;
-        background-color: rgb(120,153,140);
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: 0;
+        /* border: .5px solid rgb(120, 153, 140); */
+        /* border-radius: 50%; */
         border: none;
-    }
-        body.nav-open .nav-toggle{
-        left: 10rem;
+        background: inherit;
+        color: rgb(0, 51, 26);
+        cursor: pointer;
+        transition: left .25s ease;
     }
 
-    /* sidebar becomes a slide-in drawer */
+    .nav-toggle svg {
+        width: 1.1rem;
+        height: 1.1rem;
+        stroke-width: 1.8px;
+    }
+
+    /* when drawer is open, push toggle just past its edge */
+    body.nav-open .nav-toggle {
+        left: calc(12rem + .75rem);
+    }
+
+    /* ── DRAWER (header) ────────────────────────────── */
     header {
         position: fixed;
         top: 0;
         left: 0;
-        height: 100vh;
-        width: 10.2rem;
+        height: 100%;
+        width: 14rem;                       
         z-index: 1000;
         background: rgb(240, 255, 253);
         border-right: solid .5px #ccc;
-        border-bottom: none;
         transform: translateX(-100%);
         transition: transform .25s ease;
         overflow-y: auto;
-        flex-direction: column;
-        justify-content: start;
-        align-items: start;
-        padding: 1rem;
-        margin: 0;
-    }
-    header .author{
-        padding-bottom:.4rem;
-        border-bottom: solid .5px #ccc;
-    }
-    header .author .title{
-        display: inline;
-    }
-    header .navigations{
-        margin: 0;
-        font-size: .8rem;
-    }
-    header .navigations li{
-        gap: .5rem;
-    }
-    header .navigations li svg{
         display: flex;
-        font-size: .5rem;
-        stroke-width: 1.6px;
-    }
-    header .nav-footer{
-        margin-top: 100%;
-    }
-    header .nav-footer span{
-        font-size: .8rem;
-    }
-
-    .intro-container{
         flex-direction: column;
+        padding: 1.25rem 1rem;
+        margin: 0;
+        align-items: start;              
+        justify-content: start;
     }
 
-    /* when open */
     body.nav-open header {
         transform: translateX(0);
     }
 
-    /* dim backdrop */
+    /* author block */
+    header .author {
+        padding-bottom: .8rem;
+        border-bottom: solid .5px #ccc;
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    header .author .name {
+        font-size: 1rem;
+        line-height: 1.2;
+        padding-bottom: .3rem;
+    }
+
+    header .author .title {
+        display: block;
+        font-size: .75rem;
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    /* hide theme buttons on phone */
+    header .theme-tooltip { display: none; }
+
+    /* ── NAV LINKS ──────────────────────────────────── */
+    header .navigations {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: .9rem;
+        margin: 0;
+        font-size: .9rem;
+    }
+
+    header .navigations li {
+        gap: .6rem;
+    }
+
+    header .navigations li svg {
+        display: inline-block;
+        width: .9rem;
+        height: .9rem;
+        padding: .25rem;
+        stroke-width: 1.6px;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    header .nav-footer {
+        display: flex;
+        flex-direction: column;
+        gap: .4rem;
+        padding-top: 0;
+        /* margin-top: 100%; */
+        margin-top: 16.5rem;
+        /* position: relative;
+        top: 20%; */
+    }
+
+    header .nav-footer .social-links {
+        display: flex;
+        gap: .5rem;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .nav-footer .social-links li div {
+        height: 1.75rem;
+        width: 1.75rem;
+        font-size: .85rem;
+        font-weight: 500;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: .5px solid rgb(0, 51, 26);
+        border-radius: .3rem;
+    }
+
+    header .nav-footer span {
+        font-size: .7rem;
+        line-height: 1.4;
+        margin: 0;
+        color: rgb(120, 153, 140);
+    }
+
+    .nav-footer .description {
+        padding-bottom: .4rem;
+        border-bottom: solid .5px #ccc;
+    }
+
+    .nav-footer .highlight {
+        font-size: .75rem;
+        word-break: break-all;             
+    }
+
+    .nav-footer .credits {
+        padding-top: .4rem;
+    }
+
+    /* ── OVERLAY ────────────────────────────────────── */
     .nav-overlay {
         display: block;
         position: fixed;
@@ -190,46 +271,33 @@
         pointer-events: auto;
     }
 
-    /* nav back to vertical inside drawer */
-    header .navigations {
-        flex-direction: column;
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-    }
-
-    header .nav-footer {
-        /* margin-top: auto; */
-        display: flex;
-        gap: 0;
-    }
-    .nav-footer .social-links li div{
-        height: 1.5rem;
-        width: 1.5rem;
-        font-size: .9rem;
-    }
-    /* content: full width, room for the toggle button */
+    /* ── MAIN CONTENT ───────────────────────────────── */
     main {
         padding: 4rem 1.25rem 2rem;
     }
 
     .intro-container {
-        padding: 2rem 0;
+        flex-direction: column;
         height: 100vh;
+        padding: 2rem 0;
+        text-align: center;
     }
-    
-    .intro-container img{
+
+    .intro-container img {
         z-index: 1;
     }
 
-    .intro-container .right-section{
+    .intro-container .right-section {
         position: absolute;
         top: 50%;
+        width: 90%;
     }
 
-    .featured-container .f-header{
+    .featured-container .f-header {
         justify-content: center;
         align-items: center;
     }
+
     .featured-container .featured-1 {
         flex-direction: column;
         height: 100%;
@@ -237,12 +305,10 @@
     }
 
     .featured-container .right-section .img {
-        /* height: 220px; */
         width: 100%;
         height: 100%;
     }
 
-    /* tighter pills and buttons */
     .featured-container .left-section ul li div {
         font-size: .8rem;
         padding: 5px 10px;
@@ -252,12 +318,11 @@
         flex-direction: row;
     }
 
-    .take-a-look{
-        padding: 1rem 1.5rem;
-    }
-    .github-code{
-    border-radius: 999px;
-    padding: 1px 22px;
-    border-width: 1px;
+    .take-a-look { padding: 1rem 1.5rem; }
+
+    .github-code {
+        border-radius: 999px;
+        padding: 1px 22px;
+        border-width: 1px;
     }
 }
