@@ -26,7 +26,7 @@ main{
     padding-left: 20rem;
     padding-right: 20rem;
 }
-header .nav-toggle, .nav-overlay{
+ .nav-toggle, .nav-overlay{
     display: none;
 }
 header{
@@ -172,7 +172,10 @@ span{
 
 /* featured */
 .featured-container{
-    height: 100vh;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
 }
 .featured-container .f-header{
     padding-top: 5rem;
