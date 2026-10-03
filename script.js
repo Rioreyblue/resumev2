@@ -14,14 +14,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function openNav() {
         document.body.classList.add('nav-open');
         toggle.setAttribute('aria-expanded', 'true');
-        toggle.innerHTML = '<i data-lucide="chevrons-left"></i>';
+        toggle.innerHTML = '<i data-lucide="chevrons-right-left"></i>';
         lucide.createIcons();
     }
 
     function closeNav() {
         document.body.classList.remove('nav-open');
         toggle.setAttribute('aria-expanded', 'false');
-        toggle.innerHTML = '<i data-lucide="chevrons-right"></i>';
+        toggle.innerHTML = '<i data-lucide="chevrons-left-right"></i>';
         lucide.createIcons();
     }
 

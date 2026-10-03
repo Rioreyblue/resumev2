@@ -34,7 +34,6 @@ header{
     flex-direction: column;
     padding: 2rem;
     border-right: solid .5px #ccc;
-    /* gap: 2rem; */
 }
 header .author {
     border-bottom: solid .5px #ccc;
@@ -88,7 +87,7 @@ header .navigations li svg{
     display: inline-block;
     align-items: center;
     justify-content: center;
-    /* stroke-width: 1.6px; */
+    stroke-width: 1.6px;
 }
 header .navigations li a{
     text-decoration: none;

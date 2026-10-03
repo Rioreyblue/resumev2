@@ -51,12 +51,10 @@
         /* justify-content: center; */
         margin-left: 14rem;
     }
-    header .navigations li{
+    header .navigations li{ 
         gap: 2rem;
     }
   
-
-    /* nav becomes a horizontal row */
     header .navigations {
         flex-direction: row;
         flex-wrap: wrap;
@@ -65,7 +63,7 @@
     }
 
     header .nav-footer {
-        margin-top: 1rem;                 /* no more auto push */
+        margin-top: 1rem;                 
     }
 
     main {
@@ -111,13 +109,13 @@
         z-index: 1100;
         width: 1.5rem;
         height: 1.5rem;
-        border: .5px solid rgb(0,51,26);
         border-radius: .4rem;
-        background: rgb(240, 255, 253);
         cursor: pointer;
+        background-color: rgb(120,153,140);
+        border: none;
     }
         body.nav-open .nav-toggle{
-        left: 9.3rem;
+        left: 10rem;
     }
 
     /* sidebar becomes a slide-in drawer */
@@ -141,7 +139,11 @@
         margin: 0;
     }
     header .author{
-        padding-bottom:2rem;
+        padding-bottom:.4rem;
+        border-bottom: solid .5px #ccc;
+    }
+    header .author .title{
+        display: inline;
     }
     header .navigations{
         margin: 0;
@@ -153,6 +155,13 @@
     header .navigations li svg{
         display: flex;
         font-size: .5rem;
+        stroke-width: 1.6px;
+    }
+    header .nav-footer{
+        margin-top: 100%;
+    }
+    header .nav-footer span{
+        font-size: .8rem;
     }
 
     .intro-container{
@@ -189,9 +198,15 @@
     }
 
     header .nav-footer {
-        margin-top: auto;
+        /* margin-top: auto; */
+        display: flex;
+        gap: 0;
     }
-
+    .nav-footer .social-links li div{
+        height: 1.5rem;
+        width: 1.5rem;
+        font-size: .9rem;
+    }
     /* content: full width, room for the toggle button */
     main {
         padding: 4rem 1.25rem 2rem;
