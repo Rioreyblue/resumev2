@@ -44,12 +44,12 @@ header .author {
 }
 header .author .name{
     font-weight: 400;
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     /* line-height: 1rem; */
     /* padding-bottom: .5rem; */
 }
 header .author .title{
-    font-size: .9rem;
+    font-size: .8rem;
     font-weight: 400;
     color: rgb(120,153,140);
     margin-bottom: 1rem;
@@ -124,6 +124,7 @@ header .nav-footer{
     margin-top: auto;
     display: flex;
     flex-direction: column;
+    gap: .5rem;
 }
 .nav-footer .social-links li div{
     height: 2rem;
@@ -141,24 +142,26 @@ header .nav-footer .social-links{
     gap: 14px;
 }
 header .nav-footer span{
-    margin-top: 8px;
-    margin-bottom: 8px;
+    /* margin-top: 8px;
+    margin-bottom: 8px; */
 }
 .nav-footer .description{
-    border-bottom: solid .5px #ccc;
-    padding-bottom: .8rem;
+    /* border-bottom: solid .5px #ccc; */
+    padding-bottom: .5rem; 
+    border-bottom: solid #ccc .5px;
+    
 }
 .nav-footer span{
-    font-size: .9rem;
+    font-size: .8rem;
     font-weight: 400;
     color: rgb(120,153,140);
 }
 .nav-footer .highlight{
     color:rgb(0,51,26);
-    font-weight: 700;
+    font-weight: 600;
 }
 .nav-footer .credits{
-    padding-top: .2rem;
+    /* padding-top: .2rem; */
 }
 
 
