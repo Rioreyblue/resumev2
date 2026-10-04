@@ -112,9 +112,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        position: absolute;
+        position: fixed;
         top: .75rem;
-        left: 1.2rem;
+        /* left: 1.2rem; */
         z-index: 1100;
         width: 2.25rem;
         height: 2.25rem;
@@ -124,10 +124,34 @@
         color: rgb(0, 51, 26);
         cursor: pointer;
         transition: left .25s ease;
-        /* border: .5px solid rgb(120, 153, 140); */
-        /* border-radius: 50%; */
+        /* border: .5px solid rgb(120, 153, 140);
+        border-radius: 10px; */
+        transition: left .25s ease;
+        animation: adjustWH .5s forwards;
     }
-    
+
+@keyframes adjustWH {
+    0% {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+    35% {
+        width: 2.5rem;   /* anticipation: grow slightly first */
+        height: 2.5rem;
+    }
+    60% {
+        width: 1.9rem;   /* ⭐ rem units — no bare numbers */
+        height: 1.9rem;
+    }
+    80% {
+        width: 1.1rem;   /* overshoot past target */
+        height: 1.1rem;
+    }
+    100% {
+        width: 1rem;     /* settle */
+        height: 1rem;
+    }
+}
 
     .nav-toggle svg {
         width: 1.1rem;
@@ -137,7 +161,10 @@
 
     /* when drawer is open, push toggle just past its edge */
     body.nav-open .nav-toggle {
+        animation: none;
         left: calc(12rem + .75rem);
+        width: 2.25rem;
+        height: 2.25rem;
     }
 
     /* ── DRAWER (header) ────────────────────────────── */
