@@ -79,6 +79,9 @@ header .navigations {
     flex-direction: column;
     gap: .8rem;
 }
+header .navigations li a{
+        letter-spacing: .05rem;
+}
 header .navigations li{
     list-style: none;
     display: flex;
@@ -95,7 +98,7 @@ header .navigations li svg{
     justify-content: center;
     /* stroke-width: 1.6; */
     /* background-color: #ccc; */
-    padding: .4 00rem;
+    padding: .400rem;
     border-radius: .300rem;
 }
 
