@@ -19,16 +19,16 @@ body{
     grid-template-columns:1fr;
     height: 100dvh;
 }
-.nav-toggle-absolute{
+.nav-toggle-absolute,
+.nav-overlay
+{
     display: none;
 }
 main{
     justify-content: center;
-    padding-left: 34rem;
-    padding-right: 18rem;
-}
- .nav-toggle, .nav-overlay{
-    display: none;
+    /* padding-left: 30dvw;
+    padding-right: 18rem; */
+    padding: 0 15dvw 0 27.6dvw;
 }
 header{
     display: flex;
@@ -51,7 +51,6 @@ header .author {
     margin-bottom: 1rem;
     display: flex;
     flex-direction: column;
-    /* padding-bottom: 1rem; */
 }
 header .author .name{
     font-weight: 500;
@@ -185,6 +184,7 @@ header .nav-footer .social-links{
     justify-content: space-between;
     align-items: center;
     height: 100dvh;
+    gap: 2rem;
 }
 @keyframes fromLeft {
     0% {
@@ -215,23 +215,44 @@ header .nav-footer .social-links{
 }
 
 @keyframes fadeOut {
-    
-    
+    0%{
+        transform: translateY(100%);
+        opacity: 0;
+    } 
+    100%{
+        transform: translateY(0%);
+        opacity: 1;
+    } 
 }
+.intro-container .right-section .greet,
+.intro-container .right-section .quotes,
+.intro-container .right-section .intro-btn button{
+    opacity: 0;
+    animation: fadeOut .5s ease-in-out forwards;
+}
+.intro-container .right-section .greet {animation-delay: 0s;}
+.intro-container .right-section .quotes {animation-delay: 0.3s;}
+.intro-container .right-section .intro-btn button {animation-delay: 0.8s;}
+
 .intro-container .right-section {
     height: auto;
-    width: 60%;
+    width: 100%;
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 .intro-container .right-section .greet{
-    font-size: 1.5rem;
+    /* font-size: 1.5rem; */
+    font-size: clamp(1.5rem, .8rem + 0.5vw, 2rem);
 }
 .intro-container .right-section .quotes{
-    font-size: 3rem;
+    /* font-size: 4rem; */
+    font-size: clamp(2rem, 2rem + 2vw, 4rem);
     font-weight: bold;
     line-height: 4rem;
+}
+.intro-container .right-section .quotes span{
+    color: rgb(0, 204, 102);
 }
 .intro-container .right-section .intro-btn button{
     padding: 14px 24px;
