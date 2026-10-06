@@ -178,7 +178,7 @@ header .nav-footer .social-links{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 100vh;
+    height: 100dvh;
 }
 @keyframes fromLeft {
     0% {
@@ -187,7 +187,7 @@ header .nav-footer .social-links{
     10% {
         transform: translateX(-200%);
     }
-    90% {
+    50% {
         transform: translateX(10%);
     }
     100% {
@@ -199,7 +199,7 @@ header .nav-footer .social-links{
     /* position: absolute; */
     height: 350px;
     width: 300px;
-    animation: fromLeft 1.25s ease-in-out forwards;
+    animation: fromLeft 2.25s ease-in-out forwards;
 }
 
 @keyframes fadeOut {
