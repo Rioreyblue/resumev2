@@ -289,27 +289,27 @@ header .nav-footer .social-links{
     background-color: green;
     border: solid .5px #ccc;
 }
-.featured-container .featured-1 .right-section{
+.featured-container .featured-1 .left-section{
     width: 100%;
     /* max-width: 500px; */
     border-radius: 10px;
     height: 350px;
     background-color: rgba(255, 0, 0, 0.3);
 }
-.featured-container .left-section{
+.featured-container .right-section{
     display: flex;
     flex-direction: column;
     gap: .5rem;
 }
-.featured-container .left-section h2{
+.featured-container .right-section h2{
     font-weight: 200;
     line-height: 1.5rem;
 }
-.featured-container .left-section .project-sumary{
+.featured-container .right-section .project-sumary{
     font-size: 1.2rem;
     color: rgb(70,111,92);
 }
-.featured-container .left-section ul{
+.featured-container .right-section ul{
     display: flex;
     gap: 1rem;
     align-items: center;
@@ -317,10 +317,10 @@ header .nav-footer .social-links{
     margin-top: 1rem;
     padding: 0;
 }
-.featured-container .left-section ul li{
+.featured-container .right-section ul li{
     list-style: none;
 }
-.featured-container .left-section ul li div{
+.featured-container .right-section ul li div{
     padding: 4px 12px;
     border: green solid .5px;
     border-radius: 999px;

@@ -101,7 +101,13 @@
     }
 
     .featured-container .featured-1 {
-        flex-direction: row;
+        /* flex-direction: row; */
+        height: auto;
+        width: 100dvw;
+    }
+    .featured-container .featured-1 .left-section {
+        width: 100%;
+        height: auto;
     }
 }
 
