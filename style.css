@@ -53,8 +53,6 @@ header .author .name{
     font-weight: 500;
     font-size: clamp(0.8rem, 0.8rem + 0.5vw, 1.3rem);
     /* font-size: 1.3rem; */
-    /* line-height: 1rem; */
-    /* padding-bottom: .5rem; */
 }
 header .author .title{
     font-size: clamp(0.4rem, 0.4rem + 0.5vw, 1rem);
@@ -256,13 +254,14 @@ header .nav-footer .social-links{
     height: 250px;
     width: 250px;
     background-color: green;
-    border: solid .5px #ccc
+    border: solid .5px #ccc;
 }
 .featured-container .featured-1 .right-section{
     width: 100%;
     /* max-width: 500px; */
+    border-radius: 10px;
     height: 350px;
-    background-color: red;
+    background-color: rgba(255, 0, 0, 0.3);
 }
 .featured-container .left-section{
     display: flex;
