@@ -13,27 +13,30 @@
 </head>
 <body>
     
-    
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <i data-lucide="chevrons-left"></i>
-    </button>
-    <div class="nav-overlay"></div>
+    <div class="nav-toggle-absolute" id="toggleAbsolute" role="button" tabindex="0"
+    aria-expanded="false" aria-controls="navMenu">
+    <i data-lucide="ellipsis-vertical"></i>
+    </div>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+
     <div class="page-layout">
+
         <!-- Header -->
-         <header>
+        <header>
             <div class="author">
                 <div class="name">Rey Francisco</div>
                 <span class="title">Software Engineer</span>
 
                 <div class="theme-tooltip">
                     <div class="adaptive-btn">
-
                         <button>LI</button>
                         <button>AD</button>
                         <button>DA</button>
                     </div>
                 </div>
             </div>
+
             <ul class="navigations">
                 <li><i data-lucide="house"></i><a href="#intro-section"> intro </a> </li>
                 <li><i data-lucide="star"></i><a href="#featured-section"> featured </a> </li>
@@ -66,7 +69,7 @@
 
                 <div class="right-section">
                     <p class="greet">Hello There, I'm Rey</p>
-                    <p class="quotes">You bring Problem I write solution.</p>
+                    <p class="quotes">You bring <span> Problem</span>, I write <span>solution </span>.</p>
 
                     <div class="intro-btn">
                         <button>Projects</button>

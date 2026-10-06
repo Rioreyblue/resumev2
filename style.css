@@ -19,6 +19,9 @@ body{
     grid-template-columns:1fr;
     height: 100dvh;
 }
+.nav-toggle-absolute{
+    display: none;
+}
 main{
     justify-content: center;
     padding-left: 34rem;
@@ -42,6 +45,7 @@ header{
     overflow-y: auto; /* Allow scrolling if content exceeds viewport height */
     overflow-x: hidden;
 }
+
 header .author {
     border-bottom: solid .5px #ccc;
     margin-bottom: 1rem;
@@ -84,6 +88,7 @@ header .navigations {
     display: flex;
     flex-direction: column;
     gap: .8rem;
+    width: 100%;
 }
 header .navigations li a{
         letter-spacing: .05rem;
@@ -94,6 +99,7 @@ header .navigations li{
     align-items: center;
     gap: .6rem;
     font-weight: 450;
+    border-radius: .300rem;
 }
 header .navigations li svg{
     height: 1rem;
