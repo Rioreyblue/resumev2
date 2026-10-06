@@ -200,6 +200,12 @@ header .nav-footer .social-links{
     height: 350px;
     width: 300px;
     animation: fromLeft 2.25s ease-in-out forwards;
+    filter: 
+    drop-shadow(-2px 0 .4rem rgba(0, 0, 0, 0.2))
+    drop-shadow(-8px 0 .3rem rgba(0, 0, 0, 0.2))
+    drop-shadow(-15px 0 .2rem rgba(0, 0, 0, 0.2))
+    drop-shadow(-18px 0 1rem rgba(0, 0, 0, 0.1))
+    ;
 }
 
 @keyframes fadeOut {
