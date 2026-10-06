@@ -98,7 +98,7 @@ header .navigations li svg{
     justify-content: center;
     /* stroke-width: 1.6; */
     /* background-color: #ccc; */
-    padding: .400rem;
+    padding: .300rem;
     border-radius: .300rem;
 }
 
@@ -173,9 +173,27 @@ header .nav-footer .social-links{
     align-items: center;
     height: 100vh;
 }
+@keyframes fromLeft {
+    from {
+        transform: translateX(-200%);
+        position: absolute;
+        z-index: -9999;
+    }
+    to {
+        transform: translate(0);
+        /* position: relative; */
+    }
+}
 .intro-container img{
+    /* position: absolute; */
     height: 350px;
     width: 300px;
+    animation: fromLeft 1s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    
+    
 }
 .intro-container .right-section {
     height: auto;
