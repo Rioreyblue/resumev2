@@ -174,12 +174,16 @@ header .nav-footer .social-links{
     height: 100vh;
 }
 @keyframes fromLeft {
-    from {
+    0% {
         transform: translateX(-200%);
-        position: absolute;
-        z-index: -9999;
     }
-    to {
+    10% {
+        transform: translateX(-200%);
+    }
+    90% {
+        transform: translateX(5%);
+    }
+    100% {
         transform: translate(0);
         /* position: relative; */
     }
@@ -188,7 +192,7 @@ header .nav-footer .social-links{
     /* position: absolute; */
     height: 350px;
     width: 300px;
-    animation: fromLeft 1s ease-out forwards;
+    animation: fromLeft 1.25s ease-in-out forwards;
 }
 
 @keyframes fadeOut {
