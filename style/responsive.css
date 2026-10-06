@@ -29,7 +29,8 @@
         justify-content: space-around;  
         gap: 1.5rem;
         position: relative;
-        width: 100dvw;
+        /* width: 100dvw; */
+        width: auto;
         height: 20px;
     }
     header .author{
@@ -50,7 +51,7 @@
     header .theme-tooltip,
     header .navigations
     {
-
+        width: auto;
         margin-bottom: 0;
         padding-bottom: 0;
     }
@@ -60,16 +61,16 @@
     {
         display: none;
     }
-    header .navigations li{ 
-        gap: .5rem;
-    }
-  
     header .navigations {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 1rem;
-        justify-content: center;
+        justify-content: end;
     }
+    header .navigations li{ 
+        gap: .5rem;
+    }
+  
 
     header .nav-footer {
         margin-top: 1rem;                 
