@@ -11,20 +11,18 @@ body{
     font-family: "Kanit","Poppins", sans-serif;
     color:rgb(0,51,26);
     background-color: rgb(240, 255, 253);
-    overflow: hidden;
     line-height: 1.5;
 }
 
 .page-layout{
     display: grid;
-    grid-template-columns: 15rem 1fr;
-    height: 100vh;
+    grid-template-columns:1fr;
+    height: 100dvh;
 }
 main{
     justify-content: center;
-    overflow-y: auto;
-    padding-left: 17.5rem;
-    padding-right: 17.5rem;
+    padding-left: 34rem;
+    padding-right: 18rem;
 }
  .nav-toggle, .nav-overlay{
     display: none;
@@ -34,6 +32,15 @@ header{
     flex-direction: column;
     padding: 1.5rem;
     border-right: solid .5px #ccc;
+    background-color: rgba(240, 255, 253, 0.3);
+    backdrop-filter: blur(10px);
+
+    z-index: 10;
+    position: fixed;
+    width: 190px;
+    height: 100dvh;
+    overflow-y: auto; /* Allow scrolling if content exceeds viewport height */
+    overflow-x: hidden;
 }
 header .author {
     border-bottom: solid .5px #ccc;
@@ -44,12 +51,13 @@ header .author {
 }
 header .author .name{
     font-weight: 500;
-    font-size: 1.3rem;
+    font-size: clamp(0.8rem, 0.8rem + 0.5vw, 1.3rem);
+    /* font-size: 1.3rem; */
     /* line-height: 1rem; */
     /* padding-bottom: .5rem; */
 }
 header .author .title{
-    font-size: .8rem;
+    font-size: clamp(0.4rem, 0.4rem + 0.5vw, 1rem);
     font-weight: 400;
     color: rgb(120,153,140);
     margin-bottom: 1rem;
@@ -127,6 +135,7 @@ header .navigations li a{
 
 header .nav-footer{
     margin-top: auto;
+    padding-bottom: 3rem;
     display: flex;
     flex-direction: column;
     gap: .5rem;
@@ -181,7 +190,7 @@ header .nav-footer .social-links{
         transform: translateX(-200%);
     }
     90% {
-        transform: translateX(5%);
+        transform: translateX(10%);
     }
     100% {
         transform: translate(0);
