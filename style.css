@@ -329,6 +329,25 @@ header .nav-footer .social-links{
   left: 54.3dvw;
   bottom: 20%;
 }
+.triangle, .triangle2 {
+    opacity: 0;
+    animation: blitz 1.25s ease-in-out forwards;
+}
+@keyframes blitz {
+    from{
+        /* position: absolute; */
+        transform: translateX(-100dvw);
+        /* opacity: 0; */
+    }
+    to{
+        /* position: relative; */
+        transform: translateX(0);
+        opacity: 0.36;
+        transform: rotate(30deg);
+    }
+}
+.triangle {animation-delay: 0s;}
+.triangle2 {animation-delay: 0.75s;}
 
 /* featured */
 .featured-container{
