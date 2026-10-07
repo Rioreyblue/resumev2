@@ -250,8 +250,8 @@ header .nav-footer .social-links{
 }
 .intro-container img{
     /* position: absolute; */
-    height: 350px;
-    width: 300px;
+    width: clamp(18rem, 40vw, 18.75rem); 
+    height: auto;
     animation: fromLeft 2.25s ease-in-out forwards;
     filter: 
     drop-shadow(-2px 0 .4rem rgba(0, 0, 0, 0.2))
@@ -305,7 +305,30 @@ header .nav-footer .social-links{
     padding: 14px 24px;
 }
 
-
+.triangle {
+  position: absolute;
+  height: 60px;
+  width: 60px;
+  z-index: 1;
+  background-color: #646464;
+  -webkit-clip-path: polygon(52% 16%,0 100%,100% 100%);
+  clip-path: polygon(52% 16%,0 100%,100% 100%);
+  transform: rotate(30deg);
+  left: 55dvw;
+  bottom: 20%;
+}
+.triangle2 {
+  position: absolute;
+  height: 60px;
+  width: 60px;
+  background-color: hsl(150,100%,40%);
+  -webkit-clip-path: polygon(52% 16%,0 100%,100% 100%);
+  clip-path: polygon(52% 16%,0 100%,100% 100%);
+  transform: rotate(30deg);
+  /* opacity: 36%; */
+  left: 54.3dvw;
+  bottom: 20%;
+}
 
 /* featured */
 .featured-container{
