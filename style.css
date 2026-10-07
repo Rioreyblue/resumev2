@@ -329,13 +329,19 @@ header .nav-footer .social-links{
     display: flex;
     flex-direction: row;
     gap: 1rem;
-    animation: fadeOut 1s ease-in-out forwards;
-    opacity: 0;
+    /* opacity: 0; */
 }
-.featured-container .featured:nth-child(1){ animation-delay: 0s;}
-.featured-container .featured:nth-child(2){ animation-delay: 0.15s;}
-.featured-container .featured:nth-child(3){ animation-delay: 0.35s;}
-.featured-container .featured:nth-child(4){ animation-delay: 0.75s;}
+.featured-container > .f-header,
+.featured-container >.featured {
+    opacity: 0;
+    animation: fadeOut 1s ease-in-out forwards;
+}
+.featured-container .f-header:nth-child(1) {animation-delay: 0s;}
+.featured-container .f-header:nth-child(2)  {animation-delay: 0.10s;}
+.featured-container .featured:nth-child(1){ animation-delay: 0.20s;}
+.featured-container .featured:nth-child(2){ animation-delay: 0.30s;}
+.featured-container .featured:nth-child(3){ animation-delay: 0.40s;}
+.featured-container .featured:nth-child(4){ animation-delay: 0.50s;}
 
 .featured-container .project-1{
     height: 250px;
