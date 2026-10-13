@@ -120,12 +120,19 @@ header .theme-tooltip{
 }
 
 .theme-tooltip .adaptive-btn{
-    border-radius: .3rem;
-    height: 1.7rem;
-    width: auto;
+    border-radius: .5rem;
+    /* height: 1.7rem; */
+    /* width: auto; */
     border: .5px rgb(0,51,26) solid;
     display: flex;
-    gap: 1px;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+.theme-tooltip .adaptive-btn svg{
+   stroke-width: 2px;
+  height: 1em;
+  width: 1em;
 }
 header .navigations {
     display: flex;
