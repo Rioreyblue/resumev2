@@ -13,13 +13,16 @@ body{
     background-color: rgb(240, 255, 253);
     line-height: 1.5;
 }
-.nav-toggle-absolute,
+.nav-toggle-mobile,
 .nav-overlay
 {
     display: none;
 }
+.header-mobile{
+    display: none;
+}
 main{
-    justify-content: center;
+    /* justify-content: center; */
     /* padding-left: 30dvw;
     padding-right: 18rem; */
     padding: 0 15dvw 0 27.6dvw;
