@@ -206,7 +206,7 @@ header .nav-footer{
     flex-direction: column;
     gap: .5rem;
 }
-.nav-footer .social-links li div{
+.nav-footer .social-links li a{
     height: 2rem;
     width: 2rem;
     justify-content: center;
@@ -215,6 +215,10 @@ header .nav-footer{
     border-radius: .3rem;
     border: solid .5px;
 }
+    .social-links li a{
+        text-decoration: none;
+        color: inherit;
+    }
 
 header .nav-footer .social-links{
     list-style: none;

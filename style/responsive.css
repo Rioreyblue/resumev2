@@ -110,12 +110,23 @@
 /* phone */
 
 @media (max-width: 640px) {
-    /* ── DRAWER (header) ────────────────────────────── */
-    .triangle,
-    .triangle2
-    {
-        display: none;
+
+    @keyframes blitz {
+    from{
+        /* position: absolute; */
+        transform: translateX(-100dvw);
+        /* opacity: 0; */
     }
+    to{
+        /* position: relative; */
+        transform: translateX(100dvw);
+        opacity: 0.36;
+        transform: rotate(90deg);
+    }
+    }
+    .triangle {animation-delay: 0s;}
+    .triangle2 {animation-delay: 1s;}
+    
     .header-mobile{
     display: flex;
     flex-direction: row;
@@ -162,8 +173,17 @@
         width: 4dvw;
         height: 5dvh;
         border-radius: 5px;
-        z-index: 1001;            /* above the drawer (1000) */
-        transition: background-color 0.2s ease;
+        z-index: 0;            /* above the drawer (1000) */
+        animation: colorFade 3s ease-in-out infinite;
+        background-color: rgba(0,51,26,.1);
+    }
+    @keyframes colorFade {
+        from{
+            opacity: 1;
+        }
+        to{
+            opacity: 0;
+        }
     }
 
     .nav-toggle-mobile:hover {
@@ -212,14 +232,13 @@
             background: rgba(0, 204, 102, 0.2);
     }
 
-    header .navigations li:hover {
+    /* header .navigations li:hover {
         gap: .6rem;
         background: rgba(0, 204, 102, 0.2);
-    }
-    header .navigations li.active {
-        /* gap: .6rem; */
+    } */
+    /* header .navigations li.active {
         background: rgba(0, 204, 102, 0.2);
-    }
+    } */
 
     header .navigations li svg {
         display: inline-block;
@@ -240,21 +259,56 @@
 
     header .nav-footer .social-links {
         display: flex;
+        flex-direction: column;
         gap: .5rem;
         padding: 0;
         margin: 0;
         list-style: none;
     }
+    .social-links li {
+        display: flex;
+        align-items: center; /* Vertically centers the icon and the text */
+        gap: 0.75rem;        /* Controls the spacing between the icon and the text */
+        /* border: solid .5px #ccc; */
+        padding: clamp(.5rem, .5rem + .5vw, 5rem);
+        border-radius: 5px;
+        /* color: #fff; */
+        color: rgb(0,51,26);
+        background-color: rgba(0,51,26, 0.1);
+        font-size: .85rem;
+    }
 
-    .nav-footer .social-links li div {
-        height: 1.75rem;
-        width: 1.75rem;
+    /* 1st item: GitHub */
+    .social-links li:nth-child(1)::after {
+        content: 'GitHub';
+    }
+
+    /* 2nd item: WhatsApp */
+    .social-links li:nth-child(2)::after {
+        content: 'WhatsApp';
+    }
+
+    /* 3rd item: Twitter */
+    .social-links li:nth-child(3)::after {
+        content: 'Twitter';
+    }
+
+    /* 4th item: LinkedIn */
+    .social-links li:nth-child(4)::after {
+        content: 'LinkedIn';
+    }
+
+    .nav-footer .social-links li a {
+        /* height: 1.75rem;
+        width: 1.75rem; */
         font-size: .85rem;
         font-weight: 500;
         display: flex;
         justify-content: center;
         align-items: center;
-        border: .5px solid rgb(0, 51, 26);
+        border: none;
+        background-color: rgba(0,51,26,.80);
+        color: #fff;
         border-radius: .3rem;
     }
 
@@ -318,7 +372,7 @@
     .intro-container .right-section {
         /* position: absolute; */
         /* top: 50%; */
-        height: 100dvh;
+        height: 50dvh;
         width: 100%;
         padding-bottom: 0;
     }
