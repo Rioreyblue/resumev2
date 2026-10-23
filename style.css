@@ -310,11 +310,11 @@ header .nav-footer .social-links{
 }
 .intro-container .right-section .greet{
     /* font-size: 1.5rem; */
-    font-size: clamp(1.5rem, .8rem + 0.5vw, 2rem);
+    font-size: clamp(1rem, 1rem + 0.5vw, 2rem);
 }
 .intro-container .right-section .quotes{
     /* font-size: 4rem; */
-    font-size: clamp(2rem, 2rem + 2vw, 4rem);
+    font-size: clamp(1.5rem, 1.5rem + 2vw, 4rem);
     font-weight: bold;
     line-height: 4rem;
 }
