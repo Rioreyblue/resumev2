@@ -22,9 +22,6 @@ body{
     display: none;
 }
 main{
-    /* justify-content: center; */
-    /* padding-left: 30dvw;
-    padding-right: 18rem; */
     padding: 0 15dvw 0 27.6dvw;
 }
 header{
@@ -208,19 +205,19 @@ header .nav-footer{
 }
 .nav-footer .social-links li a{
     display: inline-block; 
-    transition: transform 0.2s ease;
+    transition: all 0.2s ;
     position: relative;
 }
 .nav-footer .social-links li a::before{
     content: "";
     position: absolute;
     height: 104%;
-    width: 104%;
-    left: 3%;
-    top: -3%;
-    border: solid 1.5px rgba(0,51,26, 0.2);
-    border-radius: .4rem;
+    width: 100%;
+    left: 2%;
+    top: -2%;
     z-index: -1;
+    border: solid 1.5px rgb(66,107,89);
+    border-radius: .4rem;
     transform: rotate(-3.5deg);
     box-shadow: 0 8px 15px rgba(0,0,0,.1);
     background: rgba(0,0,0,0);
@@ -317,13 +314,13 @@ header .nav-footer .social-links{
 }
 .intro-container .right-section .greet,
 .intro-container .right-section .quotes,
-.intro-container .right-section .intro-btn button{
+.intro-container .right-section .intro-btn div{
     opacity: 0;
     animation: fadeOut .5s ease-in-out forwards;
 }
 .intro-container .right-section .greet {animation-delay: 0s;}
 .intro-container .right-section .quotes {animation-delay: 0.3s;}
-.intro-container .right-section .intro-btn button {animation-delay: 0.8s;}
+.intro-container .right-section .intro-btn div {animation-delay: 0.8s;}
 
 .intro-container .right-section {
     height: auto;
@@ -347,14 +344,60 @@ header .nav-footer .social-links{
 }
 .intro-container .right-section .intro-btn{
     display: flex;
-    gap: 2rem;
+    gap: 1rem;
+}
+.intro-container .right-section .intro-btn .action-btn a{
+    padding: clamp(.3rem, .3rem + .3vw, .6rem);
+    background-color: rgb(66,107,89);
+    border-radius: .4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: -1;
+}
+.intro-container .right-section .intro-btn .action-btn a::before{
+    content: "";
+    height: 104%;
+    width: 100%;
+    position: absolute;
+    border: 1px solid rgb(66,107,89);
+    border-radius: .4rem;
+    transform: rotate(-3.5deg);
+    top: -2%;
+    left: 2%;
 }
 .intro-container .right-section .intro-btn a{
     text-decoration: none;
+    color: #f1f1f1;
+    transition: all 0.2s ;
 }
-.intro-container .right-section .intro-btn:nth-child(1){
-    padding: .5rem 1rem;
-    border: solid 1px #ccc;
+.intro-container .right-section .intro-btn div:nth-child(1) a{
+    background-color: rgb(0, 204, 102);
+    border-radius: .4rem;
+    /* padding: .5rem 2rem; */
+    padding: clamp(.3rem, .3rem + .3vw, .6rem) clamp(1rem, 1rem + 1vw, 2rem);
+    border-radius: .4rem;
+    position: relative;
+    bottom: -10%;
+    display: inline-block;
+    margin-right: 1rem;
+}
+.intro-container .right-section .intro-btn div:nth-child(1) a::before{
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 104%;
+    left: -3px;
+    top: 0;
+    z-index: -1;
+    transform: rotate(-3.5deg);
+    border: solid 1px rgb(0, 204, 102);
+    border-radius: .4rem;
+
+}
+.intro-container .right-section .intro-btn a:hover{
+    transform: scale(1.1);
 }
 
 .triangle {
