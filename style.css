@@ -99,7 +99,7 @@ header .author .name{
     /* font-size: 1.3rem; */
 }
 header .author .title{
-    font-size: clamp(0.4rem, 0.4rem + 0.5vw, 1rem);
+    font-size: clamp(0.4rem, 0.4rem + 0.5vw, .8rem);
     font-weight: 400;
     color: rgb(120,153,140);
     margin-bottom: 1rem;
@@ -207,13 +207,37 @@ header .nav-footer{
     gap: .5rem;
 }
 .nav-footer .social-links li a{
+    display: inline-block; 
+    transition: transform 0.2s ease;
+    position: relative;
+}
+.nav-footer .social-links li a::before{
+    content: "";
+    position: absolute;
+    height: 104%;
+    width: 104%;
+    left: 3%;
+    top: -3%;
+    border: solid 1.5px rgba(0,51,26, 0.2);
+    border-radius: .4rem;
+    z-index: -1;
+    transform: rotate(-3.5deg);
+    box-shadow: 0 8px 15px rgba(0,0,0,.1);
+    background: rgba(0,0,0,0);
+}
+.nav-footer .social-links li:hover a{
+    transform: scale(1.1);
+}
+.nav-footer .social-links li a i{
     height: 2rem;
     width: 2rem;
+    color: #f1f1f1;
+    background-color: rgb(66,107,89);
     justify-content: center;
     align-items: center;
     display: flex;
-    border-radius: .3rem;
-    border: solid .5px;
+    stroke-width: 2px;
+    border-radius: .4rem;
 }
     .social-links li a{
         text-decoration: none;

@@ -110,27 +110,9 @@
 /* phone */
 
 @media (max-width: 640px) {
-    .triangle{
-        bottom: 3%;
+    .triangle, .triangle2{
+        display: none;
     }
-    .triangle2{
-        bottom: 3%;
-    }
-    @keyframes blitz {
-    from{
-        /* position: absolute; */
-        transform: translateX(-100dvw);
-        /* opacity: 0; */
-    }
-    to{
-        /* position: relative; */
-        transform: translateX(100dvw);
-        opacity: 0.36;
-        transform: rotate(90deg);
-    }
-    }
-    .triangle {animation-delay: 0s;}
-    .triangle2 {animation-delay: 1s;}
     
     .header-mobile{
     display: flex;
@@ -143,7 +125,7 @@
     font-size: clamp(1rem, 1rem + 0.5vw, 1.3rem);
     }
     .header-mobile span{
-    font-size: clamp(0.4rem, 0.4rem + 0.5vw, 1rem);
+    font-size: clamp(0.5rem, 0.5rem + 0.5vw, 1rem);
     font-weight: 400;
     color: rgb(120,153,140)
     }
@@ -176,7 +158,7 @@
         right: 0;                 /* was: left: 100% */
         left: auto;               /* make sure no leftover */
         width: 4dvw;
-        height: 5dvh;
+        height: 8dvh;
         border-radius: 5px;
         z-index: 0;            /* above the drawer (1000) */
         animation: colorFade 3s ease-in-out infinite;
