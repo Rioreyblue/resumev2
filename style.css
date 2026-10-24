@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
 
-html, main{scroll-behavior: smooth;}
+html{scroll-behavior: smooth;}
 *{
     margin: 0;
     padding: 0;
@@ -345,8 +345,16 @@ header .nav-footer .social-links{
 .intro-container .right-section .quotes span{
     color: rgb(0, 204, 102);
 }
-.intro-container .right-section .intro-btn button{
-    padding: 14px 24px;
+.intro-container .right-section .intro-btn{
+    display: flex;
+    gap: 2rem;
+}
+.intro-container .right-section .intro-btn a{
+    text-decoration: none;
+}
+.intro-container .right-section .intro-btn:nth-child(1){
+    padding: .5rem 1rem;
+    border: solid 1px #ccc;
 }
 
 .triangle {
