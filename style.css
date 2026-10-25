@@ -381,7 +381,7 @@ header .nav-footer .social-links{
     position: relative;
     bottom: -10%;
     display: inline-block;
-    margin-right: 1rem;
+    margin-right: .5rem;
 }
 .intro-container .right-section .intro-btn div:nth-child(1) a::before{
     content: "";
