@@ -104,36 +104,33 @@ header .author .title{
     /* margin-top: 10px; */
 }
 
-header .theme-tooltip{
+header .header-actions{
     display: flex;
     margin-bottom: 1rem;
-}
-.theme-tooltip{
-    margin-top: .5rem;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
+    color: #f1f1f1;
 }
 
-.theme-tooltip div{
-}
-
-.theme-tooltip .adaptive-btn{
-    border-radius: .5rem;
-    /* height: 1.7rem; */
-    /* width: auto; */
-    border: .5px rgb(0,51,26) solid;
+.header-actions .theme-tooltip {
     display: flex;
-    gap: 10px;
     justify-content: center;
     align-items: center;
+    background-color: rgb(66,107,89);
+    border-radius: .2rem;
+    gap: .1rem;
+    padding: .1rem;
 }
-.theme-tooltip .adaptive-btn svg{
-   stroke-width: 2px;
-  height: 1em;
-  width: 1em;
+.theme-tooltip svg{
+    height: 16px;
+    width: 16px;
 }
+.header-actions .theme-tooltip div{
+    border-radius: .1rem;
+    padding: .2rem .4rem;
+}
+.header-actions .theme-tooltip div:active{
+    background-color: red;
+}
+
 header .navigations {
     display: flex;
     flex-direction: column;

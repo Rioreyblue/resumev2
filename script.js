@@ -49,13 +49,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // resume
 // smooth scroll for in-page anchor links only
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-        const href = a.getAttribute('href');
-        if (!href || href === '#') return;              // skip empty anchors
-        const target = document.querySelector(href);
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
-    });
-});
+// document.querySelectorAll('a[href^="#"]').forEach(a => {
+//     a.addEventListener('click', e => {
+//         const href = a.getAttribute('href');
+//         if (!href || href === '#') return;              // skip empty anchors
+//         const target = document.querySelector(href);
+//         if (!target) return;
+//         e.preventDefault();
+//         target.scrollIntoView({ behavior: 'smooth' });
+//     });
+// });
