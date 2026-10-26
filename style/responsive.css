@@ -397,9 +397,9 @@
     }
 
     .f-btn {
-        flex-direction: row;
         margin-top: 1rem;
         gap: 1rem;
+
     }
 
 

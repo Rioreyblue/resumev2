@@ -508,13 +508,10 @@ header .nav-footer .social-links{
 
 .featured-container .featured .left-section{
     width: 60%;
-    border-radius: .8rem;
-    background-color: rgb(255, 0, 0);
     height: auto;
 }
 .featured-container .featured .left-section img{
     width: 100%;
-    /* max-width: 500px; */
     border-radius: .8rem;
     height: 100%;
 }
@@ -549,18 +546,20 @@ header .nav-footer .social-links{
 .featured-container .right-section ul li{
     list-style: none;
     font-size: clamp(.6rem, .6rem + 0.5vw, 1rem);
+    font-weight: 400;
 }
 .featured-container .right-section ul li div{
     padding: .3rem .7rem;
     /* border: green solid .5px; */
     border-radius: 999px;
     /* white-space: nowrap; */
-    background-color: rgb(197,219,212);
+    background-color: rgba(197,219,212,.50);
 
 }
 .f-btn{
     font-size: clamp(.7rem, .7rem + 0.5vw, 1rem);
     display: flex;
+    align-items: center;
     gap: 2rem;
     height: 2.5rem;
     width: auto;
