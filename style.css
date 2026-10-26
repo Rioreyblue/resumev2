@@ -594,7 +594,7 @@ header .nav-footer .social-links{
     text-decoration: none;
     color: #fff;
     background-color: rgb(66,107,89);
-    padding: .3rem;
+    padding: .3rem .4rem;
     font-size: clamp(.3rem, .3rem + 5vw, 1.8rem);
     border-radius: 50%;
     position: relative;
