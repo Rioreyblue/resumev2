@@ -507,16 +507,22 @@ header .nav-footer .social-links{
 .featured-container .featured:nth-child(4){ animation-delay: 0.50s;}
 
 .featured-container .featured .left-section{
+    width: 60%;
+    border-radius: .8rem;
+    background-color: rgb(255, 0, 0);
+    height: auto;
+}
+.featured-container .featured .left-section img{
     width: 100%;
     /* max-width: 500px; */
-    border-radius: 10px;
-    height: 350px;
-    background-color: rgb(255, 0, 0);
+    border-radius: .8rem;
+    height: 100%;
 }
 .featured-container .right-section{
     display: flex;
     flex-direction: column;
     gap: .5rem;
+    width: 40%;
 }
 .featured-container .right-section h1{
     font-size: clamp(1.3rem, 1.3rem + 0.5vw, 1.7rem);
