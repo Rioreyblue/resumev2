@@ -2,10 +2,11 @@
 @import '/style/responsive.css';
 
 .experience-container{
-    height: 100dvh;
     display: flex;
     flex-direction: column;
     gap: 8rem;
+    padding-top: 5rem;
+    padding-bottom: 15rem;
     /* border: solid 1px red; */
 }
 
@@ -13,13 +14,8 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     grid-gap: 1rem;
-    border: solid 1px red;
 }
 
 .experience-container .experience-wrapper .box{
-    background-color: red;
-    border-radius: 0.4rem;
-    /* position: relative; */
-    /* margin-top: 2rem; */
-    /* border: solid 1px red; */
+    
 }
