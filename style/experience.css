@@ -9,6 +9,9 @@
     padding-bottom: 15rem;
     /* border: solid 1px red; */
 }
+.experience-container .experience-header h1{
+    font-size: var(--article-title);
+}
 .experience-container span
 {
     color: rgb(94,94,94);
@@ -24,9 +27,9 @@
     font-size: var(--body-text);
 }
 
-.experience-container .experience-wrapper .box .techstack{
+/* .experience-container .experience-wrapper .box .techstack{
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     gap: .8rem;
-}
+} */
