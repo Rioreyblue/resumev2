@@ -25,6 +25,7 @@
     display: flex;
     align-items: center;
     gap: .5rem;
+    margin-bottom: 1rem;
 }
 .experience-container .location span svg {
     width: .9rem;   
@@ -33,4 +34,7 @@
 }
 .experience-container .experience-wrapper .box{
     font-size: var(--body-text);
+}
+.experience-container .work-summary{
+    padding-bottom: 2rem;
 }
