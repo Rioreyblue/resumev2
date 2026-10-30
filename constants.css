@@ -11,5 +11,6 @@
   /* content font */
   --article-title: clamp(1.3rem, 1.3rem + 0.5vw, 1.7rem);
   --article-sub-title: clamp(1rem, 1rem + 0.5vw, 1.2rem);
+  --article-sub-title: clamp(1rem, 1rem + 0.5vw, 1.2rem);
   --article-list: clamp(.6rem, .6rem + 0.5vw, 1rem);
 }

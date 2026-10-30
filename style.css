@@ -538,25 +538,6 @@ header .nav-footer .social-links{
     /* font-size: 1.2rem; */
     color: rgb(70,111,92);
 }
-/* .featured-container .right-section ul{
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-top: 1rem;
-    padding: 0;
-}
-.featured-container .right-section ul li{
-    list-style: none;
-    font-size: clamp(.6rem, .6rem + 0.5vw, 1rem);
-    font-weight: 400;
-    }
-    .featured-container .right-section ul li div{
-        padding: .3rem .7rem;
-        border-radius: 999px;
-        background-color: rgba(197,219,212,.50);
-        
-} */
 .tech-list{
     display: flex;
     gap: 1rem;
