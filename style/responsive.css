@@ -395,12 +395,13 @@
         font-size: .8rem;
         padding: 5px 10px;
     }
-
     .f-btn {
         margin-top: 1rem;
         gap: 1rem;
-
     }
-
+    /* .experience-container .experience-wrapper{
+        grid-template-columns: 1fr;
+        grid-gap: 0;
+    } */
 
 }
