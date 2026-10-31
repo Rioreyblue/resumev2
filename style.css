@@ -553,6 +553,9 @@ header .nav-footer .social-links{
     border-radius: 999px;
     background-color: rgba(197,219,212,.50);
 }
+.subtitle{
+    color: rgb(0, 204, 102);
+}
 
 .f-btn{
     font-size: clamp(.7rem, .7rem + 0.5vw, 1rem);
