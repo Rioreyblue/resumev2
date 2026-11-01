@@ -84,22 +84,22 @@
         text-align: center;
     }
 
-    .featured-container {
+    .container {
         height: auto;
         padding-bottom: 4rem;
     }
 
-    .featured-container .f-header {
+    .container .f-header {
         padding-top: 3rem;
         padding-bottom: 3rem;
     }
 
-    .featured-container .featured {
+    .container .featured {
         /* flex-direction: row; */
         /* height: auto; */
         width: 100%;
     }
-    .featured-container .featured .left-section {
+    .container .featured .left-section {
         width: 100%;
         /* border-radius: 0 10px 10px 0; */
         /* height: auto; */
@@ -362,35 +362,35 @@
         padding-bottom: 0;
     }
 
-    .featured-container .f-header {
+    .container .f-header {
         justify-content: center;
         align-items: center;
     }
 
-    .featured-container .featured {
+    .container .featured {
         flex-direction: column;
         width: 100%;
         height: auto;
         gap: 0;
 
     }
-    .featured-container .featured::before{
+    .container .featured::before{
         border-radius: 1rem;
         /* height: 110%; */
     }
-    .featured-container .left-section{
+    .container .left-section{
         height: 0;
     }
 
-    .featured-container .right-section{
+    .container .right-section{
         width: 100%;
     }
-    .featured-container .right-section .img {
+    .container .right-section .img {
         width: 100%;
         height: auto;
     }
 
-    .featured-container .left-section ul li div {
+    .container .left-section ul li div {
         font-size: .8rem;
         padding: 5px 10px;
     }
@@ -398,15 +398,19 @@
         margin-top: 1rem;
         gap: 1rem;
     }
-    .experience-container .experience-wrapper{
+    .container .experience-wrapper{
         grid-template-columns: 1fr;
         gap: 2rem;
     }
-    .experience-container .location{
+    .container .location{
         margin-bottom: 0;
     }
-    .experience-container .work-summary{
+    .container .work-summary{
         padding-bottom: 0;
     }
-
+    .container{
+    padding-top: 5rem;
+    padding-bottom: 15rem;
+    gap: 8rem;
+    }
 }

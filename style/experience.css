@@ -1,40 +1,40 @@
 @import '/constants.css';
 
-.experience-container{
+/* .container{
     display: flex;
     flex-direction: column;
     gap: 8rem;
     padding-top: 5rem;
     padding-bottom: 15rem;
-    /* border: solid 1px red; */
-}
-.experience-container .experience-header h1{
+    border: solid 1px red;
+} */
+.container .experience-header h1{
     font-size: var(--article-title);
 }
-.experience-container span{
+.container span{
     color: rgb(94,94,94);
     font-size: var(--info-details);
 }
-.experience-container .experience-wrapper{
+.container .experience-wrapper{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
 }
 
-.experience-container .location{
+.container .location{
     display: flex;
     align-items: center;
     gap: .5rem;
     margin-bottom: 1rem;
 }
-.experience-container .location span svg {
+.container .location span svg {
     width: .9rem;   
     height: .9rem;  
     stroke-width: 1.5px; 
 }
-.experience-container .experience-wrapper .box{
+.container .experience-wrapper .box{
     font-size: var(--body-text);
 }
-.experience-container .work-summary{
+.container .work-summary{
     padding-bottom: 2rem;
 }
