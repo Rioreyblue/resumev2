@@ -371,7 +371,7 @@
         flex-direction: column;
         width: 100%;
         height: auto;
-        gap: 2rem;
+        gap: 0;
 
     }
     .featured-container .featured::before{
@@ -400,6 +400,13 @@
     }
     .experience-container .experience-wrapper{
         grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .experience-container .location{
+        margin-bottom: 0;
+    }
+    .experience-container .work-summary{
+        padding-bottom: 0;
     }
 
 }
