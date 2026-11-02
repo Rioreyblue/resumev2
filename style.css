@@ -443,14 +443,7 @@ header .nav-footer .social-links{
 .triangle2 {animation-delay: 0.75s;}
 
 /* featured */
-.container{
-    /* height: 100dvh; */
-    display: flex;
-    flex-direction: column;
-    padding-top: 5rem;
-    /* padding-bottom: 15rem; */
-    gap: 4rem;
-}
+
 .container .f-header{
     font-size: clamp(.7rem, .7rem + 0.5vw, 1rem);
     /* padding-bottom: 4rem; */
