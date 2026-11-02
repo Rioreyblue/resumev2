@@ -1,7 +1,14 @@
 .project-wrapper{
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     grid-gap: 2rem;
+}
+
+.project-wrapper .box{
+    height: 25rem;
+    border-radius: 1rem;
+    border: solid 2px green;
+    /* width: 18rem; */
 }
 
 .project-wrapper .box .project-btn{
