@@ -1,0 +1,11 @@
+.project-wrapper{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 2rem;
+}
+
+.project-wrapper .box .project-btn{
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
