@@ -586,13 +586,14 @@ header .nav-footer .social-links{
     left: -3px;
     transform: rotate(-3deg);
 }
-.f-btn .circle-code{
+/* global-3 */
+.circle-code{
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.f-btn .circle-code a{
+.circle-code a{
     text-decoration: none;
     color: #fff;
     background-color: rgb(66,107,89);
@@ -601,7 +602,7 @@ header .nav-footer .social-links{
     border-radius: 50%;
     position: relative;
 }
-.f-btn .circle-code a::before{
+.circle-code a::before{
     content: "";
     z-index: -1;
     position: absolute;
