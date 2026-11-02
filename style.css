@@ -518,19 +518,18 @@ header .nav-footer .social-links{
     gap: .5rem;
     width: 40%;
 }
-.container .right-section h1{
+/* .container .right-section h1{
     font-size: clamp(1.3rem, 1.3rem + 0.5vw, 1.7rem);
 }
 .container .right-section h2{
     font-size: clamp(1rem, 1rem + 0.5vw, 1.2rem);
     font-weight: 200;
     line-height: 1.5rem;
-}
-.container .right-section .project-sumary{
+} */
+/* .container .right-section .project-sumary{
     font-size: clamp(.6rem, .6rem + 0.5vw, 1rem);
-    /* font-size: 1.2rem; */
     color: rgb(70,111,92);
-}
+} */
 .tech-list{
     display: flex;
     gap: 1rem;
