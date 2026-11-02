@@ -448,12 +448,12 @@ header .nav-footer .social-links{
     display: flex;
     flex-direction: column;
     padding-top: 5rem;
-    padding-bottom: 15rem;
-    gap: 8rem;
+    /* padding-bottom: 15rem; */
+    gap: 4rem;
 }
 .container .f-header{
     font-size: clamp(.7rem, .7rem + 0.5vw, 1rem);
-    padding-bottom: 7rem;
+    /* padding-bottom: 4rem; */
     display: flex;
     flex-direction: column;
     gap: .5rem;
@@ -570,10 +570,10 @@ header .nav-footer .social-links{
     border-radius: .4rem;
     position: relative;
 }
-.f-btn .take-a-look a:hover, .f-btn .github-code:hover{
+.f-btn .take-a-look a:hover, .f-btn .circle-code:hover{
     transform: scale(1.1);
 }
-.f-btn .take-a-look a, .f-btn .github-code{
+.f-btn .take-a-look a, .f-btn .circle-code{
     transition: all .2s ease;
 }
 .f-btn .take-a-look a::before{
@@ -586,13 +586,13 @@ header .nav-footer .social-links{
     left: -3px;
     transform: rotate(-3deg);
 }
-.f-btn .github-code{
+.f-btn .circle-code{
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.f-btn .github-code a{
+.f-btn .circle-code a{
     text-decoration: none;
     color: #fff;
     background-color: rgb(66,107,89);
@@ -601,7 +601,7 @@ header .nav-footer .social-links{
     border-radius: 50%;
     position: relative;
 }
-.f-btn .github-code a::before{
+.f-btn .circle-code a::before{
     content: "";
     z-index: -1;
     position: absolute;
