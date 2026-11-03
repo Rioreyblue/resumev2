@@ -6,6 +6,15 @@
 
 .project-wrapper .box{
     height: 25rem;
+    /* border-radius: 1rem; */
+    width: 18rem;
+    position: relative;
+}
+.project-wrapper .box::before{
+    content: '';
+    position: absolute;
+    height: 104%;
+    width: 104%;
     border-radius: 1rem;
     border: solid 2px rgba(19, 105, 19, 0.2);
     /* width: 18rem; */
