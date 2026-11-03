@@ -7,7 +7,7 @@
 .project-wrapper .box{
     height: 25rem;
     border-radius: 1rem;
-    border: solid 2px green;
+    border: solid 2px rgba(19, 105, 19, 0.2);
     /* width: 18rem; */
 }
 
