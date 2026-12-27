@@ -1,11 +1,11 @@
 /* CHANGED: removed debug red border, made grid responsive, and fixed card box layout */
-.project-wrapper{
+.project-wrapper {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 2rem;
 }
 
-.project-wrapper .box{
+.project-wrapper .box {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -16,34 +16,40 @@
     z-index: 1;
     transition: transform .2s ease;
 }
-.project-wrapper .box:hover{
+
+.project-wrapper .box:hover {
     transform: translateY(-4px);
 }
-.project-wrapper .box::before{
+
+.project-wrapper .box::before {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: 1rem;
-    border: solid 2px rgba(19, 105, 19, 0.2);
+    border: solid 2px var(--border-card);
+    /* CHANGED: use theme token */
     transform: rotate(-1.5deg);
     z-index: -1;
 }
-.project-wrapper .box::after{
+
+.project-wrapper .box::after {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: 1rem;
-    background-color: hsla(151, 100%, 10%, .032);
+    background-color: var(--bg-card);
+    /* CHANGED: use theme token */
     z-index: -1;
 }
 
-.project-wrapper .box .project-btn{
+.project-wrapper .box .project-btn {
     display: flex;
     gap: 1rem;
     justify-content: flex-end;
     margin-bottom: .5rem;
 }
-.project-wrapper .box .tech-list{
+
+.project-wrapper .box .tech-list {
     margin-top: auto;
     padding-top: 1rem;
 }

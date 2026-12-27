@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-:root{
+:root {
   /* header font */
   --text-header-title: clamp(0.8rem, 0.8rem + 0.5vw, 1.3rem);
   --text-header-sub-title: clamp(0.4rem, 0.4rem + 0.5vw, .8rem);
@@ -11,6 +11,59 @@
   /* content font */
   --article-title: clamp(1.3rem, 1.3rem + 0.5vw, 1.7rem);
   --article-sub-title: clamp(1rem, 1rem + 0.5vw, 1.2rem);
-  --article-sub-title: clamp(1rem, 1rem + 0.5vw, 1.2rem);
   --article-list: clamp(.6rem, .6rem + 0.5vw, 1rem);
+
+  /* ADDED: Light theme color tokens */
+  --bg: rgb(240, 255, 253);
+  --bg-header: rgba(240, 255, 253, 0.3);
+  --bg-surface: rgb(66, 107, 89);
+  /* buttons, theme toggle, social icons */
+  --bg-surface-soft: rgba(197, 219, 212, 0.5);
+  /* tech badges, mobile chips */
+  --bg-card: hsla(151, 100%, 10%, 0.032);
+  --bg-nav-active: rgb(211, 252, 236);
+
+  --text-primary: rgb(0, 51, 26);
+  --text-secondary: rgb(70, 111, 92);
+  --text-muted: rgb(120, 153, 140);
+  --text-meta: rgb(94, 94, 94);
+  --text-subtitle: var(--text-primary);
+  --text-on-surface: #f1f1f1;
+  --text-on-accent: #ffffff;
+
+  --border: #cccccc;
+  --border-card: rgba(19, 105, 19, 0.2);
+
+  --accent: rgb(0, 204, 102);
+  --accent-soft: rgba(0, 204, 102, 0.15);
+  --triangle-bg: #646464;
+  --header-icon-color: #f1f1f1;
+  --theme-inactive-color: #f1f1f1;
+}
+
+/* ADDED: Dark theme color counterparts (neutral #171717 charcoal + #00cc66 accent) */
+[data-theme="dark"] {
+  --bg: #171717;
+  --bg-header: rgba(23, 23, 23, 0.85);
+  --bg-surface: #2c2c2c;
+  --bg-surface-soft: #2c2c2c;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-nav-active: rgba(0, 204, 102, 0.15);
+
+  --text-primary: #f5f5f5;
+  --text-secondary: #a3a3a3;
+  --text-muted: #a3a3a3;
+  --text-meta: #a3a3a3;
+  --text-subtitle: var(--accent);
+  --text-on-surface: #f5f5f5;
+  --text-on-accent: #ffffff;
+
+  --border: rgba(255, 255, 255, 0.1);
+  --border-card: rgba(255, 255, 255, 0.08);
+
+  --accent: #00cc66;
+  --accent-soft: rgba(0, 204, 102, 0.15);
+  --triangle-bg: #404040;
+  --header-icon-color: #00cc66;
+  --theme-inactive-color: #a3a3a3;
 }
