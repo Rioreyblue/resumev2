@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-:root {
+:root{
   /* header font */
   --text-header-title: clamp(0.8rem, 0.8rem + 0.5vw, 1.3rem);
   --text-header-sub-title: clamp(0.4rem, 0.4rem + 0.5vw, .8rem);
@@ -16,10 +16,8 @@
   /* ADDED: Light theme color tokens */
   --bg: rgb(240, 255, 253);
   --bg-header: rgba(240, 255, 253, 0.3);
-  --bg-surface: rgb(66, 107, 89);
-  /* buttons, theme toggle, social icons */
-  --bg-surface-soft: rgba(197, 219, 212, 0.5);
-  /* tech badges, mobile chips */
+  --bg-surface: rgb(66, 107, 89);              /* buttons, theme toggle, social icons */
+  --bg-surface-soft: rgba(197, 219, 212, 0.5); /* tech badges, mobile chips */
   --bg-card: hsla(151, 100%, 10%, 0.032);
   --bg-nav-active: rgb(211, 252, 236);
 
