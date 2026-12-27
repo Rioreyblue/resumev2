@@ -47,6 +47,35 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+// ADDED: theme toggle (light / system / dark)
+const themeBtns = document.querySelectorAll('.theme-tooltip div');
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function applyTheme(mode) {
+  const isDark = mode === 'dark' || (mode === 'system' && systemDark.matches);
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  localStorage.setItem('theme', mode);
+
+  themeBtns.forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.theme === mode);
+  });
+}
+
+// Apply saved theme on load (defaults to system)
+applyTheme(localStorage.getItem('theme') || 'system');
+
+// Switch theme when a button is clicked
+themeBtns.forEach(btn => {
+  btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+});
+
+// Follow OS theme changes when system mode is selected
+systemDark.addEventListener('change', () => {
+  if ((localStorage.getItem('theme') || 'system') === 'system') {
+    applyTheme('system');
+  }
+});
+
 // resume
 // smooth scroll for in-page anchor links only
 // document.querySelectorAll('a[href^="#"]').forEach(a => {

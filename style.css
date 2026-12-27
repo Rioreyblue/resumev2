@@ -103,10 +103,30 @@ header .author .title{
     /* margin-top: 10px; */
 }
 
+/* CHANGED: aligned icon buttons beside theme toggle */
 header .header-actions{
     display: flex;
+    align-items: center;
+    gap: .4rem;
     margin-bottom: 1rem;
     color: #f1f1f1;
+}
+
+/* ADDED: bot and terminal icon buttons beside theme toggle */
+.header-actions .header-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .25rem;
+    background-color: rgb(66,107,89);
+    color: #f1f1f1; /* CHANGED: follow light theme button icon color */
+    border: .5px solid #ccc;
+    border-radius: .4rem;
+    cursor: pointer;
+}
+.header-actions .header-icon-btn svg {
+    height: 16px;
+    width: 16px;
 }
 
 .header-actions .theme-tooltip {
@@ -124,13 +144,17 @@ header .header-actions{
     height: 16px;
     width: 16px;
 }
+/* CHANGED: added cursor, flex alignment, and active state for theme toggle buttons */
 .header-actions .theme-tooltip div{
     border-radius: .2rem;
     padding: .1rem .4rem;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
 }
-.header-actions .theme-tooltip div:active{
-    background-color: red;
+.header-actions .theme-tooltip div.active{
+    background-color: rgb(0, 204, 102);
+    color: #f1f1f1; /* CHANGED: match theme button icon color */
 }
 
 header .navigations {
@@ -604,4 +628,53 @@ header .nav-footer .social-links{
     top: 0%;
     border: solid 1px rgb(0,51,26);
     border-radius: 50%;
+}
+
+/* ADDED: Dark theme styles (toggled via data-theme="dark" on <html>) */
+[data-theme="dark"] body {
+    color: rgb(225, 245, 236);
+    background-color: #171717; /* CHANGED: updated dark mode background to #171717 */
+}
+[data-theme="dark"] header {
+    background-color: rgba(23, 23, 23, 0.85); /* CHANGED: matched #171717 */
+    border-color: rgba(120, 153, 140, 0.25);
+}
+[data-theme="dark"] header .author,
+[data-theme="dark"] .nav-footer .description {
+    border-color: rgba(120, 153, 140, 0.25);
+}
+[data-theme="dark"] .nav-footer .highlight {
+    color: rgb(225, 245, 236);
+}
+[data-theme="dark"] .general-summary,
+[data-theme="dark"] .container span {
+    color: rgb(160, 190, 176);
+}
+[data-theme="dark"] .tech-used {
+    background-color: rgba(66, 107, 89, 0.35);
+}
+[data-theme="dark"] .container .featured::before {
+    border-color: rgba(0, 204, 102, 0.25);
+}
+[data-theme="dark"] .container .featured::after {
+    background-color: rgba(0, 204, 102, 0.04);
+}
+[data-theme="dark"] header .navigations li:has(a.active) svg {
+    background-color: rgba(0, 204, 102, 0.15);
+}
+/* CHANGED: match theme toggle and icon buttons to dark theme (#171717) */
+[data-theme="dark"] .header-actions .theme-tooltip,
+[data-theme="dark"] .header-actions .header-icon-btn {
+    background-color: #262626;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+[data-theme="dark"] .header-actions .theme-tooltip {
+    color: #a3a3a3;
+}
+[data-theme="dark"] .header-actions .theme-tooltip div.active {
+    background-color: rgb(0, 204, 102);
+    color: #fff;
+}
+[data-theme="dark"] .header-actions .header-icon-btn {
+    color: rgb(0, 204, 102);
 }
