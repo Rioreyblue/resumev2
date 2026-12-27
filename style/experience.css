@@ -1,4 +1,5 @@
-@import '/constants.css';
+/* CHANGED: fixed root-relative import path */
+@import '../constants.css';
 
 /* .container{
     display: flex;

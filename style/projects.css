@@ -1,32 +1,49 @@
+/* CHANGED: removed debug red border, made grid responsive, and fixed card box layout */
 .project-wrapper{
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    place-items: center;
-    grid-gap: 2rem;
-    border: solid 2px red;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
 }
 
 .project-wrapper .box{
-    height: 25rem;
-    /* border-radius: 1rem; */
-    width: 18rem;
     position: relative;
-    /* display: flex;
-    justify-content: center;
-    align-items: center; */
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    padding: 1.5rem;
+    min-height: 22rem;
+    box-sizing: border-box;
+    z-index: 1;
+    transition: transform .2s ease;
+}
+.project-wrapper .box:hover{
+    transform: translateY(-4px);
 }
 .project-wrapper .box::before{
     content: '';
     position: absolute;
-    height: 104%;
-    width: 104%;
+    inset: 0;
     border-radius: 1rem;
     border: solid 2px rgba(19, 105, 19, 0.2);
-    /* width: 18rem; */
+    transform: rotate(-1.5deg);
+    z-index: -1;
+}
+.project-wrapper .box::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+    background-color: hsla(151, 100%, 10%, .032);
+    z-index: -1;
 }
 
 .project-wrapper .box .project-btn{
     display: flex;
     gap: 1rem;
     justify-content: flex-end;
+    margin-bottom: .5rem;
+}
+.project-wrapper .box .tech-list{
+    margin-top: auto;
+    padding-top: 1rem;
 }

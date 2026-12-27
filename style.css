@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-@import '/constants.css';
+/* CHANGED: fixed root-relative import path */
+@import './constants.css';
 
 html{scroll-behavior: smooth;}
 *{
@@ -50,7 +51,8 @@ header{
 
 header .author .name,
 header .author .title,
-header .author .adaptive-btn div,
+/* CHANGED: replaced stale .adaptive-btn selector with .theme-tooltip */
+header .header-actions .theme-tooltip div,
 header .navigations > li,
 header .nav-footer .social-links > li,
 header .nav-footer > span,
@@ -62,9 +64,9 @@ header .nav-footer .description {
 
 header .author .name                               { animation-delay: 0.00s; }
 header .author .title                              { animation-delay: 0.06s; }
-header .author .adaptive-btn div:nth-child(1)   { animation-delay: 0.12s; }
-header .author .adaptive-btn div:nth-child(2)   { animation-delay: 0.18s; }
-header .author .adaptive-btn div:nth-child(3)   { animation-delay: 0.24s; }
+header .header-actions .theme-tooltip div:nth-child(1) { animation-delay: 0.12s; }
+header .header-actions .theme-tooltip div:nth-child(2) { animation-delay: 0.18s; }
+header .header-actions .theme-tooltip div:nth-child(3) { animation-delay: 0.24s; }
 
 header .navigations > li:nth-child(1)              { animation-delay: 0.30s; }
 header .navigations > li:nth-child(2)              { animation-delay: 0.36s; }
@@ -291,6 +293,7 @@ header .nav-footer .social-links{
 
 /* intro */
 .intro-container{
+    position: relative; /* CHANGED: anchor decorative triangles inside hero */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -314,6 +317,8 @@ header .nav-footer .social-links{
 }
 .intro-container img{
     /* position: absolute; */
+    position: relative; /* CHANGED: keep above decorative triangles */
+    z-index: 1;
     width: clamp(18rem, 40vw, 18.75rem); 
     height: auto;
     animation: fromLeft 2.25s ease-in-out forwards;
@@ -346,6 +351,8 @@ header .nav-footer .social-links{
 .intro-container .right-section .intro-btn div {animation-delay: 0.8s;}
 
 .intro-container .right-section {
+    position: relative; /* CHANGED: keep text and buttons above decorative triangles */
+    z-index: 1;
     height: auto;
     width: 100%;
     display: flex;
@@ -360,7 +367,7 @@ header .nav-footer .social-links{
     /* font-size: 4rem; */
     font-size: clamp(1.5rem, 1.5rem + 2vw, 4rem);
     font-weight: bold;
-    line-height: 4rem;
+    line-height: 1.1; /* CHANGED: fluid line-height instead of fixed 4rem */
 }
 .intro-container .right-section .quotes span{
     color: rgb(0, 204, 102);
@@ -368,6 +375,10 @@ header .nav-footer .social-links{
 .intro-container .right-section .intro-btn{
     display: flex;
     gap: 1rem;
+}
+/* CHANGED: isolate stacking context so tilted ::before outlines stay behind buttons */
+.intro-container .right-section .intro-btn > div{
+    isolation: isolate;
 }
 .intro-container .right-section .intro-btn .action-btn a{
     padding: clamp(.3rem, .3rem + .3vw, .6rem);
@@ -377,7 +388,6 @@ header .nav-footer .social-links{
     justify-content: center;
     align-items: center;
     position: relative;
-    z-index: -1;
 }
 .intro-container .right-section .intro-btn .action-btn a::before{
     content: "";
@@ -389,6 +399,7 @@ header .nav-footer .social-links{
     transform: rotate(-3.5deg);
     top: -2%;
     left: 2%;
+    z-index: -1; /* CHANGED: keep outline behind button fill */
 }
 .intro-container .right-section .intro-btn a{
     text-decoration: none;
@@ -422,29 +433,32 @@ header .nav-footer .social-links{
     transform: scale(1.1);
 }
 
+/* CHANGED: anchored decorative triangles cleanly inside hero behind content */
 .triangle {
   position: absolute;
   height: 60px;
   width: 60px;
-  z-index: 1;
+  z-index: 0;
+  pointer-events: none;
   background-color: #646464;
   -webkit-clip-path: polygon(52% 16%,0 100%,100% 100%);
   clip-path: polygon(52% 16%,0 100%,100% 100%);
   transform: rotate(30deg);
-  left: 55dvw;
-  bottom: 20%;
+  right: 6%;
+  bottom: 18%;
 }
 .triangle2 {
   position: absolute;
   height: 60px;
   width: 60px;
+  z-index: 0;
+  pointer-events: none;
   background-color: hsl(150,100%,40%);
   -webkit-clip-path: polygon(52% 16%,0 100%,100% 100%);
   clip-path: polygon(52% 16%,0 100%,100% 100%);
   transform: rotate(30deg);
-  /* opacity: 36%; */
-  left: 54.3dvw;
-  bottom: 20%;
+  right: 7.2%;
+  bottom: 18%;
 }
 .triangle, .triangle2 {
     opacity: 0;
@@ -653,10 +667,12 @@ header .nav-footer .social-links{
 [data-theme="dark"] .tech-used {
     background-color: rgba(66, 107, 89, 0.35);
 }
-[data-theme="dark"] .container .featured::before {
+[data-theme="dark"] .container .featured::before,
+[data-theme="dark"] .project-wrapper .box::before {
     border-color: rgba(0, 204, 102, 0.25);
 }
-[data-theme="dark"] .container .featured::after {
+[data-theme="dark"] .container .featured::after,
+[data-theme="dark"] .project-wrapper .box::after {
     background-color: rgba(0, 204, 102, 0.04);
 }
 [data-theme="dark"] header .navigations li:has(a.active) svg {
