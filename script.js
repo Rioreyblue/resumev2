@@ -79,15 +79,43 @@ systemDark.addEventListener('change', () => {
   }
 });
 
-// ADDED: scroll-reveal animation (fade up into view, matching reference About section)
-const revealEls = document.querySelectorAll('.reveal');
+// CHANGED: global staggered scroll-reveal across all sections (matches eugenebadato.com fade-up feel)
+const revealSelectors = [
+  '.f-header',
+  '.featured',
+  'project-header',
+  '.project-wrapper .box',
+  '.experience-header',
+  '.experience-wrapper .box',
+  '.about-card',
+  '.about-collage',
+  '.contact-intro',
+  '.contact-card'
+].join(', ');
+
+const revealEls = document.querySelectorAll(revealSelectors);
+revealEls.forEach(el => {
+  el.classList.add('reveal');
+  // Stagger sibling items inside the same grid/section (max 320ms so scrolling feels snappy)
+  const siblings = [...el.parentElement.children].filter(child => child.matches(revealSelectors));
+  const idx = siblings.indexOf(el);
+  if (idx > 0) el.style.transitionDelay = `${Math.min(idx * 80, 320)}ms`;
+});
+
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
-    entry.target.classList.add('in-view');
-    revealObserver.unobserve(entry.target);
+    const el = entry.target;
+    el.classList.add('in-view');
+    // Clear entrance delay after finishing so card hover effects respond immediately
+    el.addEventListener('transitionend', () => {
+      el.style.transitionDelay = '';
+      el.style.willChange = 'auto';
+    }, { once: true });
+    revealObserver.unobserve(el);
   });
-}, { threshold: 0.15 });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
 revealEls.forEach(el => revealObserver.observe(el));
 
 // ADDED: copy email button in Contacts section

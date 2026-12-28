@@ -533,17 +533,7 @@ header .nav-footer .social-links{
     background-color: var(--bg-card); /* CHANGED: use theme token */
     z-index: -1;
 }
-.container > .f-header,
-.container >.featured {
-    opacity: 0;
-    animation: fadeOut 1s ease-in-out forwards;
-}
-.container .f-header:nth-child(1) {animation-delay: 0s;}
-.container .f-header:nth-child(2)  {animation-delay: 0.10s;}
-.container .featured:nth-child(1){ animation-delay: 0.20s;}
-.container .featured:nth-child(2){ animation-delay: 0.30s;}
-.container .featured:nth-child(3){ animation-delay: 0.40s;}
-.container .featured:nth-child(4){ animation-delay: 0.50s;}
+/* CHANGED: removed on-load fadeOut so Featured animates on scroll via .reveal in general.css & script.js */
 
 .container .featured .left-section{
     width: 60%;

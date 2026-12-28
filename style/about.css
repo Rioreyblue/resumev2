@@ -6,19 +6,7 @@
     align-items: center;
 }
 
-/* Scroll reveal (matches translateY(20px) + opacity fade-in) */
-.reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity .55s ease, transform .55s ease;
-}
-.reveal.in-view {
-    opacity: 1;
-    transform: translateY(0);
-}
-.about-collage.reveal {
-    transition-delay: .12s;
-}
+/* CHANGED: .reveal moved to style/general.css so all sections share the same scroll animation */
 
 /* Left card with flat fill + tilted outer outline (::after) */
 .about-card {
