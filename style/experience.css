@@ -1,41 +1,102 @@
-/* CHANGED: fixed root-relative import path */
+/* CHANGED: upgraded Experience section with tilted cards, date badges, hierarchy, and theme tokens */
 @import '../constants.css';
 
-/* .container{
-    display: flex;
-    flex-direction: column;
-    gap: 8rem;
-    padding-top: 5rem;
-    padding-bottom: 15rem;
-    border: solid 1px red;
-} */
-.container .experience-header h1{
+.container .experience-header h1 {
     font-size: var(--article-title);
 }
-.container span{
-    color: var(--text-meta); /* CHANGED: use theme token */
-    font-size: var(--info-details);
-}
-.container .experience-wrapper{
+
+.container .experience-wrapper {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.75rem;
 }
 
-.container .location{
+.container .experience-wrapper .box {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    padding: 1.6rem 1.75rem;
+    border-radius: 1.25rem;
+    background-color: var(--bg-card);
+    font-size: var(--body-text);
+    box-sizing: border-box;
+    transition: transform .2s ease, opacity .55s ease;
+}
+.container .experience-wrapper .box::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: solid 2px var(--border-card);
+    border-radius: 1.25rem;
+    transform: rotate(-1deg);
+    z-index: -1;
+    pointer-events: none;
+}
+.container .experience-wrapper .box.in-view:hover {
+    transform: translateY(-4px);
+}
+
+.exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: .75rem;
+    flex-wrap: wrap;
+}
+.system-name {
+    font-size: clamp(1rem, .95rem + .4vw, 1.2rem);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.25;
+}
+.industry {
+    font-size: var(--info-details);
+    color: var(--text-muted);
+}
+.date-badge {
+    font-size: .72rem;
+    color: var(--text-meta);
+    background-color: var(--bg-surface-soft);
+    border: solid .5px var(--border);
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.position {
+    font-size: var(--body-text);
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: .15rem;
+}
+
+.container .location {
     display: flex;
     align-items: center;
-    gap: .5rem;
-    margin-bottom: 1rem;
+    gap: .4rem;
+    color: var(--text-meta);
+    font-size: var(--info-details);
+    margin-bottom: .35rem;
 }
-.container .location span svg {
-    width: .9rem;   
-    height: .9rem;  
-    stroke-width: 1.5px; 
+.container .location svg {
+    width: .85rem;
+    height: .85rem;
+    stroke-width: 1.6px;
 }
-.container .experience-wrapper .box{
-    font-size: var(--body-text);
+
+.container .work-summary {
+    color: var(--text-secondary);
+    line-height: 1.6;
 }
-.container .work-summary{
-    padding-bottom: 2rem;
+
+.container .experience-wrapper .tech-list {
+    margin-top: auto;
+    padding-top: 1rem;
+    gap: .45rem;
+}
+.container .experience-wrapper .tech-used {
+    font-size: var(--info-details);
+    color: var(--text-primary);
 }
