@@ -481,46 +481,59 @@
         </section>
 
 
-        <!-- ADDED: About section (dummy content + placeholder image) -->
+        <!-- CHANGED: About section redesigned (tilted bio card + 2x2 photo collage) -->
         <section id="abouts" class="container">
-            <div class="f-header">
-                <h1>About Me</h1>
-                <p class="subtitle">a bit about how I work and what I build</p>
-            </div>
+            <div class="about-layout">
+                <article class="about-card reveal">
+                    <ul class="about-socials">
+                        <li><a href="https://github.com/Rioreyblue" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ri-github-fill"></i></a></li>
+                        <li><a href="#" aria-label="WhatsApp"><i class="ri-whatsapp-fill"></i></a></li>
+                        <li><a href="#" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a></li>
+                        <li><a href="#" aria-label="X"><i class="ri-twitter-x-fill"></i></a></li>
+                    </ul>
 
-            <div class="about-wrapper">
-                <div class="about-media">
-                    <img src="src/imgs/about-placeholder.png" alt="Rey Francisco placeholder portrait">
-                </div>
-
-                <div class="about-content">
-                    <h2 class="general-title">Hey, I'm Rey Francisco</h2>
-                    <p class="general-subtitle">Full-Stack Engineer · Philippines</p>
-                    <p class="general-summary">
-                        I build practical software across desktop, web, and mobile — from payroll and booking systems to
-                        Flutter apps wired up to ESP32 hardware. Most of my work starts with a messy real-world workflow
-                        and ends with something fast, simple, and easy to maintain.
-                    </p>
-                    <p class="general-summary">
-                        Replace this sample bio with a short note about what you're currently studying, building, or
-                        looking for next. Keep it plain and specific to the kind of projects you enjoy most.
-                    </p>
-
-                    <div class="about-stack">
-                        <span class="about-label">Core Stack</span>
-                        <ul class="tech-list">
-                            <li class="tech-used">JavaScript</li>
-                            <li class="tech-used">PHP</li>
-                            <li class="tech-used">Python</li>
-                            <li class="tech-used">Flutter</li>
-                            <li class="tech-used">Dart</li>
-                            <li class="tech-used">React</li>
-                            <li class="tech-used">PostgreSQL</li>
-                            <li class="tech-used">MySQL</li>
-                            <li class="tech-used">Firebase</li>
-                            <li class="tech-used">ESP32 / IoT</li>
-                        </ul>
+                    <div class="about-heading-group">
+                        <h2 class="general-title">Meet the Dev</h2>
+                        <p class="about-tagline">build, break, learn, ship.</p>
                     </div>
+
+                    <p class="general-summary">
+                        I build practical full-stack software across desktop, web, and mobile — from payroll and
+                        booking workflows to Flutter apps talking directly to ESP32 hardware. I care more about clean,
+                        reliable tools that people actually enjoy using than over-engineered hype.
+                    </p>
+                    <p class="general-summary">
+                        Some of my recent builds include HRMAX, a 12-in-1 HR and payroll platform; Energy Smart, a
+                        real-time IoT monitoring app; Choose Your Own Adventure, an LLM-powered branching story game;
+                        and Casa De Pensiones for local hotel management.
+                    </p>
+                    <p class="general-summary">
+                        Outside project deadlines, I like experimenting with new stacks, sharpening my UI craft, and
+                        replacing dummy paragraphs like this one with real stories from the builds that taught me the
+                        most.
+                    </p>
+
+                    <ul class="about-tags">
+                        <li class="tech-used">full-stack</li>
+                        <li class="tech-used">iot &amp; mobile</li>
+                        <li class="tech-used">ui craft</li>
+                        <li class="tech-used">learning</li>
+                    </ul>
+                </article>
+
+                <div class="about-collage reveal">
+                    <figure class="about-photo">
+                        <img src="src/imgs/about-1.png" alt="Dummy photo 1 — replace with your own">
+                    </figure>
+                    <figure class="about-photo">
+                        <img src="src/imgs/about-2.png" alt="Dummy photo 2 — replace with your own">
+                    </figure>
+                    <figure class="about-photo">
+                        <img src="src/imgs/about-3.png" alt="Dummy photo 3 — replace with your own">
+                    </figure>
+                    <figure class="about-photo">
+                        <img src="src/imgs/about-4.png" alt="Dummy photo 4 — replace with your own">
+                    </figure>
                 </div>
             </div>
         </section>

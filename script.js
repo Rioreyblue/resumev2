@@ -79,6 +79,17 @@ systemDark.addEventListener('change', () => {
   }
 });
 
+// ADDED: scroll-reveal animation (fade up into view, matching reference About section)
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('in-view');
+    revealObserver.unobserve(entry.target);
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => revealObserver.observe(el));
+
 // ADDED: copy email button in Contacts section
 const copyEmailBtn = document.getElementById('copyEmailBtn');
 const contactEmail = document.getElementById('contactEmail');
