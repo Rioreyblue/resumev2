@@ -9,12 +9,17 @@
     <link rel="stylesheet" href="style/general.css">
     <link rel="stylesheet" href="style/experience.css">
     <link rel="stylesheet" href="style/projects.css">
+    <!-- ADDED: About and Contacts section stylesheets -->
+    <link rel="stylesheet" href="style/about.css">
+    <link rel="stylesheet" href="style/contacts.css">
     <link rel="stylesheet" href="style/responsive.css">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
     <script src="script.js" defer></script>
+    <!-- ADDED: Cloudflare Turnstile script (explicit render for light/dark sync) -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=initTurnstile&render=explicit" defer></script>
 </head>
 
 <body>
@@ -476,9 +481,119 @@
         </section>
 
 
-        <!-- about -->
+        <!-- ADDED: About section (dummy content + placeholder image) -->
+        <section id="abouts" class="container">
+            <div class="f-header">
+                <h1>About Me</h1>
+                <p class="subtitle">a bit about how I work and what I build</p>
+            </div>
 
-        <!-- Contact section -->
+            <div class="about-wrapper">
+                <div class="about-media">
+                    <img src="src/imgs/about-placeholder.png" alt="Rey Francisco placeholder portrait">
+                </div>
+
+                <div class="about-content">
+                    <h2 class="general-title">Hey, I'm Rey Francisco</h2>
+                    <p class="general-subtitle">Full-Stack Engineer · Philippines</p>
+                    <p class="general-summary">
+                        I build practical software across desktop, web, and mobile — from payroll and booking systems to
+                        Flutter apps wired up to ESP32 hardware. Most of my work starts with a messy real-world workflow
+                        and ends with something fast, simple, and easy to maintain.
+                    </p>
+                    <p class="general-summary">
+                        Replace this sample bio with a short note about what you're currently studying, building, or
+                        looking for next. Keep it plain and specific to the kind of projects you enjoy most.
+                    </p>
+
+                    <div class="about-stack">
+                        <span class="about-label">Core Stack</span>
+                        <ul class="tech-list">
+                            <li class="tech-used">JavaScript</li>
+                            <li class="tech-used">PHP</li>
+                            <li class="tech-used">Python</li>
+                            <li class="tech-used">Flutter</li>
+                            <li class="tech-used">Dart</li>
+                            <li class="tech-used">React</li>
+                            <li class="tech-used">PostgreSQL</li>
+                            <li class="tech-used">MySQL</li>
+                            <li class="tech-used">Firebase</li>
+                            <li class="tech-used">ESP32 / IoT</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHANGED: Contact section redesigned to match reference + Cloudflare Turnstile -->
+        <section id="contacts" class="container">
+            <div class="contact-layout">
+                <div class="contact-intro">
+                    <h1 class="contact-heading">Let's Build Something <span>Together</span></h1>
+                    <p class="general-summary">
+                        Got a project in mind? Want to collaborate on something ambitious? I'd love to hear from you.
+                    </p>
+
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <i data-lucide="clock"></i>
+                            <span>Usually responds within 24 hours</span>
+                        </div>
+                        <div class="contact-item">
+                            <i data-lucide="map-pin"></i>
+                            <span>Based in the Philippines</span>
+                        </div>
+                        <div class="contact-item">
+                            <i data-lucide="mail"></i>
+                            <a id="contactEmail" href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=franciscorey702@gmail.com" target="_blank" rel="noopener noreferrer">franciscorey702@gmail.com</a>
+                            <button type="button" class="copy-email-btn" id="copyEmailBtn" title="Copy email" aria-label="Copy email">
+                                <i data-lucide="copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <form class="contact-form" id="contactForm">
+                        <div class="contact-row">
+                            <div class="contact-field">
+                                <label for="contactName">Your Name</label>
+                                <input type="text" id="contactName" name="name" placeholder="Juan Dela Cruz" required>
+                            </div>
+                            <div class="contact-field">
+                                <label for="contactFrom">Your Email</label>
+                                <input type="email" id="contactFrom" name="email" placeholder="hello@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="contact-field">
+                            <label>What are you looking for?</label>
+                            <div class="service-chips" id="serviceChips">
+                                <button type="button" class="tech-used service-chip" data-value="web-development">web-development</button>
+                                <button type="button" class="tech-used service-chip" data-value="mobile-iot">mobile-iot</button>
+                                <button type="button" class="tech-used service-chip" data-value="ui/ux-design">ui/ux-design</button>
+                                <button type="button" class="tech-used service-chip" data-value="consulting">consulting</button>
+                                <button type="button" class="tech-used service-chip" data-value="other">other</button>
+                            </div>
+                            <input type="hidden" name="service" id="contactService">
+                        </div>
+
+                        <div class="contact-field">
+                            <label for="contactMessage">Your Message</label>
+                            <textarea id="contactMessage" name="message" rows="5" placeholder="Tell me about your project or idea..." required></textarea>
+                        </div>
+
+                        <!-- ADDED: Cloudflare Turnstile verification container -->
+                        <div id="turnstileWidget" class="turnstile-wrap"></div>
+
+                        <div class="contact-actions">
+                            <button type="submit" class="contact-submit">send message</button>
+                            <span class="contact-status" id="contactStatus" aria-live="polite"></span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
 </body>
 

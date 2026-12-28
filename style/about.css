@@ -1,0 +1,65 @@
+/* ADDED: About section styles matching portfolio theme tokens and tilted-card motif */
+.about-wrapper {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.about-media {
+    position: relative;
+    isolation: isolate;
+}
+.about-media::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: solid 2px var(--border-card);
+    border-radius: 1rem;
+    transform: rotate(-2deg);
+    z-index: -1;
+}
+.about-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 1rem;
+    border: solid 1px var(--border);
+    background-color: var(--bg-surface);
+}
+
+.about-content {
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+}
+.about-content .general-summary {
+    max-width: 60ch;
+}
+
+.about-stack {
+    margin-top: .5rem;
+}
+.about-label {
+    display: block;
+    font-size: var(--info-details);
+    color: var(--text-muted);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-bottom: .25rem;
+}
+.about-stack .tech-list {
+    margin-top: .4rem;
+    gap: .5rem;
+}
+
+@media (max-width: 900px) {
+    .about-wrapper {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .about-media {
+        max-width: 260px;
+    }
+}

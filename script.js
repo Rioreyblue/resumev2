@@ -59,6 +59,9 @@ function applyTheme(mode) {
   themeBtns.forEach(btn => {
     btn.classList.toggle('active', btn.dataset.theme === mode);
   });
+
+  // ADDED: keep Cloudflare Turnstile synced with light/dark theme
+  if (typeof renderTurnstile === 'function') renderTurnstile();
 }
 
 // Apply saved theme on load (defaults to system)
@@ -75,6 +78,109 @@ systemDark.addEventListener('change', () => {
     applyTheme('system');
   }
 });
+
+// ADDED: copy email button in Contacts section
+const copyEmailBtn = document.getElementById('copyEmailBtn');
+const contactEmail = document.getElementById('contactEmail');
+if (copyEmailBtn && contactEmail) {
+  copyEmailBtn.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(contactEmail.textContent.trim());
+    const status = document.getElementById('contactStatus');
+    if (status) {
+      status.textContent = 'Email copied!';
+      setTimeout(() => (status.textContent = ''), 2000);
+    }
+  });
+}
+
+// CHANGED: updated to your real Cloudflare Turnstile Site Key (keep Secret Key strictly on your backend!)
+const TURNSTILE_SITE_KEY = '0x4AAAAAAHF1z57hGJ9i92IG';
+const CONTACT_ENDPOINT = ''; // Paste your backend / Cloudflare Worker / Formspree URL here
+let turnstileWidgetId = null;
+let turnstileToken = '';
+
+function renderTurnstile() {
+  const container = document.getElementById('turnstileWidget');
+  if (!window.turnstile || !container) return;
+
+  if (turnstileWidgetId !== null) {
+    turnstile.remove(turnstileWidgetId);
+    turnstileWidgetId = null;
+    turnstileToken = '';
+  }
+
+  turnstileWidgetId = turnstile.render(container, {
+    sitekey: TURNSTILE_SITE_KEY,
+    theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+    callback: token => { turnstileToken = token; },
+    'expired-callback': () => { turnstileToken = ''; },
+    'error-callback': () => { turnstileToken = ''; }
+  });
+}
+
+// Called automatically by Cloudflare api.js (?onload=initTurnstile&render=explicit)
+window.initTurnstile = renderTurnstile;
+
+// ADDED: selectable service pills in Contacts form
+const serviceChips = document.querySelectorAll('.service-chip');
+const contactService = document.getElementById('contactService');
+serviceChips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    const isActive = chip.classList.contains('active');
+    serviceChips.forEach(c => c.classList.remove('active'));
+    chip.classList.toggle('active', !isActive);
+    if (contactService) contactService.value = isActive ? '' : chip.dataset.value;
+  });
+});
+
+// CHANGED: Contacts form submit handler wired with Turnstile token check + optional backend fetch
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const status = document.getElementById('contactStatus');
+
+    if (!turnstileToken) {
+      if (status) status.textContent = 'Please complete the Cloudflare verification first.';
+      return;
+    }
+
+    const payload = {
+      name: contactForm.name.value.trim(),
+      email: contactForm.email.value.trim(),
+      service: contactService?.value || '',
+      message: contactForm.message.value.trim(),
+      turnstileToken
+    };
+
+    if (!CONTACT_ENDPOINT) {
+      if (status) status.textContent = 'Verified! Add your CONTACT_ENDPOINT in script.js to send emails.';
+      contactForm.reset();
+      serviceChips.forEach(c => c.classList.remove('active'));
+      if (window.turnstile && turnstileWidgetId !== null) turnstile.reset(turnstileWidgetId);
+      turnstileToken = '';
+      return;
+    }
+
+    try {
+      if (status) status.textContent = 'Sending...';
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Request failed');
+      if (status) status.textContent = 'Message sent! I will reply soon.';
+      contactForm.reset();
+      serviceChips.forEach(c => c.classList.remove('active'));
+    } catch {
+      if (status) status.textContent = 'Failed to send. Please email me directly.';
+    } finally {
+      if (window.turnstile && turnstileWidgetId !== null) turnstile.reset(turnstileWidgetId);
+      turnstileToken = '';
+    }
+  });
+}
 
 // resume
 // smooth scroll for in-page anchor links only
