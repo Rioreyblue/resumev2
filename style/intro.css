@@ -379,9 +379,26 @@ header .nav-footer .social-links{
     font-size: clamp(1.5rem, 1.5rem + 2vw, 4rem);
     font-weight: bold;
     line-height: 1.1; /* CHANGED: fluid line-height instead of fixed 4rem */
+    min-height: 2.3em; /* ADDED: prevent hero buttons from jumping while cycling quotes */
 }
-.intro-container .right-section .quotes span{
-    color: var(--accent); /* CHANGED: use theme token */
+.intro-container .right-section .quotes .quote-text {
+    display: block;
+    color: inherit;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .4s ease-in-out, transform .4s ease-in-out;
+}
+.intro-container .right-section .quotes .quote-text.is-exiting {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+.intro-container .right-section .quotes .quote-text.is-entering {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: none;
+}
+.intro-container .right-section .quotes .quote-text span{
+    color: var(--accent); /* CHANGED: highlight spans only inside cycling text */
 }
 .intro-container .right-section .intro-btn{
     display: flex;
