@@ -12,6 +12,8 @@
     <!-- ADDED: About and Contacts section stylesheets -->
     <link rel="stylesheet" href="style/about.css">
     <link rel="stylesheet" href="style/contacts.css">
+    <!-- ADDED: Bot assistant and interactive Terminal overlays -->
+    <link rel="stylesheet" href="style/overlays.css">
     <link rel="stylesheet" href="style/responsive.css">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -639,6 +641,56 @@
             </div>
         </section>
     </main>
+
+    <!-- ADDED: Bot Assistant Overlay -->
+    <div class="chat-overlay" id="chatOverlay" role="dialog" aria-modal="true" aria-label="Portfolio Assistant">
+        <button type="button" class="chat-overlay__close" id="chatClose" aria-label="Close assistant">&times;</button>
+        <div class="chat-overlay__inner">
+            <div class="chat-overlay__avatar">
+                <img src="src/imgs/kurumi.png" alt="Portfolio assistant">
+            </div>
+            <div class="chat-overlay__content">
+                <h2 class="chat-overlay__greeting">Hey, I'm Rey's portfolio bot.</h2>
+                <p class="chat-overlay__prompt">Ask about skills, projects, experience, resume, or contact info.</p>
+                <form class="chat-overlay__form" id="chatForm">
+                    <input type="text" class="chat-overlay__input" id="chatInput" placeholder="type a question and press Enter..." autocomplete="off">
+                </form>
+                <div class="chat-overlay__suggestions">
+                    <button type="button" class="chat-chip" data-q="projects">projects</button>
+                    <button type="button" class="chat-chip" data-q="skills">skills</button>
+                    <button type="button" class="chat-chip" data-q="experience">experience</button>
+                    <button type="button" class="chat-chip" data-q="resume">resume</button>
+                    <button type="button" class="chat-chip" data-q="contact">contact</button>
+                </div>
+                <div class="chat-overlay__stage">
+                    <p class="chat-overlay__text" id="chatResponse"></p>
+                </div>
+                <button type="button" class="chat-overlay__dismiss" id="chatDismiss">dismiss (esc)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADDED: Interactive Terminal Overlay -->
+    <div class="terminal-overlay" id="terminalOverlay" role="dialog" aria-modal="true" aria-label="Interactive Terminal">
+        <div class="terminal-window">
+            <div class="terminal-titlebar">
+                <div class="terminal-dots">
+                    <button type="button" class="terminal-dot terminal-dot--red" id="terminalDotClose" aria-label="Close terminal"></button>
+                    <span class="terminal-dot terminal-dot--yellow"></span>
+                    <span class="terminal-dot terminal-dot--green"></span>
+                </div>
+                <div class="terminal-title">rey@portfolio: ~</div>
+                <button type="button" class="terminal-close" id="terminalClose" aria-label="Close terminal">&times;</button>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+                <div id="terminalOutput"></div>
+                <div class="terminal-input-row">
+                    <span class="terminal-prompt">visitor@rey:~$</span>
+                    <input type="text" class="terminal-input" id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Terminal command input">
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>
