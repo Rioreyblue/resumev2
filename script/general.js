@@ -20,7 +20,8 @@ function updateActiveNav() {
   }
 
   links.forEach(link => {
-    link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+    if (link.hash.slice(1) === activeId) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
 }
 
@@ -29,7 +30,7 @@ window.addEventListener('resize', updateActiveNav, { passive: true });
 updateActiveNav();
 
 // ── Theme toggle (light / system / dark) ──
-const themeBtns = document.querySelectorAll('.theme-tooltip div');
+const themeBtns = document.querySelectorAll('.theme-tooltip button');
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 let themeMode = 'system';
 
@@ -47,7 +48,7 @@ function applyTheme(mode) {
   savePreference('theme', mode);
 
   themeBtns.forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.theme === mode);
+    btn.setAttribute('aria-pressed', btn.dataset.theme === mode);
   });
 
   // Sync Cloudflare Turnstile widget if contacts.js is loaded
@@ -113,7 +114,7 @@ systemDark.addEventListener('change', () => {
 const revealSelectors = [
   '.f-header',
   '.featured',
-  'project-header',
+  '.project-header',
   '.project-wrapper .box',
   '.experience-header',
   '.experience-wrapper .box',
@@ -146,27 +147,46 @@ const revealObserver = new IntersectionObserver(entries => {
 
 revealEls.forEach(el => revealObserver.observe(el));
 
-// ── Icons & mobile navigation drawer ──
-document.addEventListener('DOMContentLoaded', () => {
-  if (window.lucide) lucide.createIcons();
+// Mobile drawer stays out of the tab order whenever it is offscreen.
+const mobileNav = window.matchMedia('(max-width: 640px)');
+const navToggle = document.getElementById('toggleAbsolute');
+const navMenu = document.getElementById('navMenu');
+const mainContent = document.querySelector('main');
+const skipLink = document.querySelector('.skip-link');
 
-  const toggle = document.getElementById('toggleAbsolute');
-  const navOverlay = document.getElementById('navOverlay');
-
-  const closeNav = () => {
-    document.body.classList.remove('nav-open');
-    toggle?.setAttribute('aria-expanded', 'false');
-  };
-
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      document.body.classList.toggle('nav-open');
-      toggle.setAttribute('aria-expanded', document.body.classList.contains('nav-open'));
-    });
+function setDrawer(open) {
+  document.body.classList.toggle('nav-open', open);
+  navToggle.setAttribute('aria-expanded', open);
+  navToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  navMenu.inert = mobileNav.matches && !open;
+  mainContent.inert = open;
+  skipLink.inert = open;
+  if (open) {
+    navMenu.scrollTop = 0;
+    const current = navMenu.querySelector('[aria-current]') || links[0];
+    current.focus({ preventScroll: true });
+    current.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   }
+}
 
-  navOverlay?.addEventListener('click', closeNav);
-  document.querySelectorAll('.navigations a').forEach(link => {
-    link.addEventListener('click', closeNav);
-  });
+function closeDrawer() {
+  if (!document.body.classList.contains('nav-open')) return;
+  setDrawer(false);
+  navToggle.focus({ preventScroll: true });
+}
+
+setDrawer(false);
+mobileNav.addEventListener('change', () => setDrawer(false));
+navToggle.addEventListener('click', () => {
+  if (navMenu.inert) setDrawer(true);
+  else closeDrawer();
+});
+document.getElementById('navOverlay').addEventListener('click', closeDrawer);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeDrawer();
+});
+links.forEach(link => link.addEventListener('click', closeDrawer));
+
+document.addEventListener('DOMContentLoaded', () => {
+  window.lucide?.createIcons({ attrs: { 'aria-hidden': 'true' } });
 });

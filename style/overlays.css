@@ -6,16 +6,33 @@
 }
 
 /* ── Shared lock when either overlay is open ── */
-body.overlay-open {
+body:has(dialog[open]) {
     overflow: hidden;
 }
+
+dialog:not([open]) {
+    display: none;
+}
+dialog[open] {
+    margin: 0;
+    border: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    box-sizing: border-box;
+    overflow: auto;
+    color: inherit;
+}
+dialog::backdrop { background: transparent; }
+dialog :focus-visible { outline-color: white; }
 
 /* ── Bot Assistant Overlay ── */
 .chat-overlay {
     position: fixed;
     inset: 0;
     z-index: 2000;
-    background: rgba(12, 16, 14, 0.72);
+    background: rgba(12, 16, 14, 0.86);
     backdrop-filter: blur(28px);
     -webkit-backdrop-filter: blur(28px);
     display: flex;
@@ -26,7 +43,7 @@ body.overlay-open {
     pointer-events: none;
     transition: opacity .25s ease;
 }
-.chat-overlay.open {
+.chat-overlay[open] {
     opacity: 1;
     pointer-events: auto;
 }
@@ -37,7 +54,7 @@ body.overlay-open {
     right: 1.5rem;
     background: transparent;
     border: none;
-    color: rgba(255, 255, 255, .55);
+    color: rgba(255, 255, 255, .75);
     font-size: 2.2rem;
     line-height: 1;
     cursor: pointer;
@@ -54,6 +71,7 @@ body.overlay-open {
     gap: 2.5rem;
     width: 100%;
     max-width: 960px;
+    margin-block: auto;
 }
 
 .chat-overlay__avatar {
@@ -73,6 +91,8 @@ body.overlay-open {
 .chat-overlay__content {
     flex: 1;
     max-width: 580px;
+    min-width: 0;
+    overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -89,13 +109,14 @@ body.overlay-open {
 }
 .chat-overlay__prompt {
     font-size: clamp(.85rem, 1.2vw, 1rem);
-    color: rgba(255, 255, 255, .5);
+    color: rgba(255, 255, 255, .75);
 }
 
 .chat-overlay__form {
     width: 100%;
 }
 .chat-overlay__input {
+    box-sizing: border-box;
     width: 100%;
     background: transparent;
     border: none;
@@ -110,7 +131,7 @@ body.overlay-open {
     transition: border-color .2s ease;
 }
 .chat-overlay__input::placeholder {
-    color: rgba(255, 255, 255, .3);
+    color: rgba(255, 255, 255, .75);
 }
 .chat-overlay__input:focus {
     border-color: var(--accent);
@@ -169,7 +190,7 @@ body.overlay-open {
     border: none;
     font-family: inherit;
     font-size: .85rem;
-    color: rgba(255, 255, 255, .35);
+    color: rgba(255, 255, 255, .75);
     cursor: pointer;
     margin-top: .5rem;
     transition: color .2s ease;
@@ -194,7 +215,7 @@ body.overlay-open {
     pointer-events: none;
     transition: opacity .2s ease;
 }
-.terminal-overlay.open {
+.terminal-overlay[open] {
     opacity: 1;
     pointer-events: auto;
 }
@@ -214,7 +235,7 @@ body.overlay-open {
     transform: translateY(16px) scale(.97);
     transition: transform .25s cubic-bezier(.22, 1, .36, 1);
 }
-.terminal-overlay.open .terminal-window {
+.terminal-overlay[open] .terminal-window {
     transform: translateY(0) scale(1);
 }
 
@@ -247,13 +268,15 @@ body.overlay-open {
     flex: 1;
     text-align: center;
     font-size: .78rem;
-    color: rgba(255, 255, 255, .4);
+    color: rgba(255, 255, 255, .75);
     letter-spacing: .04em;
 }
 .terminal-close {
+    width: 2rem;
+    height: 2rem;
     background: transparent;
     border: none;
-    color: rgba(255, 255, 255, .4);
+    color: rgba(255, 255, 255, .75);
     font-size: 1.25rem;
     line-height: 1;
     cursor: pointer;
@@ -312,6 +335,13 @@ body.overlay-open {
 }
 
 @media (max-width: 768px) {
+    .chat-overlay { padding: 4rem 1rem 1.5rem; }
+    .chat-chip, .chat-overlay__dismiss { min-height: 2.5rem; }
+    .chat-overlay__content { gap: .85rem; }
+    .terminal-titlebar { padding: .4rem .65rem; gap: .5rem; }
+    .chat-overlay__input, .terminal-input { font-size: 1rem; }
+    .terminal-window, .terminal-input { min-width: 0; }
+    .terminal-line { overflow-wrap: anywhere; }
     .chat-overlay__avatar {
         display: none;
     }

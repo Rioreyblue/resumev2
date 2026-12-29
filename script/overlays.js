@@ -1,7 +1,6 @@
 // Overlays: Bot assistant overlay and interactive Terminal CLI modal.
 
 document.addEventListener('DOMContentLoaded', () => {
-  const toggle = document.getElementById('toggleAbsolute');
   const chatOverlay = document.getElementById('chatOverlay');
   const chatInput = document.getElementById('chatInput');
   const chatResponse = document.getElementById('chatResponse');
@@ -11,44 +10,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const terminalBody = document.getElementById('terminalBody');
 
   function closeAllOverlays() {
-    chatOverlay?.classList.remove('open');
-    terminalOverlay?.classList.remove('open');
-    document.body.classList.remove('overlay-open');
-  }
-
-  function closeMobileDrawer() {
-    document.body.classList.remove('nav-open');
-    toggle?.setAttribute('aria-expanded', 'false');
+    chatOverlay.close();
+    terminalOverlay.close();
   }
 
   function openChat() {
-    closeMobileDrawer();
-    closeAllOverlays();
-    chatOverlay?.classList.add('open');
-    document.body.classList.add('overlay-open');
-    setTimeout(() => chatInput?.focus(), 80);
+    closeDrawer();
+    chatOverlay.showModal();
   }
 
   function openTerminal() {
-    closeMobileDrawer();
-    closeAllOverlays();
-    terminalOverlay?.classList.add('open');
-    document.body.classList.add('overlay-open');
+    closeDrawer();
+    terminalOverlay.showModal();
     if (terminalOutput && !terminalOutput.children.length) {
       printLine('Welcome to Rey Francisco\'s portfolio terminal.', 'accent');
       printLine('Type "help" to see available commands.', 'muted');
     }
-    setTimeout(() => terminalInput?.focus(), 80);
   }
 
-  document.querySelectorAll('[aria-label="Bot"]').forEach(el => {
+  document.querySelectorAll('[aria-controls="chatOverlay"]').forEach(el => {
     el.addEventListener('click', e => {
       e.preventDefault();
       openChat();
     });
   });
 
-  document.querySelectorAll('[aria-label="Terminal"]').forEach(el => {
+  document.querySelectorAll('[aria-controls="terminalOverlay"]').forEach(el => {
     el.addEventListener('click', e => {
       e.preventDefault();
       openTerminal();
@@ -61,15 +48,12 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('terminalDotClose')?.addEventListener('click', closeAllOverlays);
   chatOverlay?.addEventListener('click', e => { if (e.target === chatOverlay) closeAllOverlays(); });
   terminalOverlay?.addEventListener('click', e => { if (e.target === terminalOverlay) closeAllOverlays(); });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeAllOverlays();
-  });
 
   // ── Bot assistant (local keyword matcher — no API key required) ──
   const botReplies = [
     {
       match: /project|build|portfolio|app|hrmax|energy|adventure|casa/i,
-      html: 'Rey has 4 featured builds: <strong>HRMAX</strong> (VB.NET/PHP/PostgreSQL), <strong>Energy Smart</strong> (Flutter + ESP32 IoT), <strong>Choose Your Own Adventure</strong> (Python/FastAPI/React/LLM), and <strong>Casa De Pensiones</strong> (PHP/MySQL). Check <a href="#projects" data-close>projects</a>.'
+      html: 'Rey has 4 featured builds: <strong>HRMAX</strong> (VB.NET/PHP/PostgreSQL), <strong>Energy Smart</strong> (Flutter + ESP32 IoT), <strong>Choose Your Own Adventure</strong> (Python/FastAPI/React/LLM), and <strong>Casa de Pensiones</strong> (PHP/MySQL). Check <a href="#projects" data-close>projects</a>.'
     },
     {
       match: /skill|stack|tech|lang|framework|tool/i,
@@ -77,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       match: /exp|work|intern|nexen|oasis|freelance|job|history/i,
-      html: 'Rey interned as a Full-Stack Software Engineer at <strong>Nexen Innovation Inc.</strong> (HRMAX), led <strong>Energy Smart IoT</strong> (Team Oasis) and <strong>Casa De Pensiones</strong>, and builds scoped Flutter/Firebase freelance projects. See <a href="#experience" data-close>experience</a>.'
+      html: 'Rey interned as a Full-Stack Software Engineer at <strong>Nexen Innovation Technology Inc.</strong> (HRMAX), led <strong>Energy Smart IoT</strong> (Team Oasis) and <strong>Casa de Pensiones</strong>, and builds scoped Flutter/Firebase freelance projects. See <a href="#experience" data-close>experience</a>.'
     },
     {
       match: /resume|cv|pdf/i,
@@ -180,13 +164,13 @@ document.addEventListener('DOMContentLoaded', () => {
         printLine('1. HRMAX | Desktop & Web (VB.NET, PHP, PostgreSQL)');
         printLine('2. Energy Smart | Mobile IoT (Flutter, Dart, Firebase, ESP32)');
         printLine('3. Choose Your Own Adventure | Web (Python, FastAPI, React, LLM)');
-        printLine('4. Casa De Pensiones | Web (HTML, CSS, JS, PHP, MySQL)');
+        printLine('4. Casa de Pensiones | Web (HTML, CSS, JS, PHP, MySQL)');
         printLine('GitHub: <a href="https://github.com/Rioreyblue" target="_blank" rel="noopener noreferrer">github.com/Rioreyblue</a>', '', true);
         break;
       case 'experience':
-        printLine('• Jan 2026 – May 2026 | Software Engineer Intern @ Nexen Innovation Inc. (HRMAX)');
+        printLine('• Jan 2026 – May 2026 | Software Engineer Intern @ Nexen Innovation Technology Inc. (HRMAX)');
         printLine('• Oct 2024 – Jan 2026 | Lead Developer @ Team Oasis (Energy Smart IoT)');
-        printLine('• Sep 2022 – Feb 2023 | Lead Developer @ Not so Coder (Casa De Pensiones)');
+        printLine('• Sep 2022 – Feb 2023 | Lead Developer @ Not so Coder (Casa de Pensiones)');
         printLine('• Ongoing             | Freelance Full-Stack Developer (Flutter / Firebase)');
         break;
       case 'contact':
@@ -206,7 +190,8 @@ document.addEventListener('DOMContentLoaded', () => {
           break;
         }
         closeAllOverlays();
-        document.getElementById(alias)?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById(alias).focus({ preventScroll: true });
+        document.getElementById(alias).scrollIntoView();
         break;
       }
       case 'theme':
@@ -252,11 +237,13 @@ document.addEventListener('DOMContentLoaded', () => {
         historyIndex = history.length;
         terminalInput.value = '';
       }
-    } else if (e.key === 'Tab') {
-      e.preventDefault();
+    } else if (e.key === 'Tab' && !e.shiftKey) {
       const val = terminalInput.value.trim().toLowerCase();
-      const match = commandList.find(c => c.startsWith(val));
-      if (match) terminalInput.value = match;
+      const match = val && commandList.find(c => c.startsWith(val) && c !== val);
+      if (match) {
+        e.preventDefault();
+        terminalInput.value = match;
+      }
     }
   });
 });

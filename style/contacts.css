@@ -18,7 +18,7 @@
     color: var(--text-primary);
 }
 .contact-heading span {
-    color: var(--accent);
+    color: var(--accent-text);
 }
 .contact-intro .general-summary {
     max-width: 38ch;
@@ -40,7 +40,7 @@
 .contact-item svg {
     width: 1rem;
     height: 1rem;
-    color: var(--accent);
+    color: var(--accent-text);
     flex-shrink: 0;
 }
 .contact-item a {
@@ -50,7 +50,7 @@
     word-break: break-word;
 }
 .contact-item a:hover {
-    color: var(--accent);
+    color: var(--accent-text);
 }
 .copy-email-btn {
     display: inline-flex;
@@ -70,8 +70,8 @@
     color: inherit;
 }
 .copy-email-btn:hover {
-    color: var(--accent);
-    border-color: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent-text);
 }
 
 /* CHANGED: reuses shared .box::before/::after from general.css */
@@ -96,31 +96,33 @@
     flex-direction: column;
     gap: .35rem;
 }
-.contact-field label {
+.contact-field label,
+#serviceLabel {
     font-size: var(--info-details);
-    color: var(--text-muted);
+    color: var(--text-secondary);
 }
 .contact-field input,
 .contact-field textarea {
     font-family: inherit;
-    font-size: var(--body-text);
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
     color: var(--text-primary);
     background-color: var(--bg-surface-soft);
     border: solid 1px var(--border);
     border-radius: .45rem;
     padding: .65rem .85rem;
-    outline: none;
     resize: vertical;
     transition: border-color .2s ease;
 }
 .contact-field input::placeholder,
 .contact-field textarea::placeholder {
-    color: var(--text-muted);
-    opacity: .75;
+    color: var(--text-secondary);
+    opacity: 1;
 }
 .contact-field input:focus,
 .contact-field textarea:focus {
-    border-color: var(--accent);
+    border-color: var(--accent-text);
 }
 
 /* Selectable service pills */
@@ -138,12 +140,12 @@
     transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 .service-chip:hover {
-    border-color: var(--accent);
+    border-color: var(--accent-text);
 }
-.service-chip.active {
+.service-chip[aria-pressed="true"] {
     background-color: var(--accent);
     color: var(--text-on-accent);
-    border-color: var(--accent);
+    border-color: var(--accent-text);
 }
 
 .turnstile-wrap {
@@ -188,7 +190,7 @@
 }
 .contact-status {
     font-size: var(--info-details);
-    color: var(--text-muted);
+    color: var(--text-secondary);
 }
 
 @media (max-width: 960px) {
@@ -204,4 +206,26 @@
     .contact-row {
         grid-template-columns: 1fr;
     }
+}
+
+.contact-layout > *, .contact-field, .contact-field input, .contact-field textarea {
+    min-width: 0;
+}
+.contact-item:has(.copy-status) {
+    flex-wrap: wrap;
+    gap: .45rem;
+}
+.copy-status:not(:empty) {
+    flex-basis: 100%;
+}
+.copy-status:empty { display: none; }
+.contact-submit:disabled { cursor: wait; opacity: .7; }
+@media (max-width: 1100px) {
+    .contact-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .copy-email-btn, .service-chip { min-height: 2.5rem; }
+    .copy-email-btn { min-width: 2.5rem; }
+    .service-chip { font-size: .875rem; }
+    .contact-submit { min-height: 2.75rem; }
 }

@@ -1,7 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-/* CHANGED: fixed root-relative import path */
-@import './constants.css';
-
 html{scroll-behavior: smooth;} /* CHANGED: moved overflow-x: clip to main so fixed mobile drawer never glitches on scroll */
 *{
     margin: 0;
@@ -29,7 +25,9 @@ body{
     display: none;
 }
 main{
-    padding: 0 15dvw 0 27.6dvw;
+    /* Center the page in the space beside the fixed 238px sidebar. */
+    --gutter: max(4dvw, (100% - 238px - 69rem) / 2);
+    padding-inline: calc(238px + var(--gutter)) var(--gutter);
     overflow-x: clip; /* CHANGED: clip tilted card overhang here instead of html/body to preserve fixed drawer & sticky */
 }
 header{
@@ -42,8 +40,9 @@ header{
     z-index: 10;
     position: fixed;
     width: 190px;
-    height: 100dvh;
-    /* box-sizing: border-box; */
+    height: calc(100dvh - 3rem);
+    left: 0;
+    top: 0;
     overflow-y: auto; /* Allow scrolling if content exceeds viewport height */
     overflow-x: hidden;
 
@@ -53,7 +52,7 @@ header{
 header .author .name,
 header .author .title,
 /* CHANGED: replaced stale .adaptive-btn selector with .theme-tooltip and added .header-icon-btn */
-header .header-actions .theme-tooltip div,
+header .header-actions .theme-tooltip button,
 header .header-actions .header-icon-btn,
 header .navigations > li,
 header .nav-footer .social-links > li,
@@ -66,9 +65,9 @@ header .nav-footer .description {
 
 header .author .name                                   { animation-delay: 0.00s; }
 header .author .title                                  { animation-delay: 0.06s; }
-header .header-actions .theme-tooltip div:nth-child(1) { animation-delay: 0.12s; }
-header .header-actions .theme-tooltip div:nth-child(2) { animation-delay: 0.18s; }
-header .header-actions .theme-tooltip div:nth-child(3) { animation-delay: 0.24s; }
+header .header-actions .theme-tooltip button:nth-child(1) { animation-delay: 0.12s; }
+header .header-actions .theme-tooltip button:nth-child(2) { animation-delay: 0.18s; }
+header .header-actions .theme-tooltip button:nth-child(3) { animation-delay: 0.24s; }
 /* ADDED: staggered delays for bot and terminal header buttons (shifted following items +0.12s to keep 0.06s rhythm) */
 header .header-actions .header-icon-btn:nth-of-type(1) { animation-delay: 0.30s; }
 header .header-actions .header-icon-btn:nth-of-type(2) { animation-delay: 0.36s; }
@@ -99,7 +98,6 @@ header .author {
 header .author .name{
     font-weight: 500;
     font-size: clamp(0.8rem, 0.8rem + 0.5vw, 1.3rem);
-    /* font-size: 1.3rem; */
 }
 header .author .title{
     font-size: clamp(0.4rem, 0.4rem + 0.5vw, .8rem);
@@ -153,14 +151,17 @@ header .header-actions{
     width: 16px;
 }
 /* CHANGED: added cursor, flex alignment, and active state for theme toggle buttons */
-.header-actions .theme-tooltip div{
+.header-actions .theme-tooltip button{
     border-radius: .2rem;
-    padding: .1rem .4rem;
+    padding: .25rem .4rem;
+    color: inherit;
+    background: transparent;
+    border: none;
     display: inline-flex;
     align-items: center;
     cursor: pointer;
 }
-.header-actions .theme-tooltip div.active{
+.header-actions .theme-tooltip button[aria-pressed="true"]{
     background-color: var(--accent); /* CHANGED: use theme tokens */
     color: var(--text-on-accent);
 }
@@ -171,65 +172,37 @@ header .navigations {
     gap: .8rem;
     width: 100%;
 }
-header .navigations li a{
-        letter-spacing: .05rem;
-}
-header .navigations li{
-    list-style: none;
+header .navigations a {
     display: flex;
     align-items: center;
     gap: .6rem;
+    letter-spacing: .05rem;
     font-weight: 450;
-    border-radius: .300rem;
-    /* opacity: 0;
-    animation: fadeOut 0.5s ease-in-out forwards; */
+    border-radius: .3rem;
+    color: inherit;
+    min-height: 2rem;
 }
-/* header .navigations li:nth-child(1){animation-delay: 0s;}
-header .navigations li:nth-child(2){animation-delay: 0.15s;}
-header .navigations li:nth-child(3){animation-delay: 0.30s;}
-header .navigations li:nth-child(4){animation-delay: 0.45s;}
-header .navigations li:nth-child(5){animation-delay: 0.60s;}
-header .navigations li:nth-child(6){animation-delay: 0.75s;} */
-
-header .navigations li svg{
-    height: 1rem;
+header .navigations svg {
     width: 1rem;
-    font-size: .5rem;
-    /* display: inline-block; */
-    align-items: center;
-    justify-content: center;
-    /* stroke-width: 1.6; */
-    /* background-color: #ccc; */
-    padding: .300rem;
-    border-radius: .300rem;
+    height: 1rem;
+    padding: .3rem;
+    border-radius: .3rem;
 }
-
-/* 🔹 HOVER — link is moused over */
-header .navigations li:has(a:hover) svg {
-    color: var(--accent); /* CHANGED: use theme tokens */
-    background-color: var(--accent-soft);
+header .navigations a:is(:hover, [aria-current]) {
+    color: var(--accent-text);
 }
-
-/* 🔹 ACTIVE — section currently in view (class from JS) */
-header .navigations li:has(a.active) svg {
-    color: var(--accent); /* CHANGED: use theme tokens */
+header .navigations a:is(:hover, [aria-current]) svg {
     background-color: var(--bg-nav-active);
 }
-
-/* also color the text in both states */
-header .navigations li a:hover,
-header .navigations li a.active {
-    color: var(--accent); /* CHANGED: use theme token */
+header .navigations a[aria-current] {
+    font-weight: 600;
 }
-
-header .navigations li a{
-    text-decoration: none;
-    color: inherit;
+.nav-footer .credits span {
+    color: var(--accent);
 }
-
 header .nav-footer{
     margin-top: auto;
-    padding-bottom: 3rem;
+    padding-top: 1.5rem;
     display: flex;
     flex-direction: column;
     gap: .5rem;
@@ -303,7 +276,7 @@ header .nav-footer .social-links{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 100dvh;
+    min-height: 100dvh;
     gap: 2rem;
 }
 @keyframes fromLeft {
@@ -359,6 +332,26 @@ header .nav-footer .social-links{
 .intro-container .right-section .intro-btn div:nth-child(3) { animation-delay: 0.96s; }
 .intro-container .right-section .intro-btn div:nth-child(4) { animation-delay: 1.04s; }
 .intro-container .right-section .intro-btn div:nth-child(5) { animation-delay: 1.12s; }
+.intro-btn .action-btn :is(a,button)::after {
+    content: attr(aria-label);
+    position: absolute;
+    top: calc(100% + .65rem);
+    padding: .25rem .55rem;
+    border-radius: .35rem;
+    font: 400 .8rem "Kanit", sans-serif;
+    white-space: nowrap;
+    color: var(--text-on-surface);
+    background: var(--bg-surface);
+    pointer-events: none;
+    visibility: hidden;
+}
+@media (hover:hover) {
+    .intro-btn .action-btn :is(a,button):hover::after { visibility: visible; }
+}
+.intro-btn .action-btn :is(a,button):focus-visible::after { visibility: visible; }
+.intro-btn .action-btn svg { width: 1.5rem; height: 1.5rem; }
+.intro-btn .action-btn:focus-within { z-index: 2; }
+
 .intro-container .right-section .intro-btn .palette-picker { animation-delay: 1.20s; }
 
 .intro-container .right-section {
@@ -366,39 +359,55 @@ header .nav-footer .social-links{
     z-index: 1;
     height: auto;
     width: 100%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 .intro-container .right-section .greet{
-    /* font-size: 1.5rem; */
+    font-weight: 400;
     font-size: clamp(1rem, 1rem + 0.5vw, 2rem);
 }
 .intro-container .right-section .quotes{
-    /* font-size: 4rem; */
+    display: grid;
+    text-wrap: balance;
     font-size: clamp(1.5rem, 1.5rem + 2vw, 4rem);
     font-weight: bold;
     line-height: 1.1; /* CHANGED: fluid line-height instead of fixed 4rem */
     min-height: 2.3em; /* ADDED: prevent hero buttons from jumping while cycling quotes */
 }
 .intro-container .right-section .quotes .quote-text {
+    grid-area: 1 / 1;
     display: block;
     color: inherit;
     opacity: 1;
     transform: translateY(0);
     transition: opacity .4s ease-in-out, transform .4s ease-in-out;
 }
-.intro-container .right-section .quotes .quote-text.is-exiting {
+.intro-container .right-section .quotes .quote-text[hidden] {
+    /* Keep all headlines in one grid cell so the buttons never jump. */
+    visibility: hidden;
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(8px);
 }
-.intro-container .right-section .quotes .quote-text.is-entering {
-    opacity: 0;
-    transform: translateY(10px);
-    transition: none;
+.quote-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    border-radius: 50%;
+    color: var(--text-secondary);
+    background: transparent;
+    cursor: pointer;
 }
+.quote-toggle:hover { background: var(--bg-surface-soft); }
+.quote-toggle svg { width: 1rem; height: 1rem; vertical-align: middle; }
+.quote-toggle:not(.paused) svg:last-child, .quote-toggle.paused svg:first-child { display: none; }
+
 .intro-container .right-section .quotes span:not(.quote-text){
-    color: var(--accent);
+    color: var(--accent-headline);
 }
 .intro-container .right-section .intro-btn{
     display: flex;
@@ -409,7 +418,9 @@ header .nav-footer .social-links{
 .intro-container .right-section .intro-btn > div{
     isolation: isolate;
 }
-.intro-container .right-section .intro-btn .action-btn a{
+.intro-container .right-section .intro-btn .action-btn :is(a,button){
+    border: 0;
+    cursor: pointer;
     padding: clamp(.3rem, .3rem + .3vw, .6rem);
     background-color: var(--bg-surface); /* CHANGED: use theme token */
     border-radius: .4rem;
@@ -418,7 +429,7 @@ header .nav-footer .social-links{
     align-items: center;
     position: relative;
 }
-.intro-container .right-section .intro-btn .action-btn a::before{
+.intro-container .right-section .intro-btn .action-btn :is(a,button)::before{
     content: "";
     height: 104%;
     width: 100%;
@@ -430,7 +441,7 @@ header .nav-footer .social-links{
     left: 2%;
     z-index: -1; /* CHANGED: keep outline behind button fill */
 }
-.intro-container .right-section .intro-btn a{
+.intro-container .right-section .intro-btn :is(a,button){
     text-decoration: none;
     color: var(--text-on-surface); /* CHANGED: use theme token */
     transition: all 0.2s ;
@@ -458,7 +469,7 @@ header .nav-footer .social-links{
     border-radius: .4rem;
 
 }
-.intro-container .right-section .intro-btn a:hover{
+.intro-container .right-section .intro-btn :is(a,button):hover{
     transform: scale(1.1);
 }
 
@@ -601,24 +612,27 @@ header .nav-footer .social-links{
     --box-radius: 2rem;
     --box-top: -5%;
     --box-before-left: 9%;
-    --box-before-w: 82%;
+    --box-before-w: 91%;
     --box-before-h: 110%;
     --box-after-left: 10%;
-    --box-after-w: 80%;
+    --box-after-w: 89%;
     --box-after-h: 110%;
     display: flex;
     flex-direction: row;
-    gap: 1rem;
+    align-items: center;
+    gap: 2rem;
+    padding-right: 2rem;
 }
 /* CHANGED: removed on-load fadeOut so Featured animates on scroll via .reveal in general.css & script.js */
 
 .container .featured .left-section{
-    width: 60%;
-    height: auto;
+    width: 55%;
+    min-width: 0;
 }
 .container .featured .left-section img{
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 16 / 10; /* CHANGED: prevent image distortion across screen sizes */
     object-fit: cover;
     border-radius: .8rem;
@@ -627,28 +641,17 @@ header .nav-footer .social-links{
     display: flex;
     flex-direction: column;
     gap: .5rem;
-    width: 40%;
+    width: 45%;
+    min-width: 0;
 }
-/* .container .right-section h1{
-    font-size: clamp(1.3rem, 1.3rem + 0.5vw, 1.7rem);
-}
-.container .right-section h2{
-    font-size: clamp(1rem, 1rem + 0.5vw, 1.2rem);
-    font-weight: 200;
-    line-height: 1.5rem;
-} */
-/* .container .right-section .project-sumary{
-    font-size: clamp(.6rem, .6rem + 0.5vw, 1rem);
-    color: rgb(70,111,92);
-} */
 .tech-list{
     display: flex;
-    gap: 1rem;
+    gap: .5rem;
     align-items: center;
     flex-wrap: wrap;
     margin-top: 1rem;
     padding: 0;
-    font-size: clamp(.6rem, .6rem + 0.5vw, 1rem);
+    font-size: var(--info-details);
     font-weight: 400;
 }
 .tech-used{
@@ -657,17 +660,16 @@ header .nav-footer .social-links{
     background-color: var(--bg-surface-soft); /* CHANGED: use theme token */
 }
 .subtitle{
-    color: var(--accent); /* CHANGED: use theme token */
+    color: var(--accent-text);
 }
 
 .f-btn{
-    font-size: clamp(.7rem, .7rem + 0.5vw, 1rem);
+    font-size: var(--body-text);
     display: flex;
     align-items: center;
-    gap: 2rem;
-    height: 2.5rem;
-    width: auto;
-    margin-top: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.25rem;
 }
 .f-btn .take-a-look a{
     background-color: var(--accent); /* CHANGED: use theme tokens */
@@ -705,11 +707,15 @@ header .nav-footer .social-links{
 }
 
 .circle-code a{
+    display: grid;
+    place-items: center;
+    line-height: 1;
     text-decoration: none;
     color: var(--text-on-surface); /* CHANGED: use theme tokens */
     background-color: var(--bg-surface);
-    padding: .3rem .4rem;
-    font-size: clamp(.3rem, .3rem + 5vw, 1.8rem);
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.5rem;
     border-radius: 50%;
     position: relative;
 }

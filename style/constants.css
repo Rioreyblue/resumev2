@@ -5,13 +5,13 @@
   --text-header-title: clamp(0.8rem, 0.8rem + 0.5vw, 1.3rem);
   --text-header-sub-title: clamp(0.4rem, 0.4rem + 0.5vw, .8rem);
   /* body font */
-  --body-title: clamp(.7rem, .7rem + 0.5vw, 1rem);
-  --body-text: clamp(.6rem, .6rem + 0.5vw, 1rem);
-  --info-details: clamp(.5rem, .5rem + 0.5vw, .8rem);
+  --body-title: clamp(.9rem, .78rem + .3vw, 1rem);
+  --body-text: clamp(.9rem, .8rem + .3vw, 1rem);
+  --info-details: clamp(.8rem, .76rem + .15vw, .875rem);
   /* content font */
   --article-title: clamp(1.3rem, 1.3rem + 0.5vw, 1.7rem);
   --article-sub-title: clamp(1rem, 1rem + 0.5vw, 1.2rem);
-  --article-list: clamp(.6rem, .6rem + 0.5vw, 1rem);
+  --article-list: clamp(.9rem, .8rem + .3vw, 1rem);
 
   /* Swatches and the color wheel share the active mode's colors. */
   --mint: #00cc66;
@@ -65,6 +65,8 @@
 }
 
 :root {
+  --accent-text: color-mix(in srgb, var(--accent) 85%, var(--ink));
+  --accent-headline: var(--accent);
   --bg: var(--paper);
   --bg-header: color-mix(in srgb, var(--bg) 30%, transparent);
   --bg-surface: var(--surface);
@@ -86,7 +88,14 @@
   --theme-inactive-color: var(--text-on-surface);
 }
 
+:root:is([data-palette="mint"], :not([data-palette])) {
+  --accent-text: #007441;
+  --accent-headline: #009d53;
+}
+
 :root[data-theme="dark"] {
+  --accent-text: var(--accent);
+  --accent-headline: var(--accent);
   --cobalt: #78b4ff;
   --iris: #c3a2ff;
   --camellia: #ff879c;

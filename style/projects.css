@@ -1,7 +1,7 @@
 /* CHANGED: removed debug red border, made grid responsive, and fixed card box layout */
 .project-wrapper {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
 }
 
@@ -12,7 +12,7 @@
     flex-direction: column;
     gap: .6rem;
     padding: 1.5rem;
-    min-height: 22rem;
+    min-height: 18rem;
     box-sizing: border-box;
 }
 

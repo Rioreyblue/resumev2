@@ -1,44 +1,28 @@
-// Intro section: cycling hero headline animation matching eugenebadato.com (fade + slide Y).
+// Each headline occupies the same grid cell, including while hidden.
+const headlines = [...document.querySelectorAll('.quotes .quote-text')];
+const quoteToggle = document.querySelector('.quote-toggle');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let headlineIndex = 0;
+let headlineTimer;
+let paused = false;
 
-const quoteEl = document.querySelector('.intro-container .quotes');
-
-if (quoteEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const quotes = [
-    'You bring <span>Problem</span>, I write <span>solution</span>.',
-    'From <span>idea</span> to working <span>software</span>.',
-    'Clean <span>code</span>, simple <span>interfaces</span>.',
-    'Web, <span>mobile</span>, and <span>IoT</span> — built to last.'
-  ];
-
-  // Wrap inner text in a dedicated span so it doesn't fight .quotes' initial fadeOut animation
-  let textSpan = quoteEl.querySelector('.quote-text');
-  if (!textSpan) {
-    textSpan = document.createElement('span');
-    textSpan.className = 'quote-text';
-    textSpan.innerHTML = quotes[0];
-    quoteEl.innerHTML = '';
-    quoteEl.appendChild(textSpan);
-  }
-
-  let index = 0;
-
-  setInterval(() => {
+function updateHeadlines() {
+  clearInterval(headlineTimer);
+  quoteToggle.hidden = motionPreference.matches;
+  quoteToggle.classList.toggle('paused', paused);
+  quoteToggle.setAttribute('aria-label', paused ? 'Resume headlines' : 'Pause headlines');
+  if (paused || motionPreference.matches) return;
+  headlineTimer = setInterval(() => {
     if (document.hidden) return;
-
-    // Exit upward: opacity 1 -> 0, translateY(0 -> -10px)
-    textSpan.classList.add('is-exiting');
-
-    setTimeout(() => {
-      index = (index + 1) % quotes.length;
-      textSpan.innerHTML = quotes[index];
-
-      // Jump to enter start below: translateY(10px) with transition disabled
-      textSpan.classList.remove('is-exiting');
-      textSpan.classList.add('is-entering');
-      void textSpan.offsetWidth; // force reflow so transition runs cleanly
-
-      // Animate into place: opacity 0 -> 1, translateY(10px -> 0)
-      textSpan.classList.remove('is-entering');
-    }, 400);
-  }, 3800);
+    headlines[headlineIndex].hidden = true;
+    headlineIndex = (headlineIndex + 1) % headlines.length;
+    headlines[headlineIndex].hidden = false;
+  }, 4500);
 }
+
+quoteToggle.addEventListener('click', () => {
+  paused = !paused;
+  updateHeadlines();
+});
+motionPreference.addEventListener('change', updateHeadlines);
+updateHeadlines();

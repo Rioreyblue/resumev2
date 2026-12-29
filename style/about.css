@@ -1,6 +1,6 @@
 /* CHANGED: global-scroll runway & sticky layout so #abouts pins while photos swap 1–4 -> 5–8 */
 #abouts {
-    min-height: 175dvh;
+    min-height: 145dvh;
     justify-content: flex-start;
 }
 .about-layout {
@@ -74,7 +74,7 @@
 
 .about-tagline {
     font-size: var(--info-details);
-    color: var(--accent);
+    color: var(--accent-text);
     letter-spacing: .03em;
 }
 
@@ -94,127 +94,74 @@
     color: var(--text-primary);
 }
 
-/* CHANGED: 4-photo collage driven strictly by global page scroll (no inner scrollbar) */
+/* The tilted four-tile collage uses the same grid texture as the project diagrams. */
 .about-collage-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    position: relative;
-    z-index: 2;
+    min-width: 0;
 }
 .about-collage {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    overflow: visible;
-    position: relative;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.6rem, 1vw, 1rem);
+    touch-action: pan-y pinch-zoom;
 }
-
-.about-collage::-webkit-scrollbar {
-    width: 6px;
-}
-
-.about-collage::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.about-collage::-webkit-scrollbar-thumb {
-    background-color: var(--border-card);
-    border-radius: 999px;
-}
-
-.about-collage::-webkit-scrollbar-thumb:hover {
-    background-color: var(--accent);
-}
-
-.about-photo {
-    position: relative;
-    border-radius: 1.5rem;
-    overflow: hidden;
-    aspect-ratio: 3 / 2;
-    opacity: .4;
-    transform: rotate(1.5deg) translateY(0);
-    transition: opacity .28s ease, transform .28s ease, box-shadow .25s ease;
-    cursor: pointer;
-}
-
-.about-photo img {
-    display: block;
+.about-photo:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 1.2rem;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    min-width: 0;
+    aspect-ratio: 3 / 2;
+    min-height: 7.5rem;
+    transform: rotate(1.5deg);
+    transition: transform .25s ease;
 }
-
-/* Swap-out state triggered by global page scroll */
-.about-collage.swapping .about-photo {
-    opacity: 0;
-    transform: rotate(1.5deg) translateY(16px) scale(.96);
-    pointer-events: none;
+.about-photo svg {
+    color: var(--overlay-accent);
+    margin-bottom: .45rem;
 }
-/* Slight stagger across the 4 tiles during swap */
-.about-collage .about-photo:nth-child(2) { transition-delay: 40ms; }
-.about-collage .about-photo:nth-child(3) { transition-delay: 80ms; }
-.about-collage .about-photo:nth-child(4) { transition-delay: 120ms; }
-.about-collage .about-photo:hover {
-    opacity: 1;
-    transform: rotate(-1.5deg) scale(1.16);
-    transition-delay: 0ms;
-    z-index: 10;
-    box-shadow: 0 18px 36px rgba(0, 0, 0, .28);
+.about-photo span { font-size: .8rem; }
+.about-photo:hover {
+    transform: rotate(-1.5deg) scale(1.06);
+    z-index: 1;
 }
-
-/* Pure visual indicator showing which set of 4 photos is active */
 .about-collage-dots {
     display: flex;
     justify-content: center;
-    gap: .5rem;
-    pointer-events: none;
+    margin-top: .5rem;
 }
 .collage-dot {
-    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+.collage-dot::before {
+    content: "";
     width: .55rem;
     height: .55rem;
     border-radius: 999px;
-    background-color: var(--border-card);
-    transition: width .25s ease, background-color .25s ease;
+    background-color: var(--text-secondary);
+    transition: width .25s ease;
 }
-.collage-dot.active {
+.collage-dot[aria-pressed="true"]::before {
     width: 1.4rem;
-    background-color: var(--accent);
+    background-color: var(--accent-text);
 }
 
-.about-scroll-hint {
-    text-align: center;
-    font-size: var(--info-details);
-    color: var(--text-meta);
-    letter-spacing: .03em;
+@media (max-width: 960px), (max-height: 679px), (prefers-reduced-motion: reduce) {
+    #abouts { min-height: auto; }
+    .about-layout { position: static; }
 }
-
 @media (max-width: 960px) {
-    #abouts {
-        min-height: auto;
-    }
-    .about-layout {
-        position: static;
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
-    .about-photo:hover {
-        transform: rotate(-1deg) scale(1.06);
-    }
+    .about-layout { grid-template-columns: 1fr; gap: 2rem; }
 }
-
 @media (max-width: 520px) {
-    .about-card {
-        padding: 1.4rem;
-    }
-
-    .about-socials {
-        justify-content: flex-start;
-    }
-
-    .about-collage {
-        grid-template-columns: 1fr;
-    }
+    .about-card { padding: 1.4rem; }
+    .about-socials { justify-content: flex-start; }
 }

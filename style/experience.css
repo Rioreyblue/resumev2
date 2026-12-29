@@ -1,13 +1,13 @@
 /* CHANGED: upgraded Experience section with tilted cards, date badges, hierarchy, and theme tokens */
-@import './constants.css';
 
-.container .experience-header h1 {
+
+.container .experience-header h2 {
     font-size: var(--article-title);
 }
 
 .container .experience-wrapper {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.75rem;
 }
 
@@ -51,7 +51,7 @@
 .position {
     font-size: var(--body-text);
     font-weight: 500;
-    color: var(--accent);
+    color: var(--accent-text);
     margin-top: .15rem;
 }
 

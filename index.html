@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
     <title>Rey Francisco | Software Engineer</title>
     <link rel="stylesheet" href="style/constants.css">
     <link rel="stylesheet" href="style/intro.css">
@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="style/overlays.css">
     <link rel="stylesheet" href="style/responsive.css">
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="Rey Francisco, a full-stack engineer in the Philippines building desktop, web, mobile, and IoT applications. Explore projects, experience, and contact details.">
     <script src="script/general.js" defer></script>
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
@@ -23,91 +23,91 @@
     <script src="script/about.js" defer></script>
     <script src="script/contacts.js" defer></script>
     <script src="script/overlays.js" defer></script>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=initTurnstile&render=explicit"
-        defer></script>
 </head>
 
 <body>
 
-    <div class="nav-toggle-mobile" id="toggleAbsolute" role="button" tabindex="0" aria-expanded="false"
+    <a class="skip-link" href="#intro">Skip to content</a>
+    <button type="button" class="nav-toggle-mobile" id="toggleAbsolute" aria-label="Open navigation" aria-expanded="false"
         aria-controls="navMenu">
         <i data-lucide="ellipsis-vertical"></i>
-    </div>
+    </button>
     <div class="nav-overlay" id="navOverlay"></div>
 
-
-    <!--My Header -->
-    <header>
+    <header id="navMenu">
         <div class="author">
             <div class="name">Rey Francisco</div>
             <span class="title">Full-Stack Engineer</span>
 
             <div class="header-actions">
-                <div class="theme-tooltip">
-                    <div data-theme="light" title="Light mode"><i data-lucide="sun-medium"></i></div>
-                    <div data-theme="system" title="System mode"><i data-lucide="monitor"></i></div>
-                    <div data-theme="dark" title="Dark mode"><i data-lucide="moon-star"></i></div>
+                <div class="theme-tooltip" role="group" aria-label="Appearance">
+                    <button type="button" data-theme="light" title="Light mode" aria-label="Light mode"><i data-lucide="sun-medium"></i></button>
+                    <button type="button" data-theme="system" title="System mode" aria-label="System mode"><i data-lucide="monitor"></i></button>
+                    <button type="button" data-theme="dark" title="Dark mode" aria-label="Dark mode"><i data-lucide="moon-star"></i></button>
                 </div>
-                <button type="button" class="header-icon-btn" title="Bot" aria-label="Bot">
+                <button type="button" class="header-icon-btn" title="Portfolio bot" aria-label="Portfolio bot" aria-haspopup="dialog" aria-controls="chatOverlay">
                     <i data-lucide="bot"></i>
                 </button>
-                <button type="button" class="header-icon-btn" title="Terminal" aria-label="Terminal">
+                <button type="button" class="header-icon-btn" title="Terminal" aria-label="Terminal" aria-haspopup="dialog" aria-controls="terminalOverlay">
                     <i data-lucide="terminal"></i>
                 </button>
             </div>
         </div>
 
-        <ul class="navigations">
-            <li><i data-lucide="house"></i><a href="#intro"> intro </a> </li>
-            <li><i data-lucide="star"></i><a href="#featured"> featured </a> </li>
-            <li><i data-lucide="briefcase"></i><a href="#projects"> projects </a> </li>
-            <li><i data-lucide="folder"></i><a href="#experience"> experience </a> </li>
-            <li><i data-lucide="book-open"></i><a href="#abouts"> about </a> </li>
-            <li><i data-lucide="mail"> </i><a href="#contacts"> contacts </a> </li>
-        </ul>
+        <nav aria-label="Portfolio">
+            <ul class="navigations">
+                <li><a href="#intro"><i data-lucide="house"></i>intro</a></li>
+                <li><a href="#featured"><i data-lucide="star"></i>featured</a></li>
+                <li><a href="#projects"><i data-lucide="briefcase"></i>projects</a></li>
+                <li><a href="#experience"><i data-lucide="folder"></i>experience</a></li>
+                <li><a href="#abouts"><i data-lucide="book-open"></i>about</a></li>
+                <li><a href="#contacts"><i data-lucide="mail"></i>contact</a></li>
+            </ul>
+        </nav>
 
         <div class="nav-footer">
             <ul class="social-links">
-                <li><a href="https://github.com/Rioreyblue" target="_blank" class="github" aria-label="GitHub"><i
+                <li><a href="https://github.com/Rioreyblue" target="_blank" rel="noopener noreferrer" class="github" aria-label="GitHub"><i
                             class="ri-github-fill"></i></a></li>
-                <li><a href="#" class="whats-app" aria-label="WhatsApp"><i class="ri-whatsapp-fill"></i></a></li>
-                <li><a href="#" class="twitter-x" aria-label="X"><i class="ri-twitter-x-fill"></i></a></li>
-                <li><a href="#" class="linkeden" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a></li>
+                <li><a href="https://wa.me/639635595848" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="ri-whatsapp-fill"></i></a></li>
+                <li><a href="https://x.com/R_Francois5" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="ri-twitter-x-fill"></i></a></li>
+                <li><a href="https://www.linkedin.com/in/rey-francisco-43a35a37a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a></li>
             </ul>
-            <span>Available for freelance, and profesional services</span>
+            <span>Available for freelance work</span>
             <div class="description">
-                <a class="highlight" href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=franciscorey702@gmail.com"
-                    target="_blank" rel="noopener noreferrer">franciscorey702@gmail.com</a>
+                <a class="highlight" href="mailto:franciscorey702@gmail.com">franciscorey702@gmail.com</a>
             </div>
-            <span class="credits">Built with 💚️ with Rey</span>
+            <span class="credits">Built by Rey <span aria-hidden="true">♥</span></span>
         </div>
     </header>
 
 
     <main>
         <div class="header-mobile">
-            <h1>Rey Francisco</h1>
+            <strong>Rey Francisco</strong>
             <span>Full-Stack Engineer</span>
         </div>
 
         <!-- Intro Section -->
-        <section id="intro" class="intro-container">
-            <img src="src/imgs/kurumi.png" alt="It's me" title="Let's Connect">
+        <section id="intro" tabindex="-1" class="intro-container">
+            <img src="src/imgs/kurumi.png" width="460" height="460" alt="">
 
             <div class="right-section">
-                <p class="greet">Hello There, I'm Rey</p>
-                <p class="quotes">You bring <span> Problem</span>, I write <span>solution </span>.</p>
+                <h1 class="greet">Hello there, I'm Rey<span class="sr-only"> Francisco, a full-stack engineer</span></h1>
+                <p class="quotes">
+                    <span class="quote-text">You bring the <span>problem</span>. I build the <span>solution</span>.</span>
+                    <span class="quote-text" hidden>From <span>idea</span> to working <span>software</span>.</span>
+                    <span class="quote-text" hidden>Clean <span>code</span>, simple <span>interfaces</span>.</span>
+                    <span class="quote-text" hidden>Web, <span>mobile</span>, and <span>IoT</span> — built to last.</span>
+                </p>
+                <button class="quote-toggle" type="button" aria-label="Pause headlines" hidden><i data-lucide="pause"></i><i data-lucide="play"></i></button>
 
                 <div class="intro-btn">
                     <div class="project-btn"><a href="#projects">Projects</a></div>
-                    <div class="action-btn"><a href="src/rey_resume.pdf" target="_blank" rel="noopener noreferrer"><i
-                                data-lucide="file-text"></i></a></div>
-                    <div class="action-btn"><a
-                            href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=franciscorey702@gmail.com"
-                            target="_blank" rel="noopener noreferrer"><i data-lucide="mail"></i></a></div>
-                    <div class="action-btn"><a href="#" title="Bot" aria-label="Bot"><i data-lucide="bot"></i></a></div>
-                    <div class="action-btn"><a href="#" title="Terminal" aria-label="Terminal"><i
-                                data-lucide="terminal"></i></a></div>
+                    <div class="action-btn"><a href="src/rey_resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="View résumé (PDF)"><i data-lucide="file-text"></i></a></div>
+                    <div class="action-btn"><a href="mailto:franciscorey702@gmail.com" aria-label="Email Rey"><i data-lucide="mail"></i></a></div>
+                    <div class="action-btn"><button type="button" aria-label="Portfolio bot" aria-haspopup="dialog" aria-controls="chatOverlay"><i data-lucide="bot"></i></button></div>
+                    <div class="action-btn"><button type="button" aria-label="Terminal" aria-haspopup="dialog" aria-controls="terminalOverlay"><i data-lucide="terminal"></i></button></div>
                     <details class="palette-picker">
                         <summary aria-label="Choose color theme" title="Choose color theme"></summary>
                         <fieldset aria-label="Color theme">
@@ -128,282 +128,204 @@
 
 
         <!-- Feature section -->
-        <div id="featured" class="container">
+        <section id="featured" tabindex="-1" class="container">
 
             <div class="f-header">
-                <h1>Notable Projects</h1>
-                <p class="subtitle">a quick looks at what I do best</p>
+                <h2>Notable Projects</h2>
+                <p class="subtitle">A closer look at my work</p>
             </div>
 
-            <div class="featured">
+            <article class="featured" id="featured-hrmax" tabindex="-1">
                 <div class="left-section">
-                    <div class="img"><img src="src/imgs/procject-adventure.png" alt=""></div>
+                    <div class="project-diagram">
+                        <span><i data-lucide="monitor"></i>Desktop</span>
+                        <span><i data-lucide="server"></i>PHP API</span>
+                        <span><i data-lucide="database"></i>PostgreSQL</span>
+                    </div>
                 </div>
-
                 <div class="right-section">
-                    <h1 class="general-title">HRMAX | Desktop </h1>
-                    <h2 class="general-subtitle">The 12-in-1 Unified Human Capital & Payroll Platform </h2>
-                    <p class="general-summary">
-                        HRMAX is a comprehensive, 12-in-1 human capital operations and payroll management system
-                        developed by NEXEN Innovation Technologies Inc.
-                    </p>
-
+                    <h3 class="general-title">HRMAX | Desktop</h3>
+                    <p class="general-subtitle">HR and payroll in one desktop application</p>
+                    <p class="general-summary">I worked on a 12-in-1 platform at Nexen, updating VB.NET screens, PHP endpoints, and PostgreSQL queries.</p>
                     <ul class="tech-list">
-                        <li>
-                            <div class="tech-used">vb.net</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">php</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">postgresql</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">gitlab</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">file-zila</div>
-                        </li>
-                    </ul>
-                    <div class="f-btn">
-                        <div class="take-a-look"><a href="" target="_blank">Take a Look</a></div>
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop"
-                                target="_blank"><i class="ri-github-fill"></i></a></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="featured">
-                <div class="left-section">
-                    <div class="img"><img src="src/imgs/procject-adventure.png" alt=""></div>
-                </div>
-
-                <div class="right-section">
-                    <h1 class="general-title">Energy Smart | Mobile </h1>
-                    <h2 class="general-subtitle">IoT automation & Predictive Data</h2>
-                    <p class="general-summary">
-                        An IoT-based Mobile App built with Flutter and Dart for real-time electrical energy monitoring,
-                        consumption analytics, and remote circuit control on Android and iOS devices.
-                    </p>
-
-                    <ul class="tech-list">
-                        <li>
-                            <div class="tech-used">flutter</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">dart</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">firebase</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">firestore</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">realtime</div>
-                        </li>
-                    </ul>
-                    <div class="f-btn">
-                        <div class="take-a-look"><a href="" target="_blank">Take a Look</a></div>
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Energy-Smart-remote-IoT-System"
-                                target="_blank"><i class="ri-github-fill"></i></a></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="featured">
-                <div class="left-section">
-                    <div class="img"><img src="src/imgs/procject-adventure.png" alt=""></div>
-                </div>
-
-                <div class="right-section">
-                    <h1 class="general-title">Choose Your own adventure | Web</h1>
-                    <h2 class="general-subtitle">Simple LLM game web based</h2>
-                    <p class="general-summary">
-                        Interactive branching stories. Enter a theme,
-                        it generates a story tree with an LLM, and lets you play through the choice
-                    </p>
-
-                    <ul class="tech-list">
-                        <li>
-                            <div class="tech-used">python</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">fastapi</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">sqlite</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">llm integration</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">react</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">vite</div>
-                        </li>
-                    </ul>
-                    <div class="f-btn">
-                        <div class="take-a-look"><a href="https://choose-your-own-adventure-reeyyy.vercel.app/"
-                                target="_blank">Take a Look</a></div>
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Choose-Your-Own-Adventure"
-                                target="_blank"><i class="ri-github-fill"></i></a></div>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="featured">
-                <div class="left-section">
-                    <div class="img"><img src="src/imgs/procject-adventure.png" alt=""></div>
-                </div>
-
-                <div class="right-section">
-                    <h1 class="general-title">Casa De Pensiones | Web</h1>
-                    <h2 class="general-subtitle">Digital tranformation for localized hotel management</h2>
-                    <p class="general-summary">
-                        tranforming into complete details for hotel management,
-                        such as booking system, contacts, address, Bed Types and many more.
-                    </p>
-
-                    <ul class="tech-list">
-                        <li>
-                            <div class="tech-used">html</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">css</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">js</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">php</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">tailwind</div>
-                        </li>
-                        <li>
-                            <div class="tech-used">mysql</div>
-                        </li>
-                    </ul>
-                    <div class="f-btn">
-                        <div class="take-a-look"><a href="" target="_blank">Take a Look</a></div>
-                        <div class="circle-code"><a href=""><i class="ri-github-fill"></i></a></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- projects section-->
-        <section id="projects" class="container">
-            <project-header>
-                <h1>Things I've Built</h1>
-                <p class="subtitle">From passion to working apps</p>
-            </project-header>
-
-            <article class="project-wrapper">
-                <div class="box">
-                    <div class="project-btn">
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop"
-                                target="_blank"><i class="ri-github-fill"></i></a></div>
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop"
-                                target="_blank"><i data-lucide="file-up"></i></a></div>
-                    </div>
-                    <h1 class="general-title">HRMAX | Desktop </h1>
-                    <h2 class="general-subtitle">The 12-in-1 Unified Human Capital & Payroll Platform </h2>
-                    <p class="general-summary">HRMAX is a comprehensive, 12-in-1 human capital operations and payroll
-                        management system
-                        developed by NEXEN Innovation Technologies Inc.</p>
-                    <ul class="tech-list">
-                        <li class="tech-used">Vb.NET</li>
-                        <li class="tech-used">Php</li>
-                        <li class="tech-used">Postgresql</li>
+                        <li class="tech-used">VB.NET</li>
+                        <li class="tech-used">PHP</li>
+                        <li class="tech-used">PostgreSQL</li>
+                        <li class="tech-used">GitLab</li>
                         <li class="tech-used">FileZilla</li>
                     </ul>
-                </div>
-                <div class="box">
-                    <div class="project-btn">
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop"
-                                target="_blank"><i class="ri-github-fill"></i></a></div>
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop"
-                                target="_blank"><i data-lucide="file-up"></i></a></div>
+                    <div class="f-btn">
+                        <div class="take-a-look"><a href="#role-hrmax" aria-label="My role on HRMAX">My role</a></div>
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop" target="_blank" rel="noopener noreferrer" aria-label="HRMAX on GitHub"><i class="ri-github-fill"></i></a></div>
                     </div>
-                    <h1 class="general-title">Energy Smart | Mobile </h1>
-                    <h2 class="general-subtitle">IoT automation & Predictive Data</h2>
-                    <p class="general-summary">An IoT-based Mobile App built with Flutter and Dart for real-time
-                        electrical energy monitoring,
-                        consumption analytics, and remote circuit control on Android and iOS devices.</p>
+                </div>
+            </article>
+
+            <article class="featured" id="featured-energy" tabindex="-1">
+                <div class="left-section">
+                    <div class="project-diagram">
+                        <span><i data-lucide="smartphone"></i>Flutter</span>
+                        <span><i data-lucide="cloud"></i>Firebase</span>
+                        <span><i data-lucide="cpu"></i>ESP32</span>
+                    </div>
+                </div>
+                <div class="right-section">
+                    <h3 class="general-title">Energy Smart | Mobile</h3>
+                    <p class="general-subtitle">Energy monitoring and remote control</p>
+                    <p class="general-summary">I led development of a Flutter app that tracks electricity use and lets people switch circuits from Android and iOS devices.</p>
                     <ul class="tech-list">
-                        <li class="tech-used">Dart</li>
                         <li class="tech-used">Flutter</li>
+                        <li class="tech-used">Dart</li>
                         <li class="tech-used">Firebase</li>
                         <li class="tech-used">Firestore</li>
-                        <li class="tech-used">Realtime</li>
-                        <li class="tech-used">Esp32</li>
-                        <li class="tech-used">Arduino IDE</li>
+                        <li class="tech-used">ESP32</li>
                         <li class="tech-used">C++</li>
                     </ul>
-                </div>
-
-                <div class="box">
-                    <div class="project-btn">
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop"
-                                target="_blank"><i class="ri-github-fill"></i></a></div>
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop"
-                                target="_blank"><i data-lucide="file-up"></i></a></div>
+                    <div class="f-btn">
+                        <div class="take-a-look"><a href="#role-energy" aria-label="My role on Energy Smart">My role</a></div>
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Energy-Smart-remote-IoT-System" target="_blank" rel="noopener noreferrer" aria-label="Energy Smart on GitHub"><i class="ri-github-fill"></i></a></div>
                     </div>
-                    <h1 class="general-title">Choose Your own adventure | Web</h1>
-                    <h2 class="general-subtitle">Simple LLM game web based</h2>
-                    <p class="general-summary">Interactive branching stories. Enter a theme, it generates a story tree
-                        with an LLM,
-                        and lets you play through the choices.</p>
-                    <ul class="tech-list">
-                        <li class="tech-used">python</li>
-                        <li class="tech-used">fastapi</li>
-                        <li class="tech-used">sqlite</li>
-                        <li class="tech-used">react</li>
-                        <li class="tech-used">vite</li>
-                    </ul>
                 </div>
+            </article>
 
-                <div class="box">
-                    <div class="project-btn">
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop"
-                                target="_blank"><i class="ri-github-fill"></i></a></div>
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop"
-                                target="_blank"><i data-lucide="file-up"></i></a></div>
-                    </div>
-                    <h1 class="general-title">Casa De Pensiones | Web</h1>
-                    <h2 class="general-subtitle">Digital tranformation for localized hotel management</h2>
-                    <p class="general-summary">tranforming into complete details for hotel management,
-                        such as booking system, contacts, address, Bed Types and many more.</p>
+            <article class="featured" id="featured-adventure" tabindex="-1">
+                <div class="left-section">
+                    <img src="src/imgs/procject-adventure.png" alt="Choose Your Own Adventure game interface" loading="lazy" width="1920" height="1080">
+                </div>
+                <div class="right-section">
+                    <h3 class="general-title">Choose Your Own Adventure | Web</h3>
+                    <p class="general-subtitle">A branching story game</p>
+                    <p class="general-summary">Enter a theme and a language model generates a story. Each choice takes you down a different branch.</p>
                     <ul class="tech-list">
-                        <li class="tech-used">html</li>
-                        <li class="tech-used">css</li>
-                        <li class="tech-used">js</li>
-                        <li class="tech-used">php</li>
-                        <li class="tech-used">mysql</li>
+                        <li class="tech-used">Python</li>
+                        <li class="tech-used">FastAPI</li>
+                        <li class="tech-used">SQLite</li>
+                        <li class="tech-used">React</li>
+                        <li class="tech-used">Vite</li>
                     </ul>
+                    <div class="f-btn">
+                        <div class="take-a-look"><a href="https://choose-your-own-adventure-reeyyy.vercel.app/" target="_blank" rel="noopener noreferrer">Play the game</a></div>
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Choose-Your-Own-Adventure" target="_blank" rel="noopener noreferrer" aria-label="Choose Your Own Adventure on GitHub"><i class="ri-github-fill"></i></a></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="featured" id="featured-casa" tabindex="-1">
+                <div class="left-section">
+                    <div class="project-diagram">
+                        <span><i data-lucide="bed-double"></i>Rooms</span>
+                        <span><i data-lucide="calendar-days"></i>Bookings</span>
+                        <span><i data-lucide="users"></i>Guests</span>
+                    </div>
+                </div>
+                <div class="right-section">
+                    <h3 class="general-title">Casa de Pensiones | Web</h3>
+                    <p class="general-subtitle">Hotel booking and guest management</p>
+                    <p class="general-summary">I built a web app for hotel staff to manage room bookings, bed types, guest details, and contact information in one place.</p>
+                    <ul class="tech-list">
+                        <li class="tech-used">HTML</li>
+                        <li class="tech-used">CSS</li>
+                        <li class="tech-used">JavaScript</li>
+                        <li class="tech-used">PHP</li>
+                        <li class="tech-used">Tailwind</li>
+                        <li class="tech-used">MySQL</li>
+                    </ul>
+                    <div class="f-btn">
+                        <div class="take-a-look"><a href="#role-casa" aria-label="My role on Casa de Pensiones">My role</a></div>
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Casa-De-Pensiones" target="_blank" rel="noopener noreferrer" aria-label="Casa de Pensiones on GitHub"><i class="ri-github-fill"></i></a></div>
+                    </div>
                 </div>
             </article>
         </section>
 
+        <!-- projects section-->
+        <section id="projects" tabindex="-1" class="container">
+            <div class="project-header">
+                <h2>Things I've Built</h2>
+                <p class="subtitle">Source code and project links</p>
+            </div>
+
+            <div class="project-wrapper">
+                <article class="box">
+                    <div class="project-btn">
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop" target="_blank" rel="noopener noreferrer" aria-label="HRMAX on GitHub"><i class="ri-github-fill"></i></a></div>
+                        <div class="circle-code"><a href="#featured-hrmax" aria-label="View HRMAX overview"><i data-lucide="arrow-up-right"></i></a></div>
+                    </div>
+                    <h3 class="general-title">HRMAX | Desktop</h3>
+                    <p class="general-summary">HR and payroll in one desktop application</p>
+                    <ul class="tech-list">
+                        <li class="tech-used">VB.NET</li>
+                        <li class="tech-used">PHP</li>
+                        <li class="tech-used">PostgreSQL</li>
+                        <li class="tech-used">GitLab</li>
+                        <li class="tech-used">FileZilla</li>
+                    </ul>
+                </article>
+                <article class="box">
+                    <div class="project-btn">
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Energy-Smart-remote-IoT-System" target="_blank" rel="noopener noreferrer" aria-label="Energy Smart on GitHub"><i class="ri-github-fill"></i></a></div>
+                        <div class="circle-code"><a href="#featured-energy" aria-label="View Energy Smart overview"><i data-lucide="arrow-up-right"></i></a></div>
+                    </div>
+                    <h3 class="general-title">Energy Smart | Mobile</h3>
+                    <p class="general-summary">Energy monitoring and remote control</p>
+                    <ul class="tech-list">
+                        <li class="tech-used">Flutter</li>
+                        <li class="tech-used">Dart</li>
+                        <li class="tech-used">Firebase</li>
+                        <li class="tech-used">Firestore</li>
+                        <li class="tech-used">ESP32</li>
+                        <li class="tech-used">C++</li>
+                    </ul>
+                </article>
+                <article class="box">
+                    <div class="project-btn">
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Choose-Your-Own-Adventure" target="_blank" rel="noopener noreferrer" aria-label="Choose Your Own Adventure on GitHub"><i class="ri-github-fill"></i></a></div>
+                        <div class="circle-code"><a href="#featured-adventure" aria-label="View Choose Your Own Adventure overview"><i data-lucide="arrow-up-right"></i></a></div>
+                    </div>
+                    <h3 class="general-title">Choose Your Own Adventure | Web</h3>
+                    <p class="general-summary">A branching story game</p>
+                    <ul class="tech-list">
+                        <li class="tech-used">Python</li>
+                        <li class="tech-used">FastAPI</li>
+                        <li class="tech-used">SQLite</li>
+                        <li class="tech-used">React</li>
+                        <li class="tech-used">Vite</li>
+                    </ul>
+                </article>
+                <article class="box">
+                    <div class="project-btn">
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Casa-De-Pensiones" target="_blank" rel="noopener noreferrer" aria-label="Casa de Pensiones on GitHub"><i class="ri-github-fill"></i></a></div>
+                        <div class="circle-code"><a href="#featured-casa" aria-label="View Casa de Pensiones overview"><i data-lucide="arrow-up-right"></i></a></div>
+                    </div>
+                    <h3 class="general-title">Casa de Pensiones | Web</h3>
+                    <p class="general-summary">Hotel booking and guest management</p>
+                    <ul class="tech-list">
+                        <li class="tech-used">HTML</li>
+                        <li class="tech-used">CSS</li>
+                        <li class="tech-used">JavaScript</li>
+                        <li class="tech-used">PHP</li>
+                        <li class="tech-used">Tailwind</li>
+                        <li class="tech-used">MySQL</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
         <!-- experience section -->
-        <section id="experience" class="container">
+        <section id="experience" tabindex="-1" class="container">
             <div class="experience-header">
-                <h1>Where I've Been</h1>
-                <p class="subtitle">a glimpse of my work and project background</p>
+                <h2>Where I've Been</h2>
+                <p class="subtitle">My roles and contributions</p>
             </div>
 
             <div class="experience-wrapper">
 
                 <!-- Experience 1 -->
-                <article class="box reveal">
+                <article id="role-hrmax" tabindex="-1" class="box">
                     <div class="exp-top">
                         <div>
                             <h3 class="system-name">HRMAX</h3>
-                            <div class="industry">Nexen Innovation Inc.</div>
+                            <div class="industry">Nexen Innovation Technology Inc.</div>
                         </div>
                         <span class="date-badge">Jan 2026 – May 2026</span>
                     </div>
@@ -416,16 +338,16 @@
                     </p>
 
                     <ul class="tech-list">
-                        <li class="tech-used">vb.net</li>
-                        <li class="tech-used">php</li>
-                        <li class="tech-used">postgresql</li>
-                        <li class="tech-used">filezilla</li>
-                        <li class="tech-used">gitlab</li>
+                        <li class="tech-used">VB.NET</li>
+                        <li class="tech-used">PHP</li>
+                        <li class="tech-used">PostgreSQL</li>
+                        <li class="tech-used">FileZilla</li>
+                        <li class="tech-used">GitLab</li>
                     </ul>
                 </article>
 
                 <!-- Experience 2 -->
-                <article class="box reveal">
+                <article id="role-energy" tabindex="-1" class="box">
                     <div class="exp-top">
                         <div>
                             <h3 class="system-name">Energy Smart IoT Automation</h3>
@@ -442,23 +364,23 @@
                     </p>
 
                     <ul class="tech-list">
-                        <li class="tech-used">dart</li>
-                        <li class="tech-used">flutter</li>
-                        <li class="tech-used">firebase</li>
-                        <li class="tech-used">firestore</li>
-                        <li class="tech-used">realtime</li>
-                        <li class="tech-used">arduino</li>
-                        <li class="tech-used">esp32</li>
-                        <li class="tech-used">c++</li>
-                        <li class="tech-used">iot</li>
+                        <li class="tech-used">Dart</li>
+                        <li class="tech-used">Flutter</li>
+                        <li class="tech-used">Firebase</li>
+                        <li class="tech-used">Firestore</li>
+                        <li class="tech-used">real-time sync</li>
+                        <li class="tech-used">Arduino</li>
+                        <li class="tech-used">ESP32</li>
+                        <li class="tech-used">C++</li>
+                        <li class="tech-used">IoT</li>
                     </ul>
                 </article>
 
                 <!-- Experience 3 -->
-                <article class="box reveal">
+                <article id="role-casa" tabindex="-1" class="box">
                     <div class="exp-top">
                         <div>
-                            <h3 class="system-name">Casa De Pensiones</h3>
+                            <h3 class="system-name">Casa de Pensiones</h3>
                             <div class="industry">Not so Coder</div>
                         </div>
                         <span class="date-badge">Sep 2022 – Feb 2023</span>
@@ -471,16 +393,16 @@
                     </p>
 
                     <ul class="tech-list">
-                        <li class="tech-used">html</li>
-                        <li class="tech-used">css</li>
-                        <li class="tech-used">js</li>
-                        <li class="tech-used">php</li>
-                        <li class="tech-used">mysql</li>
+                        <li class="tech-used">HTML</li>
+                        <li class="tech-used">CSS</li>
+                        <li class="tech-used">JavaScript</li>
+                        <li class="tech-used">PHP</li>
+                        <li class="tech-used">MySQL</li>
                     </ul>
                 </article>
 
                 <!-- Experience 4 -->
-                <article class="box reveal">
+                <article class="box">
                     <div class="exp-top">
                         <div>
                             <h3 class="system-name">Freelance</h3>
@@ -496,9 +418,9 @@
                     </p>
 
                     <ul class="tech-list">
-                        <li class="tech-used">dart</li>
-                        <li class="tech-used">flutter</li>
-                        <li class="tech-used">firebase</li>
+                        <li class="tech-used">Dart</li>
+                        <li class="tech-used">Flutter</li>
+                        <li class="tech-used">Firebase</li>
                     </ul>
                 </article>
 
@@ -506,16 +428,16 @@
         </section>
 
 
-        <!-- CHANGED: About section redesigned (tilted bio card + 2x2 photo collage) -->
-        <section id="abouts" class="container">
+        <!-- About and skills -->
+        <section id="abouts" tabindex="-1" class="container">
             <div class="about-layout">
-                <article class="about-card reveal">
+                <article class="about-card">
                     <ul class="about-socials">
                         <li><a href="https://github.com/Rioreyblue" target="_blank" rel="noopener noreferrer"
                                 aria-label="GitHub"><i class="ri-github-fill"></i></a></li>
-                        <li><a href="#" aria-label="WhatsApp"><i class="ri-whatsapp-fill"></i></a></li>
-                        <li><a href="#" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a></li>
-                        <li><a href="#" aria-label="X"><i class="ri-twitter-x-fill"></i></a></li>
+                        <li><a href="https://wa.me/639635595848" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="ri-whatsapp-fill"></i></a></li>
+                        <li><a href="https://www.linkedin.com/in/rey-francisco-43a35a37a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a></li>
+                        <li><a href="https://x.com/R_Francois5" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="ri-twitter-x-fill"></i></a></li>
                     </ul>
 
                     <div class="about-heading-group">
@@ -524,19 +446,17 @@
                     </div>
 
                     <p class="general-summary">
-                        I build practical full-stack software across desktop, web, and mobile — from payroll and
-                        booking workflows to Flutter apps talking directly to ESP32 hardware. I care more about clean,
-                        reliable tools that people actually enjoy using than over-engineered hype.
+                        I’m Rey, a full-stack engineer based in the Philippines. I work on desktop tools, web apps,
+                        and mobile apps that connect to hardware.
                     </p>
                     <p class="general-summary">
-                        Some of my recent builds include HRMAX, a 12-in-1 HR and payroll platform; Energy Smart, a
-                        real-time IoT monitoring app; Choose Your Own Adventure, an LLM-powered branching story game;
-                        and Casa De Pensiones for local hotel management.
+                        On Energy Smart, I connected a Flutter interface to
+                        an ESP32. A tap on a phone could switch a circuit, and the app could show how much
+                        energy it used.
                     </p>
                     <p class="general-summary">
-                        Outside project deadlines, I like experimenting with new stacks, sharpening my UI craft, and
-                        replacing dummy paragraphs like this one with real stories from the builds that taught me the
-                        most.
+                        I also work with clients and small teams on Flutter and Firebase apps, from sign-in
+                        flows to real-time updates.
                     </p>
 
                     <ul class="about-tags">
@@ -547,43 +467,39 @@
                     </ul>
                 </article>
 
-                <!-- CHANGED: global-scroll sticky 4-photo collage (scroll page through #abouts to reveal photos 5–8) -->
+
                 <div class="about-collage-wrap">
-                    <div class="about-collage reveal" id="aboutCollage">
-                        <figure class="about-photo">
-                            <img src="src/imgs/about-1.png" alt="Photo 1 — workshop / class">
-                        </figure>
-                        <figure class="about-photo">
-                            <img src="src/imgs/about-2.png" alt="Photo 2 — candid / friends">
-                        </figure>
-                        <figure class="about-photo">
-                            <img src="src/imgs/about-3.png" alt="Photo 3 — team / event">
-                        </figure>
-                        <figure class="about-photo">
-                            <img src="src/imgs/about-4.png" alt="Photo 4 — workspace / demo">
-                        </figure>
+                    <div class="about-collage" id="aboutCollage">
+                        <div class="about-photo"><i data-lucide="monitor"></i><strong>Desktop</strong><span>VB.NET</span></div>
+                        <div class="about-photo"><i data-lucide="panels-top-left"></i><strong>Web</strong><span>React · PHP</span></div>
+                        <div class="about-photo"><i data-lucide="smartphone"></i><strong>Mobile</strong><span>Flutter · Dart</span></div>
+                        <div class="about-photo"><i data-lucide="cpu"></i><strong>Hardware</strong><span>ESP32 · C++</span></div>
+                        <div class="about-photo" hidden><i data-lucide="database"></i><strong>Databases</strong><span>PostgreSQL · MySQL</span></div>
+                        <div class="about-photo" hidden><i data-lucide="cloud"></i><strong>Cloud</strong><span>Firebase</span></div>
+                        <div class="about-photo" hidden><i data-lucide="git-branch"></i><strong>Version control</strong><span>GitLab · GitHub</span></div>
+                        <div class="about-photo" hidden><i data-lucide="server"></i><strong>APIs</strong><span>Python · FastAPI</span></div>
                     </div>
-                    <div class="about-collage-dots" aria-hidden="true">
-                        <span class="collage-dot active"></span>
-                        <span class="collage-dot"></span>
+                    <div class="about-collage-dots" role="group" aria-label="Skill groups">
+                        <button class="collage-dot" type="button" aria-pressed="true" aria-label="Platforms"></button>
+                        <button class="collage-dot" type="button" aria-pressed="false" aria-label="Tools"></button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- CHANGED: Contact section redesigned to match reference + Cloudflare Turnstile -->
-        <section id="contacts" class="container">
+        <!-- Contact -->
+        <section id="contacts" tabindex="-1" class="container">
             <div class="contact-layout">
                 <div class="contact-intro">
-                    <h1 class="contact-heading">Let's Build Something <span>Together</span></h1>
+                    <h2 class="contact-heading">Let’s Build Something <span>Together</span></h2>
                     <p class="general-summary">
-                        Got a project in mind? Want to collaborate on something ambitious? I'd love to hear from you.
+                        Tell me what you’re working on and how I can help.
                     </p>
 
                     <div class="contact-list">
                         <div class="contact-item">
                             <i data-lucide="clock"></i>
-                            <span>Usually responds within 24 hours</span>
+                            <span>I usually reply within 24 hours</span>
                         </div>
                         <div class="contact-item">
                             <i data-lucide="map-pin"></i>
@@ -592,58 +508,58 @@
                         <div class="contact-item">
                             <i data-lucide="mail"></i>
                             <a id="contactEmail"
-                                href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=franciscorey702@gmail.com"
-                                target="_blank" rel="noopener noreferrer">franciscorey702@gmail.com</a>
+                                href="mailto:franciscorey702@gmail.com">franciscorey702@gmail.com</a>
                             <button type="button" class="copy-email-btn" id="copyEmailBtn" title="Copy email"
                                 aria-label="Copy email">
                                 <i data-lucide="copy"></i>
                             </button>
+                            <span class="copy-status" id="copyStatus" role="status"></span>
                         </div>
                     </div>
                 </div>
 
                 <div class="contact-card">
-                    <form class="contact-form" id="contactForm">
+                    <form class="contact-form" id="contactForm" method="post" action="mailto:franciscorey702@gmail.com" enctype="text/plain">
                         <div class="contact-row">
                             <div class="contact-field">
                                 <label for="contactName">Your Name</label>
-                                <input type="text" id="contactName" name="name" placeholder="Rey Francisco" required>
+                                <input type="text" id="contactName" name="name" autocomplete="name" maxlength="120" required>
                             </div>
                             <div class="contact-field">
                                 <label for="contactFrom">Your Email</label>
-                                <input type="email" id="contactFrom" name="email" placeholder="hello@example.com"
+                                <input type="email" id="contactFrom" name="email" autocomplete="email" maxlength="200" placeholder="hello@example.com"
                                     required>
                             </div>
                         </div>
 
                         <div class="contact-field">
-                            <label>What are you looking for?</label>
-                            <div class="service-chips" id="serviceChips">
+                            <span id="serviceLabel">What are you looking for?</span>
+                            <div class="service-chips" id="serviceChips" role="group" aria-labelledby="serviceLabel">
                                 <button type="button" class="tech-used service-chip"
-                                    data-value="web-development">web-development</button>
+                                    aria-pressed="false" data-value="web-development">Web development</button>
                                 <button type="button" class="tech-used service-chip"
-                                    data-value="mobile-iot">mobile-iot</button>
+                                    aria-pressed="false" data-value="mobile-iot">Mobile &amp; IoT</button>
                                 <button type="button" class="tech-used service-chip"
-                                    data-value="ui/ux-design">ui/ux-design</button>
+                                    aria-pressed="false" data-value="ui/ux-design">UI/UX design</button>
                                 <button type="button" class="tech-used service-chip"
-                                    data-value="consulting">consulting</button>
-                                <button type="button" class="tech-used service-chip" data-value="other">other</button>
+                                    aria-pressed="false" data-value="consulting">Consulting</button>
+                                <button type="button" class="tech-used service-chip" aria-pressed="false" data-value="other">Other</button>
                             </div>
                             <input type="hidden" name="service" id="contactService">
                         </div>
 
                         <div class="contact-field">
                             <label for="contactMessage">Your Message</label>
-                            <textarea id="contactMessage" name="message" rows="5"
+                            <textarea id="contactMessage" name="message" maxlength="4000" rows="5"
                                 placeholder="Tell me about your project or idea..." required></textarea>
                         </div>
 
                         <!-- ADDED: Cloudflare Turnstile verification container -->
-                        <div id="turnstileWidget" class="turnstile-wrap"></div>
+                        <div id="turnstileWidget" class="turnstile-wrap" hidden></div>
 
                         <div class="contact-actions">
-                            <button type="submit" class="contact-submit">send message</button>
-                            <span class="contact-status" id="contactStatus" aria-live="polite"></span>
+                            <button type="submit" class="contact-submit">Open email draft</button>
+                            <span class="contact-status" id="contactStatus" role="status">Review and send in your email app.</span>
                         </div>
                     </form>
                 </div>
@@ -652,7 +568,7 @@
     </main>
 
     <!-- ADDED: Bot Assistant Overlay -->
-    <div class="chat-overlay" id="chatOverlay" role="dialog" aria-modal="true" aria-label="Portfolio Assistant">
+    <dialog class="chat-overlay" id="chatOverlay" aria-label="Portfolio Assistant">
         <button type="button" class="chat-overlay__close" id="chatClose" aria-label="Close assistant">&times;</button>
         <div class="chat-overlay__inner">
             <div class="chat-overlay__avatar">
@@ -662,8 +578,8 @@
                 <h2 class="chat-overlay__greeting">Hey, I'm Rey's portfolio bot.</h2>
                 <p class="chat-overlay__prompt">Ask about skills, projects, experience, resume, or contact info.</p>
                 <form class="chat-overlay__form" id="chatForm">
-                    <input type="text" class="chat-overlay__input" id="chatInput"
-                        placeholder="type a question and press Enter..." autocomplete="off">
+                    <input type="text" class="chat-overlay__input" autofocus id="chatInput" aria-label="Ask about Rey"
+                        placeholder="Ask a question…" autocomplete="off">
                 </form>
                 <div class="chat-overlay__suggestions">
                     <button type="button" class="chat-chip" data-q="projects">projects</button>
@@ -673,15 +589,15 @@
                     <button type="button" class="chat-chip" data-q="contact">contact</button>
                 </div>
                 <div class="chat-overlay__stage">
-                    <p class="chat-overlay__text" id="chatResponse"></p>
+                    <p class="chat-overlay__text" id="chatResponse" role="status"></p>
                 </div>
                 <button type="button" class="chat-overlay__dismiss" id="chatDismiss">dismiss (esc)</button>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- ADDED: Interactive Terminal Overlay -->
-    <div class="terminal-overlay" id="terminalOverlay" role="dialog" aria-modal="true"
+    <dialog class="terminal-overlay" id="terminalOverlay"
         aria-label="Interactive Terminal">
         <div class="terminal-window">
             <div class="terminal-titlebar">
@@ -696,15 +612,15 @@
                     aria-label="Close terminal">&times;</button>
             </div>
             <div class="terminal-body" id="terminalBody">
-                <div id="terminalOutput"></div>
+                <div id="terminalOutput" role="log"></div>
                 <div class="terminal-input-row">
                     <span class="terminal-prompt">visitor@rey:~$</span>
-                    <input type="text" class="terminal-input" id="terminalInput" autocomplete="off" spellcheck="false"
+                    <input type="text" class="terminal-input" autofocus id="terminalInput" autocomplete="off" spellcheck="false"
                         aria-label="Terminal command input">
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
 </body>
 
 </html>
