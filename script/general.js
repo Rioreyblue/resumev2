@@ -35,7 +35,7 @@ new ResizeObserver(updateActiveNav).observe(document.body);
 // ── Theme toggle (light / system / dark) ──
 const themeBtns = document.querySelectorAll('.theme-tooltip button');
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-let themeMode = 'system';
+const root = document.documentElement;
 
 // Keep both controls usable when the browser blocks site storage.
 function savePreference(key, value) {
@@ -45,9 +45,9 @@ function savePreference(key, value) {
 }
 
 function applyTheme(mode) {
-  themeMode = mode;
+  root.dataset.mode = mode;
   const isDark = mode === 'dark' || (mode === 'system' && systemDark.matches);
-  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  root.dataset.theme = isDark ? 'dark' : 'light';
   savePreference('theme', mode);
 
   themeBtns.forEach(btn => {
@@ -70,15 +70,10 @@ function applyPalette(swatch) {
   paletteToggle.setAttribute('aria-label', `Choose color theme, current theme ${swatch.title}`);
 }
 
-try {
-  themeMode = localStorage.getItem('theme') || themeMode;
-  const saved = localStorage.getItem('palette');
-  const match = swatches.find(swatch => swatch.value === saved);
-  if (match) match.checked = true;
-} catch { /* Use the defaults. */ }
-
-applyTheme(themeMode);
-applyPalette(picker.querySelector('input:checked'));
+const initialSwatch = swatches.find(swatch => swatch.value === root.dataset.palette) || swatches[0];
+initialSwatch.checked = true;
+applyTheme(root.dataset.mode || 'system');
+applyPalette(initialSwatch);
 
 picker.addEventListener('toggle', () => {
   if (picker.open) {
@@ -110,7 +105,7 @@ themeBtns.forEach(btn => {
 });
 
 systemDark.addEventListener('change', () => {
-  if (themeMode === 'system') applyTheme('system');
+  if (root.dataset.mode === 'system') applyTheme('system');
 });
 
 // ── Global staggered scroll-reveal (.reveal in style/general.css) ──
@@ -190,7 +185,7 @@ document.getElementById('navOverlay').addEventListener('click', closeDrawer);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeDrawer();
 });
-links.forEach(link => link.addEventListener('click', closeDrawer));
+navMenu.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', closeDrawer));
 
 // Dynamic results use the same local SVG sprite as static controls.
 function portfolioIcon(name) {

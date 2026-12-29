@@ -57,3 +57,35 @@ test('production is self-contained and excludes the Worker', () => {
   assert.equal(html.match(/rel="stylesheet"/g).length, 1);
   new Script(read(js));
 });
+
+test('initial colors respect the saved choice or the system with storage disabled', () => {
+  const init = new Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
+  for (const [saved, systemDark, expected] of [
+    [{ theme: 'dark', palette: 'iris' }, false, 'dark'],
+    [{ theme: 'light' }, true, 'light'],
+    [{ theme: 'system' }, true, 'dark'],
+    [null, false, 'light']
+  ]) {
+    const dataset = {};
+    init.runInNewContext({
+      document: { documentElement: { dataset } },
+      localStorage: { getItem(key) {
+        if (!saved) throw new Error('Storage disabled');
+        return saved[key];
+      } },
+      matchMedia: () => ({ matches: systemDark })
+    });
+    assert.equal(dataset.theme, expected);
+    assert.equal(dataset.palette, saved?.palette);
+  }
+});
+
+test('each case study has a repository and a matching career entry', () => {
+  const keys = new Set([...html.matchAll(/href="#case-([\w-]+)"/g)].map(m => m[1]));
+  assert.ok(keys.size > 0);
+  for (const key of keys) {
+    const card = html.split('id="featured-' + key + '"')[1].split('</article>')[0];
+    assert.match(card, /href="https:\/\/github\.com\/[^/]+\/[^"]+"/);
+    assert.ok(html.includes('id="role-' + key + '"'), key);
+  }
+});

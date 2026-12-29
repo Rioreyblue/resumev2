@@ -7,11 +7,48 @@ const emailLink = document.getElementById('contactEmail');
 const copyButton = document.getElementById('copyEmailBtn');
 const copyStatus = document.getElementById('copyStatus');
 const contactStatus = document.getElementById('contactStatus');
+const copyDraft = document.getElementById('copyDraft');
+const draftText = document.getElementById('draftText');
+const messageField = document.getElementById('contactMessage');
+const messageCount = document.getElementById('messageCount');
 const submitButton = contactForm.querySelector('[type="submit"]');
 const serviceChips = contactForm.querySelectorAll('.service-chip');
 const service = contactForm.elements.namedItem('service');
 const widget = document.getElementById('turnstileWidget');
 let copyTimer;
+
+function updateCount() {
+  messageCount.textContent = messageField.value.length.toLocaleString('en-US') + ' / ' +
+    messageField.maxLength.toLocaleString('en-US');
+}
+
+function hideDraft() {
+  draftText.hidden = true;
+  draftText.value = '';
+  if (copyDraft.hidden) return;
+  copyDraft.hidden = true;
+  contactStatus.textContent = 'Review and send in your email app.';
+}
+
+contactForm.addEventListener('input', () => {
+  hideDraft();
+  updateCount();
+});
+window.addEventListener('pageshow', updateCount);
+updateCount();
+
+copyDraft.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(draftText.value);
+    if (!copyDraft.hidden) contactStatus.textContent = 'Draft copied. Paste it into your email app.';
+  } catch {
+    if (copyDraft.hidden) return;
+    draftText.hidden = false;
+    draftText.focus();
+    draftText.select();
+    contactStatus.textContent = 'Draft selected below. Copy it into your email app.';
+  }
+});
 
 copyButton.addEventListener('click', async () => {
   try {
@@ -26,6 +63,7 @@ copyButton.addEventListener('click', async () => {
 });
 
 function selectService(value) {
+  hideDraft();
   service.value = value;
   serviceChips.forEach(chip => {
     chip.setAttribute('aria-pressed', chip.dataset.value === value);
@@ -87,10 +125,12 @@ contactForm.addEventListener('submit', async event => {
 
   if (!useWorker) {
     const topic = contactForm.querySelector('[aria-pressed="true"]')?.textContent || 'Portfolio inquiry';
-    const subject = encodeURIComponent(`${topic} from ${name}`);
-    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
-    contactStatus.textContent = 'Send the draft in your email app. If it didn’t open, copy my address above.';
-    window.location.href = `${emailLink.href}?subject=${subject}&body=${body}`;
+    const subject = `${topic} from ${name}`;
+    const body = `${message}\n\n${name}\n${email}`;
+    draftText.value = `To: ${emailLink.textContent.trim()}\nSubject: ${subject}\n\n${body}`;
+    copyDraft.hidden = false;
+    contactStatus.textContent = 'Send from your email app. If it didn’t open, copy the draft.';
+    window.location.href = `${emailLink.href}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     return;
   }
 
@@ -109,6 +149,7 @@ contactForm.addEventListener('submit', async event => {
     });
     if (!response.ok || !(await response.json()).ok) throw new Error('Delivery failed');
     contactForm.reset();
+    updateCount();
     selectService('');
     contactStatus.textContent = 'Message sent. Thanks for getting in touch!';
   } catch {

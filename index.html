@@ -4,6 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+    <script>
+        // Resolve saved colors before the first paint, including on slow connections.
+        (() => {
+            const root = document.documentElement;
+            let mode = 'system';
+            try {
+                const saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') mode = saved;
+                const palette = localStorage.getItem('palette');
+                if (palette) root.dataset.palette = palette;
+            } catch { /* Storage can be disabled in private browsing. */ }
+            root.dataset.mode = mode;
+            root.dataset.theme = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
+        })();
+    </script>
     <title>Rey Francisco | Full-Stack Engineer in the Philippines</title>
     <meta name="description" content="Explore Rey Francisco’s web, desktop, mobile, and IoT projects, including HRMAX and Energy Smart. View case studies, technical skills, and his résumé.">
     <link rel="canonical" href="https://rioreyblue.github.io/resumev2/">
@@ -74,7 +89,7 @@
 
     <header id="navMenu">
         <div class="author">
-            <div class="name">Rey Francisco</div>
+            <a class="name" href="#intro">Rey Francisco</a>
             <span class="title">Full-Stack Engineer</span>
 
             <div class="header-actions">
@@ -90,9 +105,9 @@
                     <svg class="icon" aria-hidden="true"><use href="src/icons.svg#terminal"/></svg>
                 </button>
             </div>
-            <button type="button" class="search-trigger" aria-label="Search portfolio" aria-haspopup="dialog"
+            <button type="button" class="search-trigger" title="Search portfolio" aria-haspopup="dialog"
                 aria-controls="portfolioSearch" aria-keyshortcuts="Control+k Meta+k">
-                <svg class="icon" aria-hidden="true"><use href="src/icons.svg#search"/></svg>Search<kbd>Ctrl K</kbd>
+                <svg class="icon" aria-hidden="true"><use href="src/icons.svg#search"/></svg>Search <kbd>Ctrl K</kbd>
             </button>
         </div>
 
@@ -127,8 +142,7 @@
 
     <main>
         <div class="header-mobile">
-            <strong>Rey Francisco</strong>
-            <span>Full-Stack Engineer</span>
+            <a class="name" href="#intro"><strong>Rey Francisco</strong><span>Full-Stack Engineer</span></a>
             <button type="button" class="search-trigger" aria-label="Search portfolio" aria-haspopup="dialog" aria-controls="portfolioSearch">
                 <svg class="icon" aria-hidden="true"><use href="src/icons.svg#search"/></svg>
             </button>
@@ -213,7 +227,7 @@
                     </ul>
                     <div class="f-btn">
                         <div class="take-a-look"><a href="#case-hrmax" aria-label="Behind the Build for HRMAX" aria-haspopup="dialog" aria-controls="caseStudy">Behind the Build</a></div>
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop" target="_blank" rel="noopener noreferrer" aria-label="HRMAX on GitHub"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#github-fill"/></svg></i></a></div>
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop" target="_blank" rel="noopener noreferrer" aria-label="HRMAX on GitHub" title="HRMAX on GitHub"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#github-fill"/></svg></i></a></div>
                     </div>
                 </div>
             </article>
@@ -254,7 +268,7 @@
                     </ul>
                     <div class="f-btn">
                         <div class="take-a-look"><a href="#case-energy" aria-label="Behind the Build for Energy Smart" aria-haspopup="dialog" aria-controls="caseStudy">Behind the Build</a></div>
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Energy-Smart-remote-IoT-System" target="_blank" rel="noopener noreferrer" aria-label="Energy Smart on GitHub"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#github-fill"/></svg></i></a></div>
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Energy-Smart-remote-IoT-System" target="_blank" rel="noopener noreferrer" aria-label="Energy Smart on GitHub" title="Energy Smart on GitHub"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#github-fill"/></svg></i></a></div>
                     </div>
                 </div>
             </article>
@@ -286,7 +300,7 @@
                     <div class="f-btn">
                         <div class="take-a-look"><a href="#case-adventure" aria-label="Behind the Build for Choose Your Own Adventure" aria-haspopup="dialog" aria-controls="caseStudy">Behind the Build</a></div>
                         <div class="circle-code"><a href="https://choose-your-own-adventure-reeyyy.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Play the full game" title="Play the full game"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#play"/></svg></a></div>
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Choose-Your-Own-Adventure" target="_blank" rel="noopener noreferrer" aria-label="Choose Your Own Adventure on GitHub"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#github-fill"/></svg></i></a></div>
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Choose-Your-Own-Adventure" target="_blank" rel="noopener noreferrer" aria-label="Choose Your Own Adventure on GitHub" title="Choose Your Own Adventure on GitHub"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#github-fill"/></svg></i></a></div>
                     </div>
                 </div>
             </article>
@@ -340,10 +354,11 @@
             <div class="project-wrapper">
                 <article class="box">
                     <div class="project-btn">
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop" target="_blank" rel="noopener noreferrer" aria-label="HRMAX on GitHub"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#github-fill"/></svg></i></a></div>
-                        <div class="circle-code"><a href="#case-hrmax" aria-label="Read the HRMAX case study" aria-haspopup="dialog" aria-controls="caseStudy"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#arrow-up-right"/></svg></a></div>
+                        <span class="project-platform">Desktop</span>
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/HR-Management-System-Desktop" target="_blank" rel="noopener noreferrer" aria-label="HRMAX on GitHub" title="HRMAX on GitHub"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#github-fill"/></svg></i></a></div>
+                        <div class="circle-code"><a href="#case-hrmax" aria-label="Read the HRMAX case study" aria-haspopup="dialog" aria-controls="caseStudy" title="Read the HRMAX case study"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#arrow-up-right"/></svg></a></div>
                     </div>
-                    <h3 class="general-title">HRMAX | Desktop</h3>
+                    <h3 class="general-title">HRMAX</h3>
                     <p class="general-summary">HR and payroll in one desktop application</p>
                     <ul class="tech-list">
                         <li class="tech-used">VB.NET</li>
@@ -355,10 +370,11 @@
                 </article>
                 <article class="box">
                     <div class="project-btn">
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Energy-Smart-remote-IoT-System" target="_blank" rel="noopener noreferrer" aria-label="Energy Smart on GitHub"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#github-fill"/></svg></i></a></div>
-                        <div class="circle-code"><a href="#case-energy" aria-label="Read the Energy Smart case study" aria-haspopup="dialog" aria-controls="caseStudy"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#arrow-up-right"/></svg></a></div>
+                        <span class="project-platform">Mobile &amp; IoT</span>
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Energy-Smart-remote-IoT-System" target="_blank" rel="noopener noreferrer" aria-label="Energy Smart on GitHub" title="Energy Smart on GitHub"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#github-fill"/></svg></i></a></div>
+                        <div class="circle-code"><a href="#case-energy" aria-label="Read the Energy Smart case study" aria-haspopup="dialog" aria-controls="caseStudy" title="Read the Energy Smart case study"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#arrow-up-right"/></svg></a></div>
                     </div>
-                    <h3 class="general-title">Energy Smart | Mobile</h3>
+                    <h3 class="general-title">Energy Smart</h3>
                     <p class="general-summary">Energy monitoring and remote control</p>
                     <ul class="tech-list">
                         <li class="tech-used">Flutter</li>
@@ -371,10 +387,11 @@
                 </article>
                 <article class="box">
                     <div class="project-btn">
-                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Choose-Your-Own-Adventure" target="_blank" rel="noopener noreferrer" aria-label="Choose Your Own Adventure on GitHub"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#github-fill"/></svg></i></a></div>
-                        <div class="circle-code"><a href="#case-adventure" aria-label="Read the Choose Your Own Adventure case study" aria-haspopup="dialog" aria-controls="caseStudy"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#arrow-up-right"/></svg></a></div>
+                        <span class="project-platform">Web game</span>
+                        <div class="circle-code"><a href="https://github.com/Rioreyblue/Choose-Your-Own-Adventure" target="_blank" rel="noopener noreferrer" aria-label="Choose Your Own Adventure on GitHub" title="Choose Your Own Adventure on GitHub"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#github-fill"/></svg></i></a></div>
+                        <div class="circle-code"><a href="#case-adventure" aria-label="Read the Choose Your Own Adventure case study" aria-haspopup="dialog" aria-controls="caseStudy" title="Read the Choose Your Own Adventure case study"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#arrow-up-right"/></svg></a></div>
                     </div>
-                    <h3 class="general-title">Choose Your Own Adventure | Web</h3>
+                    <h3 class="general-title">Choose Your Own Adventure</h3>
                     <p class="general-summary">A branching story game</p>
                     <ul class="tech-list">
                         <li class="tech-used">Python</li>
@@ -386,10 +403,11 @@
                 </article>
                 <article class="box">
                     <div class="project-btn">
+                        <span class="project-platform">Web</span>
                         <div class="circle-code"><a href="https://github.com/Rioreyblue/Casa-De-Pensiones" target="_blank" rel="noopener noreferrer" aria-label="Casa de Pensiones starter repository on GitHub" title="Starter repository"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#github-fill"/></svg></i></a></div>
-                        <div class="circle-code"><a href="#case-casa" aria-label="Read the Casa de Pensiones case study" aria-haspopup="dialog" aria-controls="caseStudy"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#arrow-up-right"/></svg></a></div>
+                        <div class="circle-code"><a href="#case-casa" aria-label="Read the Casa de Pensiones case study" aria-haspopup="dialog" aria-controls="caseStudy" title="Read the Casa de Pensiones case study"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#arrow-up-right"/></svg></a></div>
                     </div>
-                    <h3 class="general-title">Casa de Pensiones | Web</h3>
+                    <h3 class="general-title">Casa de Pensiones</h3>
                     <p class="general-summary">Hotel booking and guest management</p>
                     <ul class="tech-list">
                         <li class="tech-used">HTML</li>
@@ -666,7 +684,7 @@
                         </div>
 
                         <div class="contact-field">
-                            <span id="serviceLabel">What are you looking for?</span>
+                            <span id="serviceLabel">What are you looking for? (optional)</span>
                             <div class="service-chips" id="serviceChips" role="group" aria-labelledby="serviceLabel">
                                 <button type="button" class="tech-used service-chip"
                                     aria-pressed="false" data-value="web-development">Web development</button>
@@ -682,9 +700,13 @@
                         </div>
 
                         <div class="contact-field">
-                            <label for="contactMessage">Your Message</label>
+                            <div class="message-label">
+                                <label for="contactMessage">Your Message</label>
+                                <span id="messageCount" aria-hidden="true"></span>
+                            </div>
                             <textarea id="contactMessage" name="message" maxlength="4000" rows="5"
-                                placeholder="Tell me about your project or idea..." required></textarea>
+                                placeholder="Tell me about your project or idea…" aria-describedby="messageLimit" required></textarea>
+                            <span class="sr-only" id="messageLimit">Maximum 4,000 characters.</span>
                         </div>
 
                         <!-- ADDED: Cloudflare Turnstile verification container -->
@@ -692,12 +714,18 @@
 
                         <div class="contact-actions">
                             <button type="submit" class="contact-submit">Open email draft</button>
+                            <button type="button" id="copyDraft" hidden>Copy draft</button>
                             <span class="contact-status" id="contactStatus" role="status">Review and send in your email app.</span>
                         </div>
+                        <textarea id="draftText" aria-label="Email draft for manual copying" readonly hidden rows="5"></textarea>
                     </form>
                 </div>
             </div>
         </section>
+        <footer class="page-end">
+            <a href="src/rey_resume.pdf" download="Rey_Francisco_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#file-text"/></svg>Download résumé</a>
+            <a href="#intro">Back to top<svg class="icon" aria-hidden="true"><use href="src/icons.svg#arrow-up"/></svg></a>
+        </footer>
     </main>
 
     <dialog id="portfolioSearch" aria-label="Portfolio search">
@@ -720,8 +748,13 @@
     <dialog class="case-study" id="caseStudy" aria-labelledby="studyTitle">
         <div class="study-bar">
             <span>Behind the Build</span>
+            <button type="button" class="study-copy" title="Copy link to this case study">
+                <svg class="icon" aria-hidden="true"><use href="src/icons.svg#copy"/></svg>
+                <span role="status">Copy link</span>
+            </button>
             <button class="study-close" type="button" aria-label="Close case study" autofocus>×</button>
         </div>
+        <input class="study-url" type="text" readonly hidden aria-label="Case study link">
         <article class="study-body">
             <p class="study-context"></p>
             <h2 id="studyTitle"></h2>

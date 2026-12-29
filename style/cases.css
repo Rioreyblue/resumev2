@@ -1,5 +1,5 @@
 /* Featured previews keep the portfolio's tilted frames and typography. */
-#featured .project-platform, .study-context {
+.project-platform, .study-context {
     color: var(--accent-text);
     text-transform: uppercase;
     font-size: .8rem;
@@ -264,8 +264,34 @@ dialog.case-study::backdrop {
     background: var(--bg);
     border-bottom: 1px solid var(--border-card);
     font-weight: 500;
+    gap: .55rem;
+}
+.case-study .study-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    gap: .4rem;
+    margin-left: auto;
+    font-size: .9rem;
+    color: var(--accent-text);
+}
+.study-copy svg { width: 1rem; height: 1rem; }
+.study-copy span { min-width: 3.7rem; text-align: left; }
+.study-copy:hover { text-decoration: underline; text-underline-offset: .2rem; }
+.study-url {
+    margin: .75rem var(--reader-padding) 0;
+    width: calc(100% - 2 * var(--reader-padding));
+    padding: .55rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background: var(--bg-surface-soft);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
 }
 .case-study .study-close {
+    flex-shrink: 0;
     width: 2.75rem;
     height: 2.75rem;
     background-color: var(--bg-surface-soft);
@@ -351,6 +377,7 @@ dialog.case-study::backdrop {
         border: none;
     }
     .study-views { gap: .25rem; }
+    .study-bar { font-size: .95rem; }
     .study-views button { font-size: .8125rem; padding-inline: .6em; }
     .study-system .project-diagram span { font-size: .8rem; height: 6.25rem; }
 }

@@ -13,7 +13,8 @@ const portfolioGuide = (() => {
       title: card.querySelector('h3').textContent,
       summary: card.querySelector('.general-summary').textContent,
       stack: [...card.querySelectorAll('.tech-used')].map(el => el.textContent),
-      repo: card.querySelector('.circle-code a').href
+      repo: card.querySelector('a[href^="https://github.com/"]').href,
+      demo: card.querySelector('.circle-code a:not([href^="https://github.com/"])')?.href
     };
   });
   const skills = Object.entries(skillExplorer.groups).flatMap(([category, group]) =>
@@ -39,7 +40,7 @@ const portfolioGuide = (() => {
   }
 
   function projectAnswer(project, query = '') {
-    const { key, title, stack, study, summary, repo } = project;
+    const { key, title, stack, study, summary, repo, demo } = project;
     let details = summary;
     if (/\b(stack|tech|technologies|tools|languages|frameworks|built with|used)\b/.test(query)) {
       details = stack.join(' · ');
@@ -50,12 +51,13 @@ const portfolioGuide = (() => {
     } else if (/\b(challenges?|problem)\b/.test(query)) {
       details = study.notes[0][1];
     }
-    if (key === 'casa' && /\b(repo|github|code)\b/.test(query)) details = study.notes.at(-1)[1];
+    if (key === 'casa' && /\b(repo|repository|github|code)\b/.test(query)) details = study.notes.at(-1)[1];
     return {
       project,
       text: title + '\n' + details,
       links: [['Case study', '#case-' + key], ['Timeline', '#role-' + key],
-        [key === 'casa' ? 'Starter repository' : 'GitHub', repo]],
+        [key === 'casa' ? 'Starter repository' : 'GitHub', repo],
+        ...(demo ? [['Play the full game', demo]] : [])],
       prompts: ['Tech stack', 'Rey’s role', 'How it works', 'Challenge']
     };
   }
@@ -83,12 +85,16 @@ const portfolioGuide = (() => {
     }
     if (skill && (!project || project.key in skill.examples)) return skillAnswer(skill);
     if (project) return projectAnswer(project, q);
+    if (currentProject && /\b(case study|repo|repository|source code|github)\b/.test(q)) {
+      return projectAnswer(currentProject, q);
+    }
     if (/\b(contact|email|hire|hiring|reach|mail|available|availability|github|socials?|linkedin)\b/.test(q)) {
       return { text: 'Rey is available for freelance work. Send him a message about your project.',
         links: [[email.textContent, email.href], ['Contact form', '#contacts'], ['GitHub', github],
           ['LinkedIn', document.querySelector('.nav-footer [aria-label="LinkedIn"]').href]] };
     }
-    if (/\b(education|degree|university|college|coursework|school|ustp|capstone|study|studied)\b/.test(q)) {
+    if (/\b(education|degree|university|college|coursework|school|ustp|capstone|studied)\b/.test(q) ||
+        (/\bstudy\b/.test(q) && !q.includes('case study'))) {
       return { text: 'BS in Information Technology · USTP, Oroquieta City · Jul 2022 – Jun 2026\nRey led a four-person team on Energy Smart for his capstone.',
         links: [['Education and coursework', '#education'], ['Capstone case study', '#case-energy']] };
     }
@@ -103,7 +109,7 @@ const portfolioGuide = (() => {
       return { text: 'Choose a technology to see how Rey used it, or explore all ' + skills.length + ' skills.',
         links: [['Skills Explorer', '#skills']], prompts: ['Flutter', 'React', 'PHP', 'C#', 'Python', 'SQL'] };
     }
-    if (/\b(projects?|builds?|built|portfolio|apps?|mobile|web|desktop|case studies)\b/.test(q)) {
+    if (/\b(projects?|builds?|built|portfolio|apps?|mobile|web|desktop|case stud(y|ies))\b/.test(q)) {
       return { text: 'Pick a project to explore its technology, design decisions, and Rey’s role.',
         links: [['All projects', '#projects']], prompts: projects.map(p => p.title) };
     }

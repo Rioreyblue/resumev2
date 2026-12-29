@@ -13,6 +13,29 @@
     height: 1em;
     fill: currentColor;
 }
+header .name, .header-mobile .name { color: inherit; }
+.header-mobile .name { display: grid; gap: .1rem; }
+header .name:hover, .header-mobile .name:hover strong { color: var(--accent-text); }
+.page-end {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .4rem;
+    padding: 1rem 0 max(1rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    font-size: var(--body-text);
+}
+.page-end a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    gap: .45rem;
+    color: var(--accent-text);
+    font-weight: 500;
+}
+.page-end .icon { width: 1.1rem; height: 1.1rem; }
+.page-end a:hover { text-decoration: underline; text-underline-offset: .25rem; }
 .container {
     /* height: 100dvh; */
     display: flex;

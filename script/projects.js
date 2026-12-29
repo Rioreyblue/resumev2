@@ -131,6 +131,36 @@ const caseStudies = (() => {
   const dialog = document.getElementById('caseStudy');
   const find = selector => dialog.querySelector(selector);
   const close = find('.study-close');
+  const copy = find('.study-copy');
+  const copyLabel = copy.querySelector('span');
+  const studyUrl = find('.study-url');
+  let copyTimer;
+
+  function resetCopy() {
+    clearTimeout(copyTimer);
+    copyLabel.textContent = 'Copy link';
+    studyUrl.hidden = true;
+  }
+
+  copy.addEventListener('click', async () => {
+    const url = new URL(location.href);
+    url.search = '';
+    const key = dialog.dataset.project;
+    resetCopy();
+    try {
+      await navigator.clipboard.writeText(url.href);
+      if (!dialog.open || dialog.dataset.project !== key) return;
+      copyLabel.textContent = 'Copied!';
+      copyTimer = setTimeout(resetCopy, 2400);
+    } catch {
+      if (!dialog.open || dialog.dataset.project !== key) return;
+      studyUrl.value = url.href;
+      studyUrl.hidden = false;
+      dialog.scrollTop = 0;
+      studyUrl.focus({ preventScroll: true });
+      studyUrl.select();
+    }
+  });
   const gallery = find('.study-gallery');
   const panels = [...find('.study-panels').children];
   const views = [...find('.study-views').children];
@@ -178,6 +208,7 @@ const caseStudies = (() => {
 
   function showStudy(key) {
     savePreview();
+    resetCopy();
     const study = studies[key];
     dialog.dataset.project = key;
     const card = getCard(key);
@@ -250,7 +281,10 @@ const caseStudies = (() => {
     syncStudy();
   });
   dialog.addEventListener('close', () => {
-    if (!dialog.open) savePreview();
+    if (!dialog.open) {
+      resetCopy();
+      savePreview();
+    }
   });
   close.addEventListener('click', dismiss);
   dialog.addEventListener('cancel', event => {
