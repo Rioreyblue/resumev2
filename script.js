@@ -1,24 +1,30 @@
-// highlight the nav link whose section is in view
-const sections = document.querySelectorAll('main section[id], main div[id]');
+// CHANGED: match only top-level sections (main > ...) so inner IDs like #aboutCollage, #serviceChips, and #turnstileWidget don't clear the active nav link
+const sections = [...document.querySelectorAll('main > section[id], main > div[id]')];
 const links = document.querySelectorAll('.navigations a');
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
+function updateActiveNav() {
+  const triggerY = window.innerHeight * 0.35;
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
 
-    links.forEach(link => {
-      link.classList.toggle(
-        'active',
-        link.getAttribute('href') === `#${entry.target.id}`
-      );
-    });
+  let activeId = sections[0]?.id;
+  if (atBottom) {
+    activeId = sections[sections.length - 1]?.id;
+  } else {
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= triggerY) {
+        activeId = section.id;
+      }
+    }
+  }
+
+  links.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
   });
-}, {
-  rootMargin: '-40% 0px -55% 0px',
-  threshold: 0
-});
+}
 
-sections.forEach(s => observer.observe(s));
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+window.addEventListener('resize', updateActiveNav, { passive: true });
+updateActiveNav();
 
 
 // click
