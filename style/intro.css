@@ -719,7 +719,7 @@ header .nav-footer .social-links{
     position: absolute;
     height: 100%;
     width: 100%;
-    left: 0;
+    left: 2px;
     top: 0%;
     border: solid 1px var(--border-card); /* CHANGED: use theme token */
     border-radius: 50%;

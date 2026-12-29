@@ -175,6 +175,18 @@
     background: var(--bg-nav-active);
     box-shadow: 0 0 0 4px var(--bg);
 }
+.timeline-marker::before {
+    content: "";
+    /* z-index: -1; */
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    left: 2px;
+    top: 0%;
+    border: solid 1px var(--border-card);
+    border-radius: 50%;
+}
+
 .timeline-marker svg { width: 1.2rem; height: 1.2rem; }
 .timeline > li:first-child .timeline-marker {
     background: var(--accent);
