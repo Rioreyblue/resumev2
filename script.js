@@ -51,6 +51,14 @@ document.addEventListener('DOMContentLoaded', () => {
       toggle?.setAttribute('aria-expanded', 'false');
     });
   }
+
+  // ADDED: close mobile nav drawer when a nav link is tapped
+  document.querySelectorAll('.navigations a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.body.classList.remove('nav-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
 });
 
 // ADDED: theme toggle (light / system / dark)

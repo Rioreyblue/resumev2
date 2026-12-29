@@ -2,7 +2,7 @@
 /* CHANGED: fixed root-relative import path */
 @import './constants.css';
 
-html{scroll-behavior: smooth;}
+html{scroll-behavior: smooth;} /* CHANGED: moved overflow-x: clip to main so fixed mobile drawer never glitches on scroll */
 *{
     margin: 0;
     padding: 0;
@@ -30,6 +30,7 @@ body{
 }
 main{
     padding: 0 15dvw 0 27.6dvw;
+    overflow-x: clip; /* CHANGED: clip tilted card overhang here instead of html/body to preserve fixed drawer & sticky */
 }
 header{
     display: flex;
@@ -522,9 +523,11 @@ header .nav-footer .social-links{
     height: auto;
 }
 .container .featured .left-section img{
+    display: block;
     width: 100%;
+    aspect-ratio: 16 / 10; /* CHANGED: prevent image distortion across screen sizes */
+    object-fit: cover;
     border-radius: .8rem;
-    height: 100%;
 }
 .container .right-section{
     display: flex;
