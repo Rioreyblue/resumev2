@@ -14,32 +14,16 @@
 
 /* CHANGED: .reveal moved to style/general.css so all sections share the same scroll animation */
 
-/* Left card with flat fill + tilted outer outline (::after) */
+/* CHANGED: reuses shared .box::before/::after from general.css with distinct width/height */
 .about-card {
-    position: relative;
-    isolation: isolate;
+    --box-radius: 1.5rem;
+    --box-before-w: 102%;
+    --box-before-h: 102%;
     display: flex;
     flex-direction: column;
     gap: 1rem;
     padding: 1.8rem 2.2rem;
-    border-radius: 1.5rem;
-    background-color: var(--bg-card);
     box-sizing: border-box;
-    z-index: 1;
-}
-
-.about-card::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 102%;
-    height: 102%;
-    border: solid 2px var(--border-card);
-    border-radius: 1.5rem;
-    transform: rotate(-1.5deg);
-    z-index: -1;
-    pointer-events: none;
 }
 
 /* Top-right social buttons matching reference offset circle shadow */

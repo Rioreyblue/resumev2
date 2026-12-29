@@ -99,7 +99,7 @@ revealEls.forEach(el => {
   // Stagger sibling items inside the same grid/section (max 320ms so scrolling feels snappy)
   const siblings = [...el.parentElement.children].filter(child => child.matches(revealSelectors));
   const idx = siblings.indexOf(el);
-  if (idx > 0) el.style.transitionDelay = `${Math.min(idx * 80, 320)}ms`;
+  if (idx > 0) el.style.setProperty('--reveal-delay', `${Math.min(idx * 80, 320)}ms`);
 });
 
 const revealObserver = new IntersectionObserver(entries => {
@@ -109,7 +109,7 @@ const revealObserver = new IntersectionObserver(entries => {
     el.classList.add('in-view');
     // Clear entrance delay after finishing so card hover effects respond immediately
     el.addEventListener('transitionend', () => {
-      el.style.transitionDelay = '';
+      el.style.removeProperty('--reveal-delay');
       el.style.willChange = 'auto';
     }, { once: true });
     revealObserver.unobserve(el);

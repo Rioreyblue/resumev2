@@ -74,29 +74,11 @@
     border-color: var(--accent);
 }
 
-/* Right tilted form card */
+/* CHANGED: reuses shared .box::before/::after from general.css */
 .contact-card {
-    position: relative;
+    --box-radius: 1.5rem;
     padding: 2rem;
     box-sizing: border-box;
-    z-index: 1;
-}
-.contact-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: solid 2px var(--border-card);
-    border-radius: 1.5rem;
-    transform: rotate(-1.5deg);
-    z-index: -1;
-}
-.contact-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 1.5rem;
-    background-color: var(--bg-card);
-    z-index: -1;
 }
 
 .contact-form {

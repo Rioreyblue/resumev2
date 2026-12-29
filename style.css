@@ -501,37 +501,19 @@ header .nav-footer .social-links{
     gap: .5rem;
 }
     
+/* CHANGED: reuses shared .box::before/::after from general.css with distinct width/height/offset */
 .container .featured{
+    --box-radius: 2rem;
+    --box-top: -5%;
+    --box-before-left: 9%;
+    --box-before-w: 82%;
+    --box-before-h: 110%;
+    --box-after-left: 10%;
+    --box-after-w: 80%;
+    --box-after-h: 110%;
     display: flex;
     flex-direction: row;
     gap: 1rem;
-    z-index: 1;
-    position: relative;
-}
-.container .featured::before{
-    content: '';
-    position: absolute;
-    /* height: 50%; */
-    height: 110%;
-    width: 82%;
-    left: 9%;
-    border: solid 2px var(--border-card); /* CHANGED: use theme token */
-    border-radius: 2rem;
-    z-index: -1;
-    transform: rotate(-1deg);
-    top: -5%;
-}
-.container .featured::after{
-    content: '';
-    position: absolute;
-    top: -5%;
-    width: 80%;
-    height: 110%;
-    left: 10%;
-    /* bottom: 4%; */
-    border-radius: 2rem;
-    background-color: var(--bg-card); /* CHANGED: use theme token */
-    z-index: -1;
 }
 /* CHANGED: removed on-load fadeOut so Featured animates on scroll via .reveal in general.css & script.js */
 

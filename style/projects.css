@@ -5,42 +5,15 @@
     gap: 2rem;
 }
 
+/* CHANGED: reuses shared .box::before/::after, .reveal, and hover lift from general.css */
 .project-wrapper .box {
-    position: relative;
+    --box-radius: 1rem;
     display: flex;
     flex-direction: column;
     gap: .6rem;
     padding: 1.5rem;
     min-height: 22rem;
     box-sizing: border-box;
-    z-index: 1;
-    transition: transform .2s ease, opacity .55s ease; /* CHANGED: ensure smooth opacity fade with .reveal */
-}
-
-.project-wrapper .box.in-view:hover {
-    transform: translateY(-4px); /* CHANGED: scope hover lift to .in-view so scroll reveal doesn't conflict */
-}
-
-.project-wrapper .box::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 1rem;
-    border: solid 2px var(--border-card);
-    /* CHANGED: use theme token */
-    z-index: -1;
-}
-
-.project-wrapper .box::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 1rem;
-    background-color: var(--bg-card);
-    transform: rotate(3.5deg);
-    padding: .5rem;
-    /* CHANGED: use theme token */
-    z-index: -1;
 }
 
 .project-wrapper .box .project-btn {
