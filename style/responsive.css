@@ -148,6 +148,18 @@
     }
 }
 
+@media (min-width: 641px) and (max-width: 750px),
+       (min-width: 1025px) and (max-width: 1100px) {
+    .intro-container .right-section .intro-btn {
+        gap: .5rem;
+    }
+
+    .intro-container .right-section .intro-btn .project-btn a {
+        padding-inline: 1rem;
+        margin-right: 0;
+    }
+}
+
 /* phone */
 @media (max-width: 640px) {
     .header-mobile {
@@ -398,8 +410,21 @@
 
     .intro-container .right-section .intro-btn {
         justify-content: center;
-        flex-wrap: wrap; /* CHANGED: prevent 5 hero buttons from overflowing narrow phones */
-        gap: .75rem;
+        flex-wrap: wrap;
+        gap: .75rem clamp(.45rem, 3vw, .75rem);
+    }
+
+    .palette-picker {
+        flex-basis: 100%;
+    }
+
+    .palette-picker summary {
+        margin-inline: auto;
+    }
+
+    .palette-picker fieldset {
+        right: 50%;
+        transform: translateX(50%);
     }
 
     .container {

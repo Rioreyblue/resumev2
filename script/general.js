@@ -31,11 +31,20 @@ updateActiveNav();
 // ── Theme toggle (light / system / dark) ──
 const themeBtns = document.querySelectorAll('.theme-tooltip div');
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+let themeMode = 'system';
+
+// Keep both controls usable when the browser blocks site storage.
+function savePreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch { /* The choice still applies to this page. */ }
+}
 
 function applyTheme(mode) {
+  themeMode = mode;
   const isDark = mode === 'dark' || (mode === 'system' && systemDark.matches);
   document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
-  localStorage.setItem('theme', mode);
+  savePreference('theme', mode);
 
   themeBtns.forEach(btn => {
     btn.classList.toggle('active', btn.dataset.theme === mode);
@@ -48,16 +57,56 @@ function applyTheme(mode) {
 // Expose globally so overlays.js terminal `theme` command can reuse it
 window.applyTheme = applyTheme;
 
-applyTheme(localStorage.getItem('theme') || 'system');
+const picker = document.querySelector('.palette-picker');
+const paletteToggle = picker.querySelector('summary');
+const swatches = [...picker.querySelectorAll('input')];
+
+function applyPalette(swatch) {
+  document.documentElement.dataset.palette = swatch.value;
+  paletteToggle.setAttribute('aria-label', `Choose color theme, current theme ${swatch.title}`);
+}
+
+try {
+  themeMode = localStorage.getItem('theme') || themeMode;
+  const saved = localStorage.getItem('palette');
+  const match = swatches.find(swatch => swatch.value === saved);
+  if (match) match.checked = true;
+} catch { /* Use the defaults. */ }
+
+applyTheme(themeMode);
+applyPalette(picker.querySelector('input:checked'));
+
+picker.addEventListener('toggle', () => {
+  if (picker.open) {
+    picker.querySelector('fieldset').scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }
+});
+
+picker.addEventListener('change', event => {
+  applyPalette(event.target);
+  savePreference('palette', event.target.value);
+});
+
+picker.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && picker.open) {
+    picker.open = false;
+    paletteToggle.focus();
+  }
+});
+
+function dismissPicker(event) {
+  if (picker.open && !picker.contains(event.target)) picker.open = false;
+}
+
+document.addEventListener('pointerdown', dismissPicker);
+document.addEventListener('focusin', dismissPicker);
 
 themeBtns.forEach(btn => {
   btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
 });
 
 systemDark.addEventListener('change', () => {
-  if ((localStorage.getItem('theme') || 'system') === 'system') {
-    applyTheme('system');
-  }
+  if (themeMode === 'system') applyTheme('system');
 });
 
 // ── Global staggered scroll-reveal (.reveal in style/general.css) ──

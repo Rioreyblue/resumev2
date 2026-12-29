@@ -13,40 +13,92 @@
   --article-sub-title: clamp(1rem, 1rem + 0.5vw, 1.2rem);
   --article-list: clamp(.6rem, .6rem + 0.5vw, 1rem);
 
-  /* ADDED: Light theme color tokens */
-  --bg: rgb(240, 255, 253);
-  --bg-header: rgba(240, 255, 253, 0.3);
-  --bg-surface: rgb(66, 107, 89);              /* buttons, theme toggle, social icons */
-  --bg-surface-soft: rgba(197, 219, 212, 0.5); /* tech badges, mobile chips */
-  --bg-card: hsla(151, 100%, 10%, 0.032);
-  --bg-nav-active: rgb(211, 252, 236);
+  /* Swatches and the color wheel share the active mode's colors. */
+  --mint: #00cc66;
+  --cobalt: #265ce0;
+  --iris: #7950cb;
+  --camellia: #c6355a;
+  --ochre: #ae520e;
 
-  --text-primary: rgb(0, 51, 26);
-  --text-secondary: rgb(70, 111, 92);
-  --text-muted: rgb(120, 153, 140);
-  --text-meta: rgb(94, 94, 94);
-  --text-subtitle: var(--text-primary);
-  --text-on-surface: #f1f1f1;
-  --text-on-accent: #ffffff;
-
-  --border: #cccccc;
-  --border-card: rgba(19, 105, 19, 0.2);
-
-  --accent: rgb(0, 204, 102);
-  --accent-soft: rgba(0, 204, 102, 0.15);
-  --triangle-bg: #646464;
-  --header-icon-color: #f1f1f1;
-  --theme-inactive-color: #f1f1f1;
+  --paper: #f0fffd;
+  --ink: #00331a;
+  --surface: #426b59;
+  --night: #171717;
+  --accent: var(--mint);
+  --text-on-accent: var(--ink);
 }
 
-/* ADDED: Dark theme color counterparts (neutral #171717 charcoal + #00cc66 accent) */
-[data-theme="dark"] {
-  --bg: #171717;
-  --bg-header: rgba(23, 23, 23, 0.85);
-  --bg-surface: #2c2c2c;
-  --bg-surface-soft: #2c2c2c;
+:root[data-palette="cobalt"] {
+  --paper: #f2f8ff;
+  --ink: #112955;
+  --surface: #38587c;
+  --night: #101929;
+  --accent: var(--cobalt);
+  --text-on-accent: white;
+}
+
+:root[data-palette="iris"] {
+  --paper: #faf6ff;
+  --ink: #302044;
+  --surface: #635177;
+  --night: #1d1728;
+  --accent: var(--iris);
+  --text-on-accent: white;
+}
+
+:root[data-palette="camellia"] {
+  --paper: #fff5f3;
+  --ink: #471e32;
+  --surface: #784451;
+  --night: #24151c;
+  --accent: var(--camellia);
+  --text-on-accent: white;
+}
+
+:root[data-palette="ochre"] {
+  --paper: #fff8e9;
+  --ink: #3e2818;
+  --surface: #745637;
+  --night: #211a14;
+  --accent: var(--ochre);
+  --text-on-accent: white;
+}
+
+:root {
+  --bg: var(--paper);
+  --bg-header: color-mix(in srgb, var(--bg) 30%, transparent);
+  --bg-surface: var(--surface);
+  --bg-surface-soft: color-mix(in srgb, var(--surface) 14%, transparent);
+  --bg-card: color-mix(in srgb, var(--ink) 3.2%, transparent);
+  --bg-nav-active: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  --text-primary: var(--ink);
+  --text-secondary: var(--surface);
+  --text-muted: color-mix(in srgb, var(--surface) 90%, var(--paper));
+  --text-meta: var(--surface);
+  --text-subtitle: var(--text-primary);
+  --text-on-surface: #f1f1f1;
+  --border: color-mix(in srgb, var(--ink) 20%, transparent);
+  --border-card: color-mix(in srgb, var(--surface) 24%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent);
+  --overlay-accent: color-mix(in srgb, var(--accent) 55%, white);
+  --triangle-bg: var(--surface);
+  --header-icon-color: var(--text-on-surface);
+  --theme-inactive-color: var(--text-on-surface);
+}
+
+:root[data-theme="dark"] {
+  --cobalt: #78b4ff;
+  --iris: #c3a2ff;
+  --camellia: #ff879c;
+  --ochre: #ffb45c;
+
+  --bg: var(--night);
+  --overlay-accent: var(--accent);
+  --bg-header: color-mix(in srgb, var(--bg) 85%, transparent);
+  --bg-surface: color-mix(in srgb, var(--night) 90%, var(--paper));
+  --bg-surface-soft: var(--bg-surface);
   --bg-card: rgba(255, 255, 255, 0.03);
-  --bg-nav-active: rgba(0, 204, 102, 0.15);
+  --bg-nav-active: var(--accent-soft);
 
   --text-primary: #f5f5f5;
   --text-secondary: #a3a3a3;
@@ -54,14 +106,12 @@
   --text-meta: #a3a3a3;
   --text-subtitle: var(--accent);
   --text-on-surface: #f5f5f5;
-  --text-on-accent: #ffffff;
+  --text-on-accent: var(--night);
 
   --border: rgba(255, 255, 255, 0.1);
   --border-card: rgba(255, 255, 255, 0.08);
 
-  --accent: #00cc66;
-  --accent-soft: rgba(0, 204, 102, 0.15);
   --triangle-bg: #404040;
-  --header-icon-color: #00cc66;
+  --header-icon-color: var(--accent);
   --theme-inactive-color: #a3a3a3;
 }

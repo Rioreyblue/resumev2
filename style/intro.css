@@ -348,18 +348,18 @@ header .nav-footer .social-links{
 }
 .intro-container .right-section .greet,
 .intro-container .right-section .quotes,
-.intro-container .right-section .intro-btn div{
+.intro-container .right-section .intro-btn > *{
     opacity: 0;
     animation: fadeOut .5s ease-in-out forwards;
 }
 .intro-container .right-section .greet {animation-delay: 0s;}
 .intro-container .right-section .quotes {animation-delay: 0.3s;}
-/* CHANGED: staggered animation delays for all 5 intro buttons (including bot & terminal) */
 .intro-container .right-section .intro-btn div:nth-child(1) { animation-delay: 0.80s; }
 .intro-container .right-section .intro-btn div:nth-child(2) { animation-delay: 0.88s; }
 .intro-container .right-section .intro-btn div:nth-child(3) { animation-delay: 0.96s; }
 .intro-container .right-section .intro-btn div:nth-child(4) { animation-delay: 1.04s; }
 .intro-container .right-section .intro-btn div:nth-child(5) { animation-delay: 1.12s; }
+.intro-container .right-section .intro-btn .palette-picker { animation-delay: 1.20s; }
 
 .intro-container .right-section {
     position: relative; /* CHANGED: keep text and buttons above decorative triangles */
@@ -397,11 +397,12 @@ header .nav-footer .social-links{
     transform: translateY(10px);
     transition: none;
 }
-.intro-container .right-section .quotes .quote-text span{
-    color: var(--accent); /* CHANGED: highlight spans only inside cycling text */
+.intro-container .right-section .quotes span:not(.quote-text){
+    color: var(--accent);
 }
 .intro-container .right-section .intro-btn{
     display: flex;
+    align-items: center;
     gap: 1rem;
 }
 /* CHANGED: isolate stacking context so tilted ::before outlines stay behind buttons */
@@ -434,18 +435,17 @@ header .nav-footer .social-links{
     color: var(--text-on-surface); /* CHANGED: use theme token */
     transition: all 0.2s ;
 }
-.intro-container .right-section .intro-btn div:nth-child(1) a{
+.intro-container .right-section .intro-btn .project-btn a{
     background-color: var(--accent); /* CHANGED: use theme token */
     color: var(--text-on-accent);
     border-radius: .4rem;
     /* padding: .5rem 2rem; */
     padding: clamp(.3rem, .3rem + .3vw, .6rem) clamp(1rem, 1rem + 1vw, 2rem);
     position: relative;
-    bottom: -10%;
     display: inline-block;
     margin-right: .5rem;
 }
-.intro-container .right-section .intro-btn div:nth-child(1) a::before{
+.intro-container .right-section .intro-btn .project-btn a::before{
     content: "";
     position: absolute;
     height: 100%;
@@ -460,6 +460,83 @@ header .nav-footer .social-links{
 }
 .intro-container .right-section .intro-btn a:hover{
     transform: scale(1.1);
+}
+
+.palette-picker {
+    position: relative;
+    height: 2.75rem;
+}
+.palette-picker summary {
+    list-style: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 100%;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.palette-picker summary::-webkit-details-marker {
+    display: none;
+}
+.palette-picker summary::before,
+.palette-picker summary::after {
+    content: "";
+    grid-area: 1 / 1;
+    border-radius: 50%;
+}
+.palette-picker summary::before {
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 1px solid var(--text-secondary);
+    transform: translate(1px, 1px);
+}
+.palette-picker summary::after {
+    width: 1.75rem;
+    height: 1.75rem;
+    background:
+        radial-gradient(circle, var(--bg) 0 19%, transparent 22%),
+        conic-gradient(from -28deg, var(--mint) 20%, var(--cobalt) 20% 40%,
+            var(--iris) 40% 60%, var(--camellia) 60% 80%, var(--ochre) 80%);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .palette-picker summary::after { transition: transform .25s ease; }
+    .palette-picker summary:hover::after,
+    .palette-picker[open] summary::after { transform: rotate(36deg); }
+}
+.palette-picker fieldset {
+    position: absolute;
+    top: calc(100% + .75rem);
+    right: 0;
+    scroll-margin-block: 1rem;
+    display: flex;
+    padding: .25rem;
+    border-radius: 2rem;
+    border: 1px solid var(--border-card);
+    background: var(--bg);
+    box-shadow: 0 5px 14px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.palette-picker input {
+    appearance: none;
+    cursor: pointer;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--swatch) 40%, transparent 43%);
+}
+.palette-picker input[value="mint"] { --swatch: var(--mint); }
+.palette-picker input[value="cobalt"] { --swatch: var(--cobalt); }
+.palette-picker input[value="iris"] { --swatch: var(--iris); }
+.palette-picker input[value="camellia"] { --swatch: var(--camellia); }
+.palette-picker input[value="ochre"] { --swatch: var(--ochre); }
+.palette-picker input:hover {
+    background-color: var(--bg-surface-soft);
+}
+.palette-picker input:checked {
+    outline: 2px solid var(--text-primary);
+    outline-offset: -6px;
+}
+.palette-picker :focus-visible {
+    box-shadow: 0 0 0 2px var(--text-primary);
 }
 
 /* CHANGED: anchored decorative triangles cleanly inside hero behind content */

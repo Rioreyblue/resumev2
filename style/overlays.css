@@ -1,5 +1,10 @@
 /* ADDED: Bot assistant overlay and interactive Terminal overlay (inspired by eugenebadato.com) */
 
+/* Both overlays use dark backdrops even in light mode. */
+.chat-overlay, .terminal-overlay {
+    --accent: var(--overlay-accent);
+}
+
 /* ── Shared lock when either overlay is open ── */
 body.overlay-open {
     overflow: hidden;
@@ -131,7 +136,7 @@ body.overlay-open {
 .chat-chip:hover {
     color: #fff;
     border-color: var(--accent);
-    background: rgba(0, 204, 102, .16);
+    background: var(--accent-soft);
 }
 
 .chat-overlay__stage {
