@@ -1,5 +1,5 @@
 /* CHANGED: fixed root-relative import path and overhauled laptop/tablet/phone responsiveness */
-@import '../constants.css';
+@import './constants.css';
 
 /* laptop (clears fixed 190px + 3rem sidebar cleanly down to 1025px) */
 @media (max-width: 1440px) {

@@ -1,5 +1,5 @@
 /* CHANGED: upgraded Experience section with tilted cards, date badges, hierarchy, and theme tokens */
-@import '../constants.css';
+@import './constants.css';
 
 .container .experience-header h1 {
     font-size: var(--article-title);

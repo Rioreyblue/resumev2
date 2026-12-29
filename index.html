@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rey Francisco | Software Engineer</title>
-    <link rel="stylesheet" href="style.css">
+    <!-- CHANGED: updated moved stylesheet paths (style.css -> style/intro.css, constants.css -> style/constants.css) -->
+    <link rel="stylesheet" href="style/constants.css">
+    <link rel="stylesheet" href="style/intro.css">
     <link rel="stylesheet" href="style/general.css">
     <link rel="stylesheet" href="style/experience.css">
     <link rel="stylesheet" href="style/projects.css">
@@ -19,7 +21,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
-    <script src="script.js" defer></script>
+    <!-- CHANGED: split script.js into modular files under script/ matching style/ -->
+    <script src="script/general.js" defer></script>
+    <script src="script/about.js" defer></script>
+    <script src="script/contacts.js" defer></script>
+    <script src="script/overlays.js" defer></script>
     <!-- ADDED: Cloudflare Turnstile script (explicit render for light/dark sync) -->
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=initTurnstile&render=explicit"
         defer></script>
