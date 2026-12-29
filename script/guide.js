@@ -14,7 +14,7 @@ const portfolioGuide = (() => {
       summary: card.querySelector('.general-summary').textContent,
       stack: [...card.querySelectorAll('.tech-used')].map(el => el.textContent),
       repo: card.querySelector('a[href^="https://github.com/"]').href,
-      demo: card.querySelector('.circle-code a:not([href^="https://github.com/"])')?.href
+      demo: card.querySelector('.circle-code a:not([href^="https://github.com/"])')
     };
   });
   const skills = Object.entries(skillExplorer.groups).flatMap(([category, group]) =>
@@ -57,7 +57,7 @@ const portfolioGuide = (() => {
       text: title + '\n' + details,
       links: [['Case study', '#case-' + key], ['Timeline', '#role-' + key],
         [key === 'casa' ? 'Starter repository' : 'GitHub', repo],
-        ...(demo ? [['Play the full game', demo]] : [])],
+        ...(demo ? [[demo.title, demo.href]] : [])],
       prompts: ['Tech stack', 'Rey’s role', 'How it works', 'Challenge']
     };
   }
