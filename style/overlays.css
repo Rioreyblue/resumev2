@@ -1,11 +1,9 @@
-/* ADDED: Bot assistant overlay and interactive Terminal overlay (inspired by eugenebadato.com) */
-
 /* Both overlays use dark backdrops even in light mode. */
 .chat-overlay, .terminal-overlay {
     --accent: var(--overlay-accent);
 }
 
-/* ── Shared lock when either overlay is open ── */
+/* Native dialogs share the page scroll lock. */
 body:has(dialog[open]) {
     overflow: hidden;
 }
@@ -27,6 +25,12 @@ dialog[open] {
 dialog::backdrop { background: transparent; }
 :is(.chat-overlay, .terminal-overlay) :focus-visible { outline-color: white; }
 
+dialog:is(.chat-overlay, .terminal-overlay)[open] {
+    height: var(--overlay-height, 100dvh);
+    bottom: auto;
+    overscroll-behavior: contain;
+}
+
 /* ── Bot Assistant Overlay ── */
 .chat-overlay {
     position: fixed;
@@ -38,7 +42,7 @@ dialog::backdrop { background: transparent; }
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1.5rem;
+    padding: 3.75rem 1.5rem 1.5rem;
     opacity: 0;
     pointer-events: none;
     transition: opacity .25s ease;
@@ -50,7 +54,9 @@ dialog::backdrop { background: transparent; }
 
 .chat-overlay__close {
     position: absolute;
-    top: 1.25rem;
+    top: .6rem;
+    width: 2.75rem;
+    height: 2.75rem;
     right: 1.5rem;
     background: transparent;
     border: none;
@@ -71,7 +77,7 @@ dialog::backdrop { background: transparent; }
     gap: 2.5rem;
     width: 100%;
     max-width: 960px;
-    margin-block: auto;
+    height: 100%;
 }
 
 .chat-overlay__avatar {
@@ -91,13 +97,14 @@ dialog::backdrop { background: transparent; }
 .chat-overlay__content {
     flex: 1;
     max-width: 580px;
+    max-height: 100%;
     min-width: 0;
     overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 1.2rem;
+    gap: 1rem;
     font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
 }
 
@@ -114,28 +121,45 @@ dialog::backdrop { background: transparent; }
 
 .chat-overlay__form {
     width: 100%;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #ffffff50;
+    padding-bottom: .25rem;
 }
+.chat-overlay__form:focus-within { border-color: var(--accent); }
+.send-button {
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #101713;
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    cursor: pointer;
+}
+.send-button svg { width: 1.25rem; height: 1.25rem; }
+:is(.chat-overlay, .terminal-overlay) input:focus-visible { outline: none; }
+
 .chat-overlay__input {
     box-sizing: border-box;
     width: 100%;
     background: transparent;
     border: none;
-    border-bottom: solid 1px rgba(255, 255, 255, .25);
+    min-width: 0;
     outline: none;
     color: #fff;
     caret-color: var(--accent);
     font-family: inherit;
     font-size: clamp(1rem, 1.6vw, 1.25rem);
     padding: .6rem .25rem;
-    text-align: center;
-    transition: border-color .2s ease;
+    text-align: left;
 }
 .chat-overlay__input::placeholder {
     color: rgba(255, 255, 255, .75);
 }
-.chat-overlay__input:focus {
-    border-color: var(--accent);
-}
+
 
 .chat-overlay__suggestions {
     display: flex;
@@ -143,7 +167,8 @@ dialog::backdrop { background: transparent; }
     justify-content: center;
     gap: .5rem;
 }
-.chat-chip {
+.chat-chip, .terminal-shortcuts button {
+    min-height: 2.25rem;
     font-family: inherit;
     font-size: .78rem;
     color: rgba(255, 255, 255, .75);
@@ -154,50 +179,61 @@ dialog::backdrop { background: transparent; }
     cursor: pointer;
     transition: border-color .2s ease, color .2s ease, background-color .2s ease;
 }
-.chat-chip:hover {
+.chat-chip:hover, .terminal-shortcuts button:hover {
     color: #fff;
     border-color: var(--accent);
     background: var(--accent-soft);
 }
 
 .chat-overlay__stage {
-    min-height: 4.5rem;
+    position: relative;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
     width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.chat-overlay__text {
-    font-size: clamp(.95rem, 1.3vw, 1.1rem);
-    line-height: 1.65;
+    max-height: 26rem;
+    min-height: 0;
+    text-align: left;
     color: #f5f5f5;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity .3s ease, transform .3s ease;
+    font-size: .95rem;
 }
-.chat-overlay__text.visible {
-    opacity: 1;
-    transform: translateY(0);
+.chat-overlay__stage:empty, .chat-overlay__content:has(.chat-turn) .chat-overlay__prompt { display: none; }
+.chat-turn { padding: .5rem; }
+.chat-turn + .chat-turn { border-top: 1px solid #ffffff26; margin-top: .5rem; padding-top: 1rem; }
+.chat-question {
+    background: #ffffff15;
+    border-radius: .9rem .9rem .2rem .9rem;
+    padding: .5rem .85rem;
+    margin: 0 0 .85rem auto;
+    max-width: 85%;
+    width: fit-content;
+    color: var(--accent);
 }
-.chat-overlay__text a {
+.guide-reply { overflow-wrap: anywhere; }
+.guide-reply p { white-space: pre-line; }
+.guide-links, .guide-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-top: .6rem;
+}
+.guide-links { column-gap: 1rem; }
+.guide-links a {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
+    padding: .35rem 0;
 }
-
-.chat-overlay__dismiss {
+.chat-overlay__reset {
     background: transparent;
     border: none;
-    font-family: inherit;
-    font-size: .85rem;
-    color: rgba(255, 255, 255, .75);
+    font: inherit;
+    font-size: .83rem;
+    color: #ffffffbf;
     cursor: pointer;
-    margin-top: .5rem;
-    transition: color .2s ease;
+    padding: .4rem;
 }
-.chat-overlay__dismiss:hover {
-    color: rgba(255, 255, 255, .8);
-}
+.chat-overlay__reset:hover { color: white; }
 
 /* ── Interactive Terminal Overlay ── */
 .terminal-overlay {
@@ -223,7 +259,9 @@ dialog::backdrop { background: transparent; }
 .terminal-window {
     width: 100%;
     max-width: 720px;
-    height: min(460px, 82dvh);
+    height: min(32rem, 100%);
+    min-height: 0;
+    min-width: 0;
     background: #0d0d0d;
     border: solid 1px rgba(255, 255, 255, .1);
     border-radius: .85rem;
@@ -243,7 +281,7 @@ dialog::backdrop { background: transparent; }
     display: flex;
     align-items: center;
     gap: .75rem;
-    padding: .75rem 1rem;
+    padding: .45rem 1rem;
     background: #1a1a1a;
     border-bottom: solid 1px rgba(255, 255, 255, .07);
     flex-shrink: 0;
@@ -287,13 +325,14 @@ dialog::backdrop { background: transparent; }
 }
 
 .terminal-body {
+    position: relative;
     flex: 1;
     overflow-y: auto;
     padding: 1rem 1.25rem;
     font-size: .86rem;
     line-height: 1.6;
     color: #e5e5e5;
-    cursor: text;
+    overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, .15) transparent;
 }
@@ -305,18 +344,28 @@ dialog::backdrop { background: transparent; }
 .terminal-line--muted { color: #8c8c8c; }
 .terminal-line--accent { color: var(--accent); }
 .terminal-line--error { color: #f87171; }
-.terminal-line a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 2px;
+.terminal-shortcuts {
+    padding: .45rem 1.25rem;
+    display: flex;
+    gap: .45rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    flex-shrink: 0;
 }
-
+.terminal-shortcuts button { background: #ffffff09; border-radius: .45rem; }
+.terminal-body .guide-reply { margin-bottom: .8rem; }
 .terminal-input-row {
     display: flex;
     align-items: center;
     gap: .45rem;
-    margin-top: .25rem;
+    border-top: 1px solid #ffffff24;
+    padding: .55rem 1.25rem;
+    font-size: .9rem;
+    color: white;
 }
+.terminal-input-row:focus-within { border-color: var(--accent); }
+.terminal-input::placeholder { color: #a5a5a5; }
+.terminal-input-row .send-button { background: #ffffff0e; border-radius: .45rem; color: var(--accent); }
 .terminal-prompt {
     color: var(--accent);
     white-space: nowrap;
@@ -335,24 +384,39 @@ dialog::backdrop { background: transparent; }
 }
 
 @media (max-width: 768px) {
-    .chat-overlay { padding: 4rem 1rem 1.5rem; }
-    .chat-chip, .chat-overlay__dismiss { min-height: 2.5rem; }
-    .chat-overlay__content { gap: .85rem; }
-    .terminal-titlebar { padding: .4rem .65rem; gap: .5rem; }
-    .chat-overlay__input, .terminal-input { font-size: 1rem; }
-    .terminal-window, .terminal-input { min-width: 0; }
-    .terminal-line { overflow-wrap: anywhere; }
-    .chat-overlay__avatar {
-        display: none;
-    }
-    .chat-overlay__content {
-        max-width: 100%;
-    }
-    .terminal-window {
-        height: 82dvh;
-    }
-    .terminal-body {
-        font-size: .8rem;
-        padding: .85rem 1rem;
-    }
+    .chat-overlay { padding: 3.5rem 1rem 1rem; }
+    .chat-overlay__close { right: .65rem; }
+    .chat-overlay__content { gap: .75rem; }
+    .chat-overlay__avatar { display: none; }
+    .chat-overlay__stage { font-size: .88rem; max-height: none; }
+    .chat-overlay__suggestions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+    .chat-overlay__suggestions button { padding-inline: .1rem; }
+    .chat-chip, .terminal-shortcuts button { min-height: 2.5rem; }
+    .terminal-overlay { padding: .6rem; }
+    .terminal-window { height: min(100%, 40rem); }
+    .terminal-titlebar { padding: .3rem .65rem; gap: .5rem; }
+    .terminal-close { width: 2.5rem; height: 2.5rem; }
+    .terminal-body { font-size: .825rem; padding: .85rem; }
+    .terminal-shortcuts { padding-inline: .65rem; gap: .35rem; }
+    .terminal-shortcuts button { flex: 1; padding-inline: .35rem; font-size: .75rem; }
+    .terminal-input-row { padding: .45rem .65rem; }
+    .terminal-input { font-size: 1rem; }
+    .terminal-prompt { font-size: 0; }
+    .terminal-prompt::after { content: "$"; font-size: 1rem; }
+}
+@media (max-width: 365px) {
+    .terminal-shortcuts button { font-size: .7rem; padding-inline: .2rem; }
+}
+.chat-overlay.compact { padding: .75rem 1rem .5rem; }
+.compact .chat-overlay__content { gap: .45rem; }
+.compact .chat-overlay__avatar, .compact .chat-overlay__prompt { display: none; }
+.compact .chat-overlay__greeting { font-size: 1rem; padding-inline: 2rem; }
+.compact .chat-overlay__close { top: 0; right: .25rem; }
+.compact .chat-overlay__content:has(.chat-turn) .chat-overlay__suggestions { display: none; }
+.compact .chat-overlay__stage { padding-right: 1rem; box-sizing: border-box; }
+.compact .chat-overlay__reset { padding: .1rem; }
+.terminal-overlay.compact { padding: .35rem; }
+.compact .terminal-titlebar, .compact .terminal-input-row, .compact .terminal-shortcuts { padding-block: .15rem; }
+@media (max-height: 640px) {
+    .chat-overlay__content:has(.chat-turn) .chat-overlay__suggestions { display: none; }
 }

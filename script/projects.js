@@ -1,5 +1,5 @@
 // Shared by the featured cards and the expanded case studies.
-(() => {
+const caseStudies = (() => {
   const studies = {
     hrmax: {
       context: 'Nexen Innovation Technology Inc. · Desktop',
@@ -269,4 +269,5 @@
   });
   window.addEventListener('hashchange', syncStudy);
   window.addEventListener('DOMContentLoaded', syncStudy);
+  return studies;
 })();

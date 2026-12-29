@@ -1,5 +1,5 @@
 // Each skill points to specific project work, using the same keys as the case studies.
-(() => {
+const skillExplorer = (() => {
   const groups = {
     mobile: {
       Flutter: {
@@ -86,23 +86,33 @@
     evidence.querySelector('ul').replaceChildren(...items);
   }
 
-  function showCategory() {
+  function showCategory(selected) {
     const category = categories.querySelector(':checked').value;
     const skills = Object.keys(groups[category]);
-    options.replaceChildren(...skills.map((skill, i) => {
+    const current = selected || skills[0];
+    options.replaceChildren(...skills.map(skill => {
       const label = document.createElement('label');
       const input = document.createElement('input');
       input.type = 'radio';
       input.name = 'technology';
       input.value = skill;
-      input.checked = i === 0;
+      input.checked = skill === current;
       label.append(input, skill);
       return label;
     }));
-    showExamples(skills[0]);
+    showExamples(current);
   }
 
-  categories.addEventListener('change', showCategory);
+  categories.addEventListener('change', () => showCategory());
   options.addEventListener('change', event => showExamples(event.target.value));
   showCategory();
+
+  // Search uses the same catalogue and selection flow as the radio controls.
+  return {
+    groups,
+    select(category, skill) {
+      categories.querySelector('input[value="' + category + '"]').checked = true;
+      showCategory(skill);
+    }
+  };
 })();

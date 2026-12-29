@@ -1,263 +1,277 @@
-// Overlays: Bot assistant overlay and interactive Terminal CLI modal.
-
-document.addEventListener('DOMContentLoaded', () => {
-  const chatOverlay = document.getElementById('chatOverlay');
+// Two local interfaces to the same portfolio content. User text stays plain text.
+(() => {
+  const guide = portfolioGuide;
+  const chat = document.getElementById('chatOverlay');
   const chatInput = document.getElementById('chatInput');
-  const chatResponse = document.getElementById('chatResponse');
-  const terminalOverlay = document.getElementById('terminalOverlay');
-  const terminalInput = document.getElementById('terminalInput');
-  const terminalOutput = document.getElementById('terminalOutput');
-  const terminalBody = document.getElementById('terminalBody');
+  const conversation = document.getElementById('chatResponse');
+  const reset = document.getElementById('chatReset');
+  const terminal = document.getElementById('terminalOverlay');
+  const input = document.getElementById('terminalInput');
+  const output = document.getElementById('terminalOutput');
+  const body = document.getElementById('terminalBody');
+  let currentProject;
 
-  function closeAllOverlays() {
-    chatOverlay.close();
-    terminalOverlay.close();
-  }
-
-  function openChat() {
-    closeDrawer();
-    chatOverlay.showModal();
-  }
-
-  function openTerminal() {
-    closeDrawer();
-    terminalOverlay.showModal();
-    if (terminalOutput && !terminalOutput.children.length) {
-      printLine('Welcome to Rey Francisco\'s portfolio terminal.', 'accent');
-      printLine('Type "help" to see available commands.', 'muted');
+  function fitKeyboard() {
+    const height = window.visualViewport?.height ?? window.innerHeight;
+    for (const dialog of [chat, terminal]) {
+      dialog.style.setProperty('--overlay-height', height + 'px');
+      dialog.classList.toggle('compact', height < 540);
     }
   }
 
-  document.querySelectorAll('[aria-controls="chatOverlay"]').forEach(el => {
-    el.addEventListener('click', e => {
-      e.preventDefault();
-      openChat();
+  for (const dialog of [chat, terminal]) {
+    document.querySelectorAll('[aria-controls="' + dialog.id + '"]').forEach(button => {
+      button.addEventListener('click', () => {
+        closeDrawer();
+        fitKeyboard();
+        // Let touch visitors try a topic without first dismissing the keyboard.
+        dialog.querySelector('input').autofocus = !window.matchMedia('(pointer: coarse)').matches;
+        window.visualViewport?.addEventListener('resize', fitKeyboard);
+        dialog.showModal();
+      });
     });
-  });
-
-  document.querySelectorAll('[aria-controls="terminalOverlay"]').forEach(el => {
-    el.addEventListener('click', e => {
-      e.preventDefault();
-      openTerminal();
+    dialog.addEventListener('close', () => window.visualViewport?.removeEventListener('resize', fitKeyboard));
+    dialog.addEventListener('click', event => {
+      // Close the current modal before the page's case-study handler opens another.
+      if (event.target === dialog || event.target.matches('.chat-overlay__inner') || event.target.closest('a[href^="#"]')) dialog.close();
     });
-  });
-
-  document.getElementById('chatClose')?.addEventListener('click', closeAllOverlays);
-  document.getElementById('chatDismiss')?.addEventListener('click', closeAllOverlays);
-  document.getElementById('terminalClose')?.addEventListener('click', closeAllOverlays);
-  document.getElementById('terminalDotClose')?.addEventListener('click', closeAllOverlays);
-  chatOverlay?.addEventListener('click', e => { if (e.target === chatOverlay) closeAllOverlays(); });
-  terminalOverlay?.addEventListener('click', e => { if (e.target === terminalOverlay) closeAllOverlays(); });
-
-  // ── Bot assistant (local keyword matcher — no API key required) ──
-  const botReplies = [
-    {
-      match: /education|degree|university|college|coursework|school|ustp|capstone/i,
-      html: 'Rey studied Information Technology at USTP in Oroquieta City and led a four-person team on Energy Smart. See his <a href="#education" data-close>education and capstone</a>.'
-    },
-    {
-      match: /project|build|portfolio|app|hrmax|energy|adventure|casa/i,
-      html: 'Rey has 4 featured builds: <strong>HRMAX</strong> (VB.NET/PHP/PostgreSQL), <strong>Energy Smart</strong> (Flutter + ESP32 IoT), <strong>Choose Your Own Adventure</strong> (Python/FastAPI/React/LLM), and <strong>Casa de Pensiones</strong> (PHP/MySQL). Check <a href="#projects" data-close>projects</a>.'
-    },
-    {
-      match: /skill|stack|tech|lang|framework|tool/i,
-      html: 'Rey works with Flutter, ESP32, .NET, React, PHP, Python, and SQL. Open the <a href="#skills" data-close>skills explorer</a> to see how he used each technology.'
-    },
-    {
-      match: /exp|work|intern|nexen|oasis|freelance|job|history|career|timeline/i,
-      html: 'Rey interned as a Full-Stack Software Engineer at <strong>Nexen Innovation Technology Inc.</strong> (HRMAX), led <strong>Energy Smart IoT</strong> (Team Oasis) and <strong>Casa de Pensiones</strong>, and builds scoped Flutter/Firebase freelance projects. See <a href="#experience" data-close>career timeline</a>.'
-    },
-    {
-      match: /resume|cv|pdf/i,
-      html: 'You can view or download Rey\'s resume here: <a href="src/rey_resume.pdf" target="_blank" rel="noopener noreferrer">rey_resume.pdf</a>.'
-    },
-    {
-      match: /contact|email|hire|reach|freelance|mail|github|social/i,
-      html: 'Email <a href="mailto:franciscorey702@gmail.com">franciscorey702@gmail.com</a>, check <a href="https://github.com/Rioreyblue" target="_blank" rel="noopener noreferrer">GitHub</a>, or use the <a href="#contacts" data-close>contact form</a>.'
-    },
-    {
-      match: /who|about|rey|where|philippines|location/i,
-      html: 'Rey Francisco is a Full-Stack Engineer based in the Philippines, focused on practical web, desktop, mobile, and IoT software. Read more in <a href="#abouts" data-close>about</a>.'
-    },
-    {
-      match: /^(hi|hello|hey|yo|sup)\b/i,
-      html: 'Hey! Try asking about Rey\'s <em>projects</em>, <em>skills</em>, <em>experience</em>, <em>education</em>, <em>resume</em>, or <em>contact</em> info.'
-    }
-  ];
-
-  function showBotReply(query) {
-    if (!chatResponse) return;
-    const hit = botReplies.find(r => r.match.test(query));
-    const reply = hit
-      ? hit.html
-      : 'Not sure about that one — try asking about <em>projects</em>, <em>skills</em>, <em>experience</em>, <em>education</em>, <em>resume</em>, or <em>contact</em>.';
-
-    chatResponse.classList.remove('visible');
-    setTimeout(() => {
-      chatResponse.innerHTML = reply;
-      chatResponse.querySelectorAll('[data-close]').forEach(a => a.addEventListener('click', closeAllOverlays));
-      chatResponse.classList.add('visible');
-    }, 120);
+  }
+  document.getElementById('chatClose').addEventListener('click', () => chat.close());
+  for (const id of ['terminalClose', 'terminalDotClose']) {
+    document.getElementById(id).addEventListener('click', () => terminal.close());
   }
 
-  document.getElementById('chatForm')?.addEventListener('submit', e => {
-    e.preventDefault();
-    const q = chatInput.value.trim();
-    if (!q) return;
-    showBotReply(q);
+  function element(tag, text, className) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    if (className) el.className = className;
+    return el;
+  }
+
+  function response(reply, followUp) {
+    const block = element('div', '', 'guide-reply');
+    if (reply.text) block.append(element('p', reply.text));
+    if (reply.links?.length) {
+      const links = element('div', '', 'guide-links');
+      for (const [label, href, action] of reply.links) {
+        const link = element('a', label);
+        link.href = href;
+        if (action === 'download') link.download = 'Rey_Francisco_Resume.pdf';
+        else if (href.startsWith('#case-')) link.setAttribute('aria-haspopup', 'dialog');
+        else if (href === '#skills' && reply.skill) {
+          link.addEventListener('click', () => skillExplorer.select(reply.skill.category, reply.skill.name));
+        } else if (!href.startsWith('#') && !href.startsWith('mailto:')) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        links.append(link);
+      }
+      block.append(links);
+    }
+    if (reply.prompts?.length) {
+      const choices = element('div', '', 'guide-prompts');
+      for (const prompt of reply.prompts) {
+        const button = element('button', prompt, 'chat-chip');
+        button.type = 'button';
+        button.addEventListener('click', () => followUp(prompt));
+        choices.append(button);
+      }
+      block.append(choices);
+    }
+    return block;
+  }
+
+  function ask(question, project = currentProject) {
+    const reply = guide.answer(question, project);
+    currentProject = reply.project;
+    const turn = element('div', '', 'chat-turn');
+    turn.append(element('p', question, 'chat-question'),
+      response(reply, prompt => ask(prompt, reply.project)));
+    conversation.append(turn);
+    reset.hidden = false;
+    conversation.scrollTop = turn.offsetTop;
+  }
+
+  document.getElementById('chatForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const question = chatInput.value.trim();
+    if (question) ask(question);
     chatInput.value = '';
   });
-
-  document.querySelectorAll('.chat-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      showBotReply(chip.dataset.q || chip.textContent.trim());
-      chatInput?.focus();
-    });
+  chat.querySelectorAll('[data-q]').forEach(button => {
+    button.addEventListener('click', () => ask(button.textContent, null));
+  });
+  reset.addEventListener('click', () => {
+    conversation.replaceChildren();
+    currentProject = undefined;
+    chatInput.value = '';
+    reset.hidden = true;
+    chatInput.focus();
   });
 
-  // ── Interactive Terminal CLI ──
-  const commandList = ['help', 'whoami', 'about', 'skills', 'projects', 'experience', 'education', 'contact', 'resume', 'goto', 'theme', 'clear', 'exit'];
+  // Terminal commands and tap shortcuts share a single command history.
+  const commands = ['help', 'whoami', 'about', 'projects', 'project', 'skills', 'skill', 'ask',
+    'experience', 'education', 'contact', 'resume', 'goto', 'theme', 'history', 'clear', 'exit'];
+  const destinations = [...document.querySelectorAll('.navigations a')].map(a => a.hash.slice(1));
+  const modes = ['light', 'dark', 'system'];
   const history = [];
-  let historyIndex = 0;
+  let cursor = 0;
+  let draft = '';
 
-  function printLine(text, variant = '', isHtml = false) {
-    if (!terminalOutput) return;
-    const line = document.createElement('div');
-    line.className = variant ? `terminal-line terminal-line--${variant}` : 'terminal-line';
-    if (isHtml) line.innerHTML = text;
-    else line.textContent = text;
-    terminalOutput.appendChild(line);
-    if (terminalBody) terminalBody.scrollTop = terminalBody.scrollHeight;
+  function print(text, variant) {
+    output.append(element('div', text, 'terminal-line' + (variant ? ' terminal-line--' + variant : '')));
   }
 
-  function runCommand(raw) {
-    const trimmed = raw.trim();
-    if (!trimmed) return;
+  function showReply(reply) {
+    output.append(response(reply, prompt => {
+      const context = reply.project ? reply.project.title + ' ' : '';
+      run('ask ' + context + prompt);
+    }));
+  }
 
-    history.push(trimmed);
-    historyIndex = history.length;
-    printLine(`visitor@rey:~$ ${trimmed}`, 'muted');
-
-    const [cmd, arg] = trimmed.toLowerCase().split(/\s+/);
-
-    switch (cmd) {
+  function execute(command, arg) {
+    switch (command) {
       case 'help':
-        printLine([
-          'Available commands:',
-          '  whoami / about     — who is Rey',
-          '  skills             — core tech stack',
-          '  projects           — featured builds & GitHub',
-          '  experience         — work & project history',
-          '  education          — degree and capstone',
-          '  contact            — email, GitHub & availability',
-          '  resume             — open rey_resume.pdf',
-          '  goto <section>     — intro | featured | projects | skills | experience | education | abouts | contacts',
-          '  theme <mode>       — light | dark | system',
-          '  clear              — clear terminal',
-          '  exit               — close terminal'
+        print([
+          'projects  · project energy  · project hrmax',
+          'skills    · skill Flutter   · skill C#',
+          'ask <question>  e.g. ask How does Energy Smart work?',
+          'about / whoami · experience · education · contact',
+          'resume          Open the résumé PDF',
+          'goto <section>  ' + destinations.join(', '),
+          'theme <mode>    ' + modes.join(', '),
+          'history · clear · exit',
+          'Tab completes a command. ↑ and ↓ recall earlier commands.'
         ].join('\n'));
         break;
       case 'whoami':
       case 'about':
-        printLine('Rey Francisco — Full-Stack Engineer based in the Philippines.');
-        printLine('Builds practical web, desktop, mobile, and ESP32/IoT software.');
+      case 'education':
+      case 'contact':
+        showReply(guide.answer(command));
         break;
-      case 'skills':
-        printLine('C#, .NET, VB.NET, JavaScript, PHP, Python, Dart, Flutter, React, FastAPI, PostgreSQL, MySQL, Firebase, Firestore, ESP32, Arduino, C++.');
-        printLine('Type "goto skills" to explore the projects behind each technology.', 'accent');
+      case 'ask':
+        if (arg) showReply(guide.answer(arg));
+        else print('Try “ask Where did Rey use PHP?”', 'error');
         break;
       case 'projects':
-        printLine('1. HRMAX | Desktop & Web (VB.NET, PHP, PostgreSQL)');
-        printLine('2. Energy Smart | Mobile IoT (Flutter, Dart, Firebase, ESP32)');
-        printLine('3. Choose Your Own Adventure | Web (Python, FastAPI, React, LLM)');
-        printLine('4. Casa de Pensiones | Web (HTML, CSS, JS, PHP, MySQL)');
-        printLine('GitHub: <a href="https://github.com/Rioreyblue" target="_blank" rel="noopener noreferrer">github.com/Rioreyblue</a>', '', true);
-        break;
-      case 'education':
-        printLine('BS in Information Technology · USTP, Oroquieta City · Jul 2022 – Jun 2026');
-        printLine('Capstone — Energy Smart Automation, team lead for a group of four.');
-        printLine('Type "goto education" to see coursework and the capstone.', 'accent');
-        break;
-      case 'experience':
-        printLine('• Ongoing             | Freelance Full-Stack Developer (Flutter / Firebase)');
-        printLine('• Sep 2026            | Choose Your Own Adventure (React / FastAPI)');
-        printLine('• Jun 2026            | BS in Information Technology, USTP');
-        printLine('• Jan 2026 – May 2026 | Software Engineer Intern @ Nexen Innovation Technology Inc. (HRMAX)');
-        printLine('• Oct 2024 – Jan 2026 | Lead Developer @ Team Oasis (Energy Smart IoT)');
-        printLine('• Sep 2022 – Feb 2023 | Lead Developer @ Not so Coder (Casa de Pensiones)');
-        break;
-      case 'contact':
-        printLine('Email: <a href="mailto:franciscorey702@gmail.com">franciscorey702@gmail.com</a>', '', true);
-        printLine('GitHub: <a href="https://github.com/Rioreyblue" target="_blank" rel="noopener noreferrer">github.com/Rioreyblue</a>', '', true);
-        printLine('Status: Available for freelance & software engineering roles.');
-        break;
-      case 'resume':
-        printLine('Opening src/rey_resume.pdf...', 'accent');
-        window.open('src/rey_resume.pdf', '_blank', 'noopener,noreferrer');
-        break;
-      case 'goto': {
-        const valid = [...document.querySelectorAll('.navigations a')].map(link => link.hash.slice(1));
-        const aliases = new Map([['about', 'abouts'], ['contact', 'contacts'], ['career', 'experience'], ['timeline', 'experience']]);
-        const alias = aliases.get(arg) || arg;
-        if (!valid.includes(alias)) {
-          printLine(`Usage: goto <${valid.join('|')}>`, 'error');
+      case 'project': {
+        if (!arg) {
+          showReply({ text: 'Select a build or type “project <name>”.',
+            prompts: guide.projects.map(p => p.title), links: [['All projects', '#projects'], ['GitHub', guide.github]] });
           break;
         }
-        closeAllOverlays();
-        document.getElementById(alias).focus({ preventScroll: true });
-        document.getElementById(alias).scrollIntoView();
+        const project = guide.findProject(arg);
+        if (project) showReply(guide.projectAnswer(project, arg.toLowerCase()));
+        else print('Unknown project. Try ' + guide.projects.map(p => p.key).join(', ') + '.', 'error');
+        break;
+      }
+      case 'skills':
+      case 'skill': {
+        if (!arg) {
+          for (const [category, group] of Object.entries(skillExplorer.groups)) {
+            const label = document.querySelector('.skill-groups input[value="' + category + '"]').parentElement;
+            print(label.textContent + ' — ' + Object.keys(group).join(', '));
+          }
+          showReply(guide.answer('skills'));
+          break;
+        }
+        const skill = guide.findSkill(arg);
+        if (skill) showReply(guide.skillAnswer(skill));
+        else print('Unknown skill. Type “skills” for the full list.', 'error');
+        break;
+      }
+      case 'experience':
+        for (const item of document.querySelectorAll('.timeline > li')) {
+          const title = item.querySelector('h3, .timeline-degree a').textContent.trim();
+          print(item.querySelector('.timeline-date').textContent + ' · ' + title + ' — ' + item.querySelector('.position').textContent);
+        }
+        showReply({ text: '', links: [['Career timeline', '#experience']] });
+        break;
+      case 'resume':
+        guide.resume.click();
+        showReply(guide.answer('resume'));
+        break;
+      case 'goto': {
+        const aliases = new Map([['about', 'abouts'], ['contact', 'contacts'], ['career', 'experience'], ['timeline', 'experience']]);
+        const id = aliases.get(arg.toLowerCase()) || arg.toLowerCase();
+        if (!destinations.includes(id)) {
+          print('Try goto ' + destinations.join(' | '), 'error');
+          break;
+        }
+        terminal.close();
+        document.querySelector('.navigations a[href="#' + id + '"]').click();
         break;
       }
       case 'theme':
-        if (!['light', 'dark', 'system'].includes(arg)) {
-          printLine('Usage: theme <light|dark|system>', 'error');
-          break;
+        if (!modes.includes(arg.toLowerCase())) print('Try theme light, theme dark, or theme system.', 'error');
+        else {
+          window.applyTheme(arg.toLowerCase());
+          print('Theme switched to ' + arg.toLowerCase() + '.', 'accent');
         }
-        if (typeof window.applyTheme === 'function') window.applyTheme(arg);
-        printLine(`Theme switched to ${arg}.`, 'accent');
+        break;
+      case 'history':
+        print(history.map((line, i) => (i + 1) + '  ' + line).join('\n'));
         break;
       case 'clear':
-        if (terminalOutput) terminalOutput.innerHTML = '';
+        output.replaceChildren();
         break;
       case 'exit':
       case 'quit':
-        closeAllOverlays();
+        terminal.close();
         break;
       default:
-        printLine(`Command not found: ${cmd}. Type "help" for a list of commands.`, 'error');
+        print('Unknown command “' + command + '”. Try “help” or “ask ' + command + '”.', 'error');
     }
   }
 
-  terminalBody?.addEventListener('click', e => {
-    if (e.target.tagName !== 'A') terminalInput?.focus();
+  function run(raw) {
+    const line = raw.trim();
+    if (!line) return;
+    history.push(line);
+    cursor = history.length;
+    draft = '';
+    print('visitor@rey:~$ ' + line, 'muted');
+    const prompt = output.lastElementChild;
+    const [cmd, ...parts] = line.split(/\s+/);
+    execute(cmd.toLowerCase(), parts.join(' '));
+    // Long answers start at the command even with the on-screen keyboard open.
+    body.scrollTop = Math.max(0, prompt.offsetTop - 10);
+  }
+
+  print('Welcome to Rey Francisco’s portfolio terminal.', 'accent');
+  print('Try “project energy” or “skill Flutter”. Type “help” for all commands.', 'muted');
+  document.getElementById('terminalForm').addEventListener('submit', event => {
+    event.preventDefault();
+    run(input.value);
+    input.value = '';
+  });
+  terminal.querySelectorAll('.terminal-shortcuts button').forEach(button => {
+    button.addEventListener('click', () => run(button.textContent));
   });
 
-  terminalInput?.addEventListener('keydown', e => {
-    if (e.key === 'Enter') {
-      runCommand(terminalInput.value);
-      terminalInput.value = '';
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (historyIndex > 0) {
-        historyIndex -= 1;
-        terminalInput.value = history[historyIndex];
-      }
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (historyIndex < history.length - 1) {
-        historyIndex += 1;
-        terminalInput.value = history[historyIndex];
-      } else {
-        historyIndex = history.length;
-        terminalInput.value = '';
-      }
-    } else if (e.key === 'Tab' && !e.shiftKey) {
-      const val = terminalInput.value.trim().toLowerCase();
-      const match = val && commandList.find(c => c.startsWith(val) && c !== val);
-      if (match) {
-        e.preventDefault();
-        terminalInput.value = match;
+  const completions = [
+    ...commands,
+    ...destinations.map(dest => 'goto ' + dest),
+    ...modes.map(mode => 'theme ' + mode),
+    ...guide.projects.map(project => 'project ' + project.title),
+    ...guide.skills.map(skill => 'skill ' + skill.name)
+  ];
+  input.addEventListener('keydown', event => {
+    if (event.isComposing) return;
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      if (cursor === history.length) draft = input.value;
+      const step = event.key === 'ArrowUp' ? -1 : 1;
+      cursor = Math.max(0, Math.min(history.length, cursor + step));
+      input.value = history[cursor] ?? draft;
+    } else if (event.key === 'Tab' && !event.shiftKey && input.value) {
+      const prefix = input.value.toLowerCase();
+      const match = completions.find(entry => entry.toLowerCase().startsWith(prefix));
+      if (match && match.toLowerCase() !== prefix) {
+        event.preventDefault();
+        input.value = match;
       }
     }
   });
-});
+})();

@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="style/contacts.css">
     <link rel="stylesheet" href="style/overlays.css">
     <link rel="stylesheet" href="style/cases.css">
+    <link rel="stylesheet" href="style/search.css">
     <link rel="stylesheet" href="style/responsive.css">
     <link rel="icon" href="data:,">
     <meta name="description" content="Rey Francisco, a full-stack engineer in the Philippines building desktop, web, mobile, and IoT applications. Explore projects, experience, and contact details.">
@@ -23,8 +24,10 @@
     <script src="script/intro.js" defer></script>
     <script src="script/projects.js" defer></script>
     <script src="script/skills.js" defer></script>
+    <script src="script/search.js" defer></script>
     <script src="script/about.js" defer></script>
     <script src="script/contacts.js" defer></script>
+    <script src="script/guide.js" defer></script>
     <script src="script/overlays.js" defer></script>
 </head>
 
@@ -55,6 +58,10 @@
                     <i data-lucide="terminal"></i>
                 </button>
             </div>
+            <button type="button" class="search-trigger" aria-label="Search portfolio" aria-haspopup="dialog"
+                aria-controls="portfolioSearch" aria-keyshortcuts="Control+k Meta+k">
+                <i data-lucide="search"></i>Search<kbd>Ctrl K</kbd>
+            </button>
         </div>
 
         <nav aria-label="Portfolio">
@@ -91,6 +98,9 @@
         <div class="header-mobile">
             <strong>Rey Francisco</strong>
             <span>Full-Stack Engineer</span>
+            <button type="button" class="search-trigger" aria-label="Search portfolio" aria-haspopup="dialog" aria-controls="portfolioSearch">
+                <i data-lucide="search"></i>
+            </button>
         </div>
 
         <!-- Intro Section -->
@@ -659,6 +669,23 @@
         </section>
     </main>
 
+    <dialog id="portfolioSearch" aria-label="Portfolio search">
+        <div class="search-bar">
+            <i data-lucide="search"></i>
+            <input id="portfolioQuery" type="text" enterkeyhint="search" role="combobox" aria-label="Search portfolio"
+                aria-autocomplete="list" aria-controls="searchResults" aria-expanded="true" autocomplete="off"
+                autocapitalize="off" spellcheck="false" placeholder="Search projects, skills…" autofocus>
+            <button type="button" aria-label="Close search"><i data-lucide="x"></i></button>
+        </div>
+        <p class="search-status" role="status"></p>
+        <ul id="searchResults" role="listbox" aria-label="Search results"></ul>
+        <p class="search-keys" aria-hidden="true">
+            <span><kbd>↑</kbd> <kbd>↓</kbd> Move</span>
+            <span><kbd>Enter</kbd> Open</span>
+            <span><kbd>Esc</kbd> Close</span>
+        </p>
+    </dialog>
+
     <dialog class="case-study" id="caseStudy" aria-labelledby="studyTitle">
         <div class="study-bar">
             <span>Behind the Build</span>
@@ -697,37 +724,36 @@
         </article>
     </dialog>
 
-    <!-- ADDED: Bot Assistant Overlay -->
+    <!-- Portfolio guide -->
     <dialog class="chat-overlay" id="chatOverlay" aria-label="Portfolio Assistant">
         <button type="button" class="chat-overlay__close" id="chatClose" aria-label="Close assistant">&times;</button>
         <div class="chat-overlay__inner">
             <div class="chat-overlay__avatar">
-                <img src="src/imgs/kurumi.png" alt="Portfolio assistant">
+                <img src="src/imgs/kurumi.png" alt="">
             </div>
             <div class="chat-overlay__content">
                 <h2 class="chat-overlay__greeting">Hey, I'm Rey's portfolio bot.</h2>
-                <p class="chat-overlay__prompt">Ask about my skills, projects, experience, education, or résumé.</p>
-                <form class="chat-overlay__form" id="chatForm">
-                    <input type="text" class="chat-overlay__input" autofocus id="chatInput" aria-label="Ask about Rey"
-                        placeholder="Ask a question…" autocomplete="off">
-                </form>
+                <p class="chat-overlay__prompt">Try “Where did Rey use Flutter?” or pick a topic.</p>
+                <div class="chat-overlay__stage" id="chatResponse" role="log" aria-label="Conversation"></div>
                 <div class="chat-overlay__suggestions">
                     <button type="button" class="chat-chip" data-q="projects">projects</button>
                     <button type="button" class="chat-chip" data-q="skills">skills</button>
                     <button type="button" class="chat-chip" data-q="experience">experience</button>
                     <button type="button" class="chat-chip" data-q="education">education</button>
-                    <button type="button" class="chat-chip" data-q="resume">resume</button>
+                    <button type="button" class="chat-chip" data-q="resume">résumé</button>
                     <button type="button" class="chat-chip" data-q="contact">contact</button>
                 </div>
-                <div class="chat-overlay__stage">
-                    <p class="chat-overlay__text" id="chatResponse" role="status"></p>
-                </div>
-                <button type="button" class="chat-overlay__dismiss" id="chatDismiss">dismiss (esc)</button>
+                <form class="chat-overlay__form" id="chatForm">
+                    <input type="text" class="chat-overlay__input" autofocus id="chatInput" aria-label="Ask about Rey"
+                        placeholder="Ask a question…" autocomplete="off" enterkeyhint="send" maxlength="300">
+                    <button type="submit" class="send-button" aria-label="Send question"><i data-lucide="arrow-up"></i></button>
+                </form>
+                <button type="button" class="chat-overlay__reset" id="chatReset" hidden>Clear conversation</button>
             </div>
         </div>
     </dialog>
 
-    <!-- ADDED: Interactive Terminal Overlay -->
+    <!-- Portfolio terminal -->
     <dialog class="terminal-overlay" id="terminalOverlay"
         aria-label="Interactive Terminal">
         <div class="terminal-window">
@@ -743,13 +769,22 @@
                     aria-label="Close terminal">&times;</button>
             </div>
             <div class="terminal-body" id="terminalBody">
-                <div id="terminalOutput" role="log"></div>
-                <div class="terminal-input-row">
-                    <span class="terminal-prompt">visitor@rey:~$</span>
-                    <input type="text" class="terminal-input" autofocus id="terminalInput" autocomplete="off" spellcheck="false"
-                        aria-label="Terminal command input">
-                </div>
+                <div id="terminalOutput" role="log" aria-label="Terminal output"></div>
             </div>
+            <div class="terminal-shortcuts" role="group" aria-label="Quick commands">
+                <button type="button">help</button>
+                <button type="button">projects</button>
+                <button type="button">skills</button>
+                <button type="button">history</button>
+                <button type="button">clear</button>
+            </div>
+            <form class="terminal-input-row" id="terminalForm">
+                <span class="terminal-prompt" aria-hidden="true">visitor@rey:~$</span>
+                <input type="text" class="terminal-input" autofocus id="terminalInput" autocomplete="off"
+                    autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="300"
+                    aria-label="Terminal command input" placeholder="Type a command">
+                <button type="submit" class="send-button" aria-label="Run command"><i data-lucide="corner-down-left"></i></button>
+            </form>
         </div>
     </dialog>
 </body>
