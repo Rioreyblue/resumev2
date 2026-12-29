@@ -1,85 +1,255 @@
-/* CHANGED: upgraded Experience section with tilted cards, date badges, hierarchy, and theme tokens */
-
-
-.container .experience-header h2 {
-    font-size: var(--article-title);
+/* Skills, career history and education share the existing tilted .box frame. */
+:is(#skills, #experience, #education) {
+    gap: clamp(2rem, 4vw, 3rem);
+    font-size: var(--body-text);
+}
+:is(#skills, #experience, #education) .box {
+    --box-after-w: 100%;
+    --box-before-rotate: -.65deg;
+    --box-after-rotate: -1deg;
 }
 
-.container .experience-wrapper {
+.skill-workbench, .education-card {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem;
+    gap: clamp(1.5rem, 3.5vw, 3.25rem);
+    align-items: center;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-/* CHANGED: reuses shared .box::before/::after, .reveal, and hover lift from general.css */
-.container .experience-wrapper .box {
-    display: flex;
-    flex-direction: column;
-    gap: .55rem;
-    padding: 1.6rem 1.75rem;
-    font-size: var(--body-text);
-    box-sizing: border-box;
+.skill-picker { align-self: start; }
+.skill-picker fieldset {
+    border: 0;
+    min-width: 0;
 }
-
-.exp-top {
+.skill-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+}
+.skill-options {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: .75rem;
     flex-wrap: wrap;
+    gap: .4rem .6rem;
+    margin-top: 1.25rem;
 }
-.system-name {
-    font-size: clamp(1rem, .95rem + .4vw, 1.2rem);
-    font-weight: 600;
-    color: var(--text-primary);
-    line-height: 1.25;
-}
-.industry {
-    font-size: var(--info-details);
-    color: var(--text-muted);
-}
-.date-badge {
-    font-size: .72rem;
-    color: var(--text-meta);
-    background-color: var(--bg-surface-soft);
-    border: solid .5px var(--border);
-    padding: .2rem .65rem;
-    border-radius: 999px;
-    white-space: nowrap;
-}
-
-.position {
-    font-size: var(--body-text);
-    font-weight: 500;
-    color: var(--accent-text);
-    margin-top: .15rem;
-}
-
-.container .location {
+.skill-picker label {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: .4rem;
-    color: var(--text-meta);
-    font-size: var(--info-details);
-    margin-bottom: .35rem;
+    gap: .6rem;
+    padding: .55rem .8rem;
+    min-height: 2.75rem;
+    box-sizing: border-box;
+    cursor: pointer;
+    line-height: 1.25;
+    font-weight: 500;
+    border-radius: .55rem;
+    border: 1px solid var(--border-card);
 }
-.container .location svg {
-    width: .85rem;
-    height: .85rem;
-    stroke-width: 1.6px;
+.skill-picker label:hover { background: var(--accent-soft); }
+.skill-picker label:has(:focus-visible) {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 3px;
+}
+.skill-picker input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+}
+.skill-groups svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex-shrink: 0;
+}
+.skill-groups label:has(:checked) {
+    background: var(--bg-surface);
+    color: var(--text-on-surface);
+}
+.skill-groups label:has(:checked) svg { color: var(--header-icon-color); }
+.skill-options label {
+    font-size: .9rem;
+    background: var(--bg-surface-soft);
+    border: 1px solid transparent;
+    border-radius: 99px;
+    padding: .3rem .9rem;
+}
+.skill-options label:has(:checked) {
+    background: var(--accent);
+    color: var(--text-on-accent);
+    padding-inline: 1.4rem .4rem;
+}
+.skill-options label:has(:checked)::before {
+    content: "";
+    position: absolute;
+    left: .5rem;
+    width: .3em;
+    height: .6em;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translateY(-.1em);
+}
+.skill-evidence {
+    border-radius: 1rem;
+    padding: clamp(1rem, 2.25vw, 2rem);
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.skill-evidence h3 {
+    font-size: clamp(1.6rem, 2vw, 2rem);
+    line-height: 1.2;
+    color: var(--overlay-accent);
+    margin-bottom: .4rem;
+}
+.skill-evidence li + li {
+    border-top: 1px solid #ffffff30;
+    margin-top: .8rem;
+    padding-top: .45rem;
+}
+.skill-evidence p {
+    font-size: .94em;
+    color: #e0e5e5;
+}
+.skill-evidence a, .timeline a, .capstone a {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    color: var(--accent-text);
+    min-height: 2.75rem;
+    font-weight: 500;
+}
+.skill-evidence a { color: var(--paper); }
+.skill-evidence a:focus-visible { outline-color: var(--paper); }
+.skill-evidence a::after { content: "↗"; color: var(--overlay-accent); }
+.skill-evidence a[href^="#role-"]::after { content: "↓"; }
+:is(.skill-evidence, .timeline, .capstone) a:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
 
-.container .work-summary {
+/* Dates stay on a common rail, with a compact inline date on small screens. */
+.timeline {
+    --marker: 2.6rem;
+    --date-width: 10rem;
+    --gap: clamp(1rem, 2vw, 2rem);
+    list-style: none;
+}
+.timeline > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--date-width) var(--marker) minmax(0, 1fr);
+    gap: 0 var(--gap);
+    align-items: start;
+    padding-bottom: 2.25rem;
+}
+.timeline > li:last-child { padding-bottom: 0; }
+.timeline > li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--date-width) + var(--gap) + var(--marker) / 2 - 1px);
+    width: 2px;
+    background: var(--border-card);
+    inset-block: 2rem -2rem;
+}
+.timeline-date {
+    margin-top: 1rem;
+    text-align: right;
+    line-height: var(--marker);
+    font-size: .925rem;
     color: var(--text-secondary);
-    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
 }
+.timeline-date time { white-space: nowrap; }
+.timeline-marker {
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin-top: 1rem;
+    width: var(--marker);
+    height: var(--marker);
+    border-radius: 50%;
+    color: var(--accent-text);
+    background: var(--bg-nav-active);
+    box-shadow: 0 0 0 4px var(--bg);
+}
+.timeline-marker svg { width: 1.2rem; height: 1.2rem; }
+.timeline > li:first-child .timeline-marker {
+    background: var(--accent);
+    color: var(--text-on-accent);
+}
+.timeline .box {
+    padding: 1.3rem clamp(1.25rem, 2.5vw, 2rem) .85rem;
+}
+.timeline .timeline-degree { padding: 1rem clamp(1.25rem, 2.5vw, 2rem) .25rem; }
+.timeline-degree a { color: var(--text-primary); font-size: 1.15rem; }
+.timeline a svg, .capstone a svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+.timeline .tech-list { margin-block: 1rem .3rem; }
+.position {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: .925rem;
+    font-weight: 500;
+    color: var(--accent-text);
+}
+.timeline h3, .education-card h3 {
+    margin: .25rem 0 .65rem;
+    font-size: clamp(1.2rem, 1rem + .6vw, 1.6rem);
+    line-height: 1.25;
+    text-wrap: balance;
+}
+.work-summary { line-height: 1.55; color: var(--text-secondary); }
+.education-card .position { margin-bottom: .75rem; }
+.degree h4 { font-size: 1rem; margin: 1.3rem 0 .45rem; font-weight: 500; }
+.courses {
+    list-style: disc;
+    padding-left: 1.2rem;
+    color: var(--text-secondary);
+}
+.courses li::marker { color: var(--accent-text); }
+.capstone {
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: var(--bg-surface-soft);
+}
+.capstone a { margin-top: .6rem; }
 
-.container .experience-wrapper .tech-list {
-    margin-top: auto;
-    padding-top: 1rem;
-    gap: .45rem;
+@media (max-width: 820px), (min-width: 1025px) and (max-width: 1140px) {
+    .skill-workbench, .education-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+    .skill-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-.container .experience-wrapper .tech-used {
-    font-size: var(--info-details);
-    color: var(--text-primary);
+@media (max-width: 720px) {
+    .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .skill-picker label { font-size: .875rem; }
+    .skill-workbench, .education-card { padding: 1.1rem; gap: 1rem; }
+    .skill-options { margin-top: 1rem; gap: .4rem; }
+    .skill-options label { padding-inline: .85rem; }
+    .skill-options label:has(:checked) { padding-inline: 1.35rem .35rem; }
+    .timeline { --marker: 2rem; --gap: .85rem; }
+    .timeline > li { grid-template-columns: var(--marker) minmax(0, 1fr); padding-bottom: 1.5rem; }
+    .timeline-date { grid-column: 2; margin: 0 0 .7rem; text-align: left; font-size: .875rem; }
+    .timeline-marker { grid-area: 1 / 1; margin: 0; }
+    .timeline-marker svg { width: 1rem; height: 1rem; }
+    .timeline > li:not(:last-child)::before {
+        left: calc(var(--marker) / 2 - 1px);
+        inset-block: 1rem -1rem;
+    }
+    .timeline .box, .timeline .timeline-degree { grid-column: 2; }
+    .timeline .box { padding: 1rem 1rem .65rem; }
+    .timeline .timeline-degree { padding: .25rem 0; }
+    .timeline .position, .timeline a { font-size: .875rem; }
+    .timeline .tech-list { gap: .4rem; }
+    .capstone { padding: 1rem; }
+}
+@media (max-width: 390px) {
+    .skill-workbench, .education-card { padding: .85rem; }
+    .skill-groups label { padding-inline: .45rem; gap: .35rem; }
+    .skill-groups svg { width: 1rem; }
+    .timeline { --gap: .6rem; }
 }

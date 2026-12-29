@@ -48,7 +48,7 @@
     header .navigations {
         flex-direction: row;
         flex-wrap: wrap;
-        gap: .75rem 1.25rem;
+        gap: .45rem clamp(.7rem, 1.55vw, 1.25rem);
         justify-content: center;
     }
 
@@ -122,6 +122,15 @@
     .triangle,
     .triangle2 {
         display: none;
+    }
+}
+
+/* Keep all eight navigation links balanced on narrow tablets. */
+@media (min-width: 641px) and (max-width: 740px) {
+    header .navigations {
+        display: grid;
+        grid-template-columns: repeat(4, max-content);
+        column-gap: 1.5rem;
     }
 }
 
@@ -479,23 +488,9 @@
         gap: 1rem;
     }
 
-    .container .experience-wrapper {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-
-    .container .experience-wrapper .box,
     .project-wrapper .box {
         min-height: auto;
         padding: 1.25rem;
-    }
-
-    .container .location {
-        margin-bottom: 0;
-    }
-
-    .container .work-summary {
-        padding-bottom: 0;
     }
 
     .project-wrapper {

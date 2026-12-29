@@ -135,7 +135,7 @@ article:target::before { border-color: var(--accent); }
 .reveal:focus-within { opacity: 1; transform: none; transition: none; }
 .container :is(.f-header, .project-header, .experience-header) h2 { font-size: var(--article-title); }
 .container .subtitle { font-size: var(--body-text); }
-.project-diagram, .about-photo {
+.project-diagram, .about-photo, .skill-evidence {
     background-color: color-mix(in srgb, var(--night) 85%, var(--surface));
     background-image: linear-gradient(#ffffff0b 1px, transparent 1px),
                       linear-gradient(90deg, #ffffff0b 1px, transparent 1px);

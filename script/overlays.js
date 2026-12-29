@@ -52,16 +52,20 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Bot assistant (local keyword matcher — no API key required) ──
   const botReplies = [
     {
+      match: /education|degree|university|college|coursework|school|ustp|capstone/i,
+      html: 'Rey studied Information Technology at USTP in Oroquieta City and led a four-person team on Energy Smart. See his <a href="#education" data-close>education and capstone</a>.'
+    },
+    {
       match: /project|build|portfolio|app|hrmax|energy|adventure|casa/i,
       html: 'Rey has 4 featured builds: <strong>HRMAX</strong> (VB.NET/PHP/PostgreSQL), <strong>Energy Smart</strong> (Flutter + ESP32 IoT), <strong>Choose Your Own Adventure</strong> (Python/FastAPI/React/LLM), and <strong>Casa de Pensiones</strong> (PHP/MySQL). Check <a href="#projects" data-close>projects</a>.'
     },
     {
       match: /skill|stack|tech|lang|framework|tool/i,
-      html: 'Core stack: JavaScript, PHP, Python, VB.NET, Dart/Flutter, React, PostgreSQL, MySQL, Firebase/Firestore, FastAPI, and ESP32/Arduino IoT.'
+      html: 'Rey works with Flutter, ESP32, .NET, React, PHP, Python, and SQL. Open the <a href="#skills" data-close>skills explorer</a> to see how he used each technology.'
     },
     {
-      match: /exp|work|intern|nexen|oasis|freelance|job|history/i,
-      html: 'Rey interned as a Full-Stack Software Engineer at <strong>Nexen Innovation Technology Inc.</strong> (HRMAX), led <strong>Energy Smart IoT</strong> (Team Oasis) and <strong>Casa de Pensiones</strong>, and builds scoped Flutter/Firebase freelance projects. See <a href="#experience" data-close>experience</a>.'
+      match: /exp|work|intern|nexen|oasis|freelance|job|history|career|timeline/i,
+      html: 'Rey interned as a Full-Stack Software Engineer at <strong>Nexen Innovation Technology Inc.</strong> (HRMAX), led <strong>Energy Smart IoT</strong> (Team Oasis) and <strong>Casa de Pensiones</strong>, and builds scoped Flutter/Firebase freelance projects. See <a href="#experience" data-close>career timeline</a>.'
     },
     {
       match: /resume|cv|pdf/i,
@@ -77,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       match: /^(hi|hello|hey|yo|sup)\b/i,
-      html: 'Hey! Try asking about Rey\'s <em>projects</em>, <em>skills</em>, <em>experience</em>, <em>resume</em>, or <em>contact</em> info.'
+      html: 'Hey! Try asking about Rey\'s <em>projects</em>, <em>skills</em>, <em>experience</em>, <em>education</em>, <em>resume</em>, or <em>contact</em> info.'
     }
   ];
 
@@ -86,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const hit = botReplies.find(r => r.match.test(query));
     const reply = hit
       ? hit.html
-      : 'Not sure about that one — try asking about <em>projects</em>, <em>skills</em>, <em>experience</em>, <em>resume</em>, or <em>contact</em>.';
+      : 'Not sure about that one — try asking about <em>projects</em>, <em>skills</em>, <em>experience</em>, <em>education</em>, <em>resume</em>, or <em>contact</em>.';
 
     chatResponse.classList.remove('visible');
     setTimeout(() => {
@@ -112,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ── Interactive Terminal CLI ──
-  const commandList = ['help', 'whoami', 'about', 'skills', 'projects', 'experience', 'contact', 'resume', 'goto', 'theme', 'clear', 'exit'];
+  const commandList = ['help', 'whoami', 'about', 'skills', 'projects', 'experience', 'education', 'contact', 'resume', 'goto', 'theme', 'clear', 'exit'];
   const history = [];
   let historyIndex = 0;
 
@@ -144,9 +148,10 @@ document.addEventListener('DOMContentLoaded', () => {
           '  skills             — core tech stack',
           '  projects           — featured builds & GitHub',
           '  experience         — work & project history',
+          '  education          — degree and capstone',
           '  contact            — email, GitHub & availability',
           '  resume             — open rey_resume.pdf',
-          '  goto <section>     — intro | featured | projects | experience | abouts | contacts',
+          '  goto <section>     — intro | featured | projects | skills | experience | education | abouts | contacts',
           '  theme <mode>       — light | dark | system',
           '  clear              — clear terminal',
           '  exit               — close terminal'
@@ -158,7 +163,8 @@ document.addEventListener('DOMContentLoaded', () => {
         printLine('Builds practical web, desktop, mobile, and ESP32/IoT software.');
         break;
       case 'skills':
-        printLine('JavaScript, PHP, Python, VB.NET, Dart, Flutter, React, FastAPI, PostgreSQL, MySQL, Firebase, Firestore, ESP32, Arduino, C++.');
+        printLine('C#, .NET, VB.NET, JavaScript, PHP, Python, Dart, Flutter, React, FastAPI, PostgreSQL, MySQL, Firebase, Firestore, ESP32, Arduino, C++.');
+        printLine('Type "goto skills" to explore the projects behind each technology.', 'accent');
         break;
       case 'projects':
         printLine('1. HRMAX | Desktop & Web (VB.NET, PHP, PostgreSQL)');
@@ -167,11 +173,18 @@ document.addEventListener('DOMContentLoaded', () => {
         printLine('4. Casa de Pensiones | Web (HTML, CSS, JS, PHP, MySQL)');
         printLine('GitHub: <a href="https://github.com/Rioreyblue" target="_blank" rel="noopener noreferrer">github.com/Rioreyblue</a>', '', true);
         break;
+      case 'education':
+        printLine('BS in Information Technology · USTP, Oroquieta City · Jul 2022 – Jun 2026');
+        printLine('Capstone — Energy Smart Automation, team lead for a group of four.');
+        printLine('Type "goto education" to see coursework and the capstone.', 'accent');
+        break;
       case 'experience':
+        printLine('• Ongoing             | Freelance Full-Stack Developer (Flutter / Firebase)');
+        printLine('• Sep 2026            | Choose Your Own Adventure (React / FastAPI)');
+        printLine('• Jun 2026            | BS in Information Technology, USTP');
         printLine('• Jan 2026 – May 2026 | Software Engineer Intern @ Nexen Innovation Technology Inc. (HRMAX)');
         printLine('• Oct 2024 – Jan 2026 | Lead Developer @ Team Oasis (Energy Smart IoT)');
         printLine('• Sep 2022 – Feb 2023 | Lead Developer @ Not so Coder (Casa de Pensiones)');
-        printLine('• Ongoing             | Freelance Full-Stack Developer (Flutter / Firebase)');
         break;
       case 'contact':
         printLine('Email: <a href="mailto:franciscorey702@gmail.com">franciscorey702@gmail.com</a>', '', true);
@@ -183,8 +196,9 @@ document.addEventListener('DOMContentLoaded', () => {
         window.open('src/rey_resume.pdf', '_blank', 'noopener,noreferrer');
         break;
       case 'goto': {
-        const valid = ['intro', 'featured', 'projects', 'experience', 'abouts', 'contacts'];
-        const alias = arg === 'about' ? 'abouts' : arg === 'contact' ? 'contacts' : arg;
+        const valid = [...document.querySelectorAll('.navigations a')].map(link => link.hash.slice(1));
+        const aliases = new Map([['about', 'abouts'], ['contact', 'contacts'], ['career', 'experience'], ['timeline', 'experience']]);
+        const alias = aliases.get(arg) || arg;
         if (!valid.includes(alias)) {
           printLine(`Usage: goto <${valid.join('|')}>`, 'error');
           break;

@@ -25,7 +25,7 @@ dialog[open] {
     color: inherit;
 }
 dialog::backdrop { background: transparent; }
-dialog :focus-visible { outline-color: white; }
+:is(.chat-overlay, .terminal-overlay) :focus-visible { outline-color: white; }
 
 /* ── Bot Assistant Overlay ── */
 .chat-overlay {
