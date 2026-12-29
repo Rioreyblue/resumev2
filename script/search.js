@@ -35,9 +35,10 @@
     contacts: ['Contact Rey', 'email hire availability'],
     intro: ['Introduction', 'home top']
   };
+  const iconName = el => el.querySelector('use').getAttribute('href').split('#')[1];
   for (const [id, [title, keywords]] of Object.entries(sections)) {
-    const icon = document.querySelector('.navigations a[href="#' + id + '"] [data-lucide]');
-    add(title, 'Section', icon.dataset.lucide, keywords, () => jump(document.getElementById(id)));
+    const link = document.querySelector('.navigations a[href="#' + id + '"]');
+    add(title, 'Section', iconName(link), keywords, () => jump(document.getElementById(id)));
   }
   const shortcuts = entries.slice();
 
@@ -54,7 +55,7 @@
     const label = document.querySelector('.skill-groups input[value="' + category + '"]').parentElement;
     for (const [skill, examples] of Object.entries(skills)) {
       const projects = Object.keys(examples).map(key => document.querySelector('#role-' + key + ' h3').textContent);
-      add(skill, 'Skill', label.querySelector('[data-lucide]').dataset.lucide,
+      add(skill, 'Skill', iconName(label),
         [label.textContent, ...projects].join(' '), () => {
           skillExplorer.select(category, skill);
           jump(document.getElementById('skills'));
@@ -98,8 +99,7 @@
       item.id = 'search-result-' + index;
       item.setAttribute('role', 'option');
       item.setAttribute('aria-selected', 'false');
-      const icon = document.createElement('i');
-      icon.dataset.lucide = entry.icon;
+      const icon = portfolioIcon(entry.icon);
       const type = document.createElement('small');
       type.textContent = entry.type;
       item.append(icon, entry.title, type);
@@ -109,7 +109,6 @@
       item.addEventListener('click', () => openResult(entry));
       return item;
     }));
-    window.lucide?.createIcons({ root: list, attrs: { 'aria-hidden': 'true' } });
     list.scrollTop = 0;
     select(matches.length ? 0 : -1, false);
   }
@@ -140,7 +139,7 @@
   document.addEventListener('keydown', event => {
     if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k' || event.altKey || event.shiftKey ||
         event.isComposing || event.repeat || document.querySelector('dialog[open]') ||
-        event.target.closest('input, textarea, select, [contenteditable]')) return;
+        event.target.closest('input:not([type="radio"]), textarea, select, [contenteditable]')) return;
     event.preventDefault();
     openSearch();
   });

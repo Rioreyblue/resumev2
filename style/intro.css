@@ -11,7 +11,7 @@ ul{
 }
 body{
     box-sizing: border-box;
-    font-family: "Kanit","Poppins", sans-serif;
+    font-family: "Kanit", sans-serif;
     color: var(--text-primary); /* CHANGED: use theme tokens from constants.css */
     background-color: var(--bg);
     line-height: 1.5;
@@ -302,7 +302,7 @@ header .nav-footer .social-links{
     z-index: 1;
     width: clamp(18rem, 40vw, 18.75rem); 
     height: auto;
-    animation: fromLeft 2.25s ease-in-out forwards;
+    animation: fromLeft .8s ease-in-out forwards;
     filter: 
     drop-shadow(-2px 0 .4rem rgba(0, 0, 0, 0.2))
     drop-shadow(-8px 0 .3rem rgba(0, 0, 0, 0.2))
@@ -328,12 +328,12 @@ header .nav-footer .social-links{
     animation: fadeOut .5s ease-in-out forwards;
 }
 .intro-container .right-section .greet {animation-delay: 0s;}
-.intro-container .right-section .quotes {animation-delay: 0.3s;}
-.intro-container .right-section .intro-btn div:nth-child(1) { animation-delay: 0.80s; }
-.intro-container .right-section .intro-btn div:nth-child(2) { animation-delay: 0.88s; }
-.intro-container .right-section .intro-btn div:nth-child(3) { animation-delay: 0.96s; }
-.intro-container .right-section .intro-btn div:nth-child(4) { animation-delay: 1.04s; }
-.intro-container .right-section .intro-btn div:nth-child(5) { animation-delay: 1.12s; }
+.intro-container .right-section .quotes {animation-delay: .1s;}
+.intro-container .right-section .intro-btn div:nth-child(1) { animation-delay: .20s; }
+.intro-container .right-section .intro-btn div:nth-child(2) { animation-delay: .25s; }
+.intro-container .right-section .intro-btn div:nth-child(3) { animation-delay: .30s; }
+.intro-container .right-section .intro-btn div:nth-child(4) { animation-delay: .35s; }
+.intro-container .right-section .intro-btn div:nth-child(5) { animation-delay: .40s; }
 .intro-btn .action-btn :is(a,button)::after {
     content: attr(aria-label);
     position: absolute;
@@ -354,7 +354,7 @@ header .nav-footer .social-links{
 .intro-btn .action-btn svg { width: 1.5rem; height: 1.5rem; }
 .intro-btn .action-btn:focus-within { z-index: 2; }
 
-.intro-container .right-section .intro-btn .palette-picker { animation-delay: 1.20s; }
+.intro-container .right-section .intro-btn .palette-picker { animation-delay: .45s; }
 
 .intro-container .right-section {
     position: relative; /* CHANGED: keep text and buttons above decorative triangles */

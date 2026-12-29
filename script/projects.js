@@ -191,12 +191,9 @@ const caseStudies = (() => {
     const diagram = find('.project-diagram');
     diagram.replaceChildren(...study.system.map((label, i) => {
       const step = element('span', label);
-      const icon = element('i', '');
-      icon.dataset.lucide = (study.icons || ['panels-top-left', 'server', 'database'])[i];
-      step.prepend(icon);
+      step.prepend(portfolioIcon((study.icons || ['panels-top-left', 'server', 'database'])[i]));
       return step;
     }));
-    window.lucide?.createIcons({ root: diagram, attrs: { 'aria-hidden': 'true' } });
     find('.study-system p').textContent = study.flow;
     find('.study-stack').replaceChildren(card.querySelector('.tech-list').cloneNode(true));
     find('.study-notes').replaceChildren(...study.notes.map(([heading, body]) => {

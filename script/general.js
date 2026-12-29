@@ -3,6 +3,7 @@
 // ── Scroll-spy active nav link (top-level sections only) ──
 const sections = [...document.querySelectorAll('main > section[id], main > div[id]')];
 const links = document.querySelectorAll('.navigations a');
+let currentSection;
 
 function updateActiveNav() {
   const triggerY = window.innerHeight * 0.35;
@@ -13,12 +14,13 @@ function updateActiveNav() {
     activeId = sections[sections.length - 1]?.id;
   } else {
     for (const section of sections) {
-      if (section.getBoundingClientRect().top <= triggerY) {
-        activeId = section.id;
-      }
+      if (section.getBoundingClientRect().top > triggerY) break;
+      activeId = section.id;
     }
   }
 
+  if (activeId === currentSection) return;
+  currentSection = activeId;
   links.forEach(link => {
     if (link.hash.slice(1) === activeId) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -27,7 +29,8 @@ function updateActiveNav() {
 
 window.addEventListener('scroll', updateActiveNav, { passive: true });
 window.addEventListener('resize', updateActiveNav, { passive: true });
-updateActiveNav();
+// Wait for layout and refresh when fonts or skill examples change section heights.
+new ResizeObserver(updateActiveNav).observe(document.body);
 
 // ── Theme toggle (light / system / dark) ──
 const themeBtns = document.querySelectorAll('.theme-tooltip button');
@@ -189,6 +192,14 @@ document.addEventListener('keydown', event => {
 });
 links.forEach(link => link.addEventListener('click', closeDrawer));
 
-document.addEventListener('DOMContentLoaded', () => {
-  window.lucide?.createIcons({ attrs: { 'aria-hidden': 'true' } });
-});
+// Dynamic results use the same local SVG sprite as static controls.
+function portfolioIcon(name) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  const use = document.createElementNS(ns, 'use');
+  use.setAttribute('href', 'src/icons.svg#' + name);
+  svg.classList.add('icon');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.append(use);
+  return svg;
+}

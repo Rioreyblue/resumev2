@@ -36,4 +36,4 @@ collage.addEventListener('touchend', event => {
 
 window.addEventListener('scroll', updateCollage, { passive: true });
 window.addEventListener('resize', updateCollage);
-updateCollage();
+new ResizeObserver(updateCollage).observe(aboutSection);

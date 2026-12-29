@@ -1,0 +1,6 @@
+/node_modules/
+/dist/
+/worker/.dev.vars
+/worker/.wrangler/
+.env
+.env.local
