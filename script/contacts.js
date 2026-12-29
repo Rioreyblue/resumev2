@@ -160,3 +160,6 @@ contactForm.addEventListener('submit', async event => {
     window.turnstile.reset(widgetId);
   }
 });
+
+// Enable submission only after the draft/Worker handler can intercept it.
+submitButton.disabled = false;

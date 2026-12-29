@@ -58,6 +58,11 @@ test('production is self-contained and excludes the Worker', () => {
   new Script(read(js));
 });
 
+test('email drafts use the direct email link without a mixed-content form action', () => {
+  assert.doesNotMatch(html, /<form\b[^>]*action="(?:mailto:|http:)/i);
+  assert.match(html, /id="contactEmail"\s+href="mailto:/);
+});
+
 test('initial colors respect the saved choice or the system with storage disabled', () => {
   const init = new Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
   for (const [saved, systemDark, expected] of [
