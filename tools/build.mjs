@@ -46,14 +46,19 @@ await bundle(/<script src="(script\/[^"]+\.js)" defer><\/script>/g, 'js',
 
 // Publish only frontend assets. Worker code and development files stay out of Pages.
 const assets = [
-  'favicon.svg', 'icons.svg', 'rey_resume.pdf',
+  'icons.svg', 'rey_resume.pdf',
   'imgs/beacon.svg', 'imgs/procject-adventure.png', 'imgs/portfolio.png',
   ...[400, 500, 600, 700].map(weight => 'fonts/kanit-' + weight + '.woff2'),
   ...['kanit', 'lucide', 'remixicon'].map(name => 'licenses/' + name + '.txt')
 ];
 await Promise.all(assets.map(file => copyFile('src/' + file, 'dist/src/' + file)));
+// Use the PNG selected in index.html for tabs, independently of the WebP portraits.
+const icon = html.match(/<link rel="icon" type="image\/png" href="(src\/imgs\/[^/"]+\.png)">/)?.[1];
+if (!icon) throw new Error('Choose a PNG favicon from src/imgs/ in index.html.');
+await sharp(icon).resize(64, 64, { fit: 'contain', background: 'transparent' }).png().toFile('dist/src/favicon.png');
 await sharp('src/imgs/kurumi.png').webp({ quality: 92, effort: 6 }).toFile('dist/src/imgs/kurumi.webp');
-html = html.replaceAll('src/imgs/kurumi.png', 'src/imgs/kurumi.webp')
+html = html.replace('href="' + icon + '"', 'href="src/favicon.png"')
+  .replaceAll('src="src/imgs/kurumi.png"', 'src="src/imgs/kurumi.webp"')
   .replace(/<!--[\s\S]*?-->/g, '').replace(/\n[ \t]+/g, '\n').replace(/\n{2,}/g, '\n');
 await writeFile('dist/index.html', html);
 await writeFile('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n' +

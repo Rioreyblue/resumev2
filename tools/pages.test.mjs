@@ -28,6 +28,16 @@ test('SEO and social preview use the same deployment URL', () => {
   assert.ok(read('sitemap.xml').includes('<loc>' + canonical.href + '</loc>'));
 });
 
+test('both pages use a small PNG favicon while portraits stay WebP', () => {
+  assert.ok(html.includes('rel="icon" type="image/png" href="src/favicon.png"'));
+  assert.ok(read('404.html').includes('href="' + canonical.href + 'src/favicon.png"'));
+  const icon = readFileSync('dist/src/favicon.png');
+  assert.equal(icon.toString('ascii', 1, 4), 'PNG');
+  assert.equal(icon.readUInt32BE(16), 64);
+  assert.equal(icon.readUInt32BE(20), 64);
+  assert.ok(html.includes('src="src/imgs/kurumi.webp"'));
+});
+
 test('local files load under a project path with case-sensitive filenames', () => {
   const refs = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(m => m[1]);
   for (const ref of refs) {
