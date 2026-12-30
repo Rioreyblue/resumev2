@@ -58,9 +58,12 @@ test('production is self-contained and excludes the Worker', () => {
   new Script(read(js));
 });
 
-test('email drafts use the direct email link without a mixed-content form action', () => {
+test('contact submits to the Worker and keeps email as a separate manual link', () => {
   assert.doesNotMatch(html, /<form\b[^>]*action="(?:mailto:|http:)/i);
   assert.match(html, /id="contactEmail"\s+href="mailto:/);
+  assert.match(html, /class="contact-submit" disabled>Send message/);
+  assert.match(read(js), /https:\/\/portfolio-contact-worker\.rioreyblue\.workers\.dev/);
+  assert.doesNotMatch(html + read(js), /Open email draft|RESEND_API_KEY|TURNSTILE_SECRET_KEY/);
 });
 
 test('initial colors respect the saved choice or the system with storage disabled', () => {

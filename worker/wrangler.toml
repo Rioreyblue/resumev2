@@ -1,16 +1,19 @@
 name = "portfolio-contact-worker"
 main = "index.js"
 compatibility_date = "2025-01-01"
+workers_dev = true
+preview_urls = false
 
 [vars]
-# Non-secret config — safe to commit
 TO_EMAIL = "franciscorey702@gmail.com"
-# Works out of the box with Resend free tier (only sends to your own Resend email).
-# Replace with your verified domain sender later, e.g. "Portfolio <hello@yourdomain.com>"
 FROM_EMAIL = "Portfolio <onboarding@resend.dev>"
-# Comma-separated list of allowed frontend origins (update with your live domain)
-ALLOWED_ORIGIN = "http://localhost:5500,http://127.0.0.1:5500"
+ALLOWED_ORIGIN = "https://rioreyblue.github.io"
 
-# Do NOT put secrets here! Set them privately with Wrangler:
-#   npx wrangler secret put TURNSTILE_SECRET_KEY
-#   npx wrangler secret put RESEND_API_KEY
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.01
+
+# Configure TURNSTILE_SECRET_KEY and RESEND_API_KEY as Worker secrets.

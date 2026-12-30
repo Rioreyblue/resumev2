@@ -29,6 +29,10 @@ For a different public address, set the repository Actions variable `SITE_URL` t
 
 ## Contact and assets
 
-The default contact form opens an email draft for the visitor to review and send. The Cloudflare Worker is optional and deployed separately. To enable it, configure its secrets outside Git, add the live origin (for example `https://rioreyblue.github.io`, without the repository path) to its allowed origins, configure Turnstile for the live hostname, and set the public endpoint and site key in `script/contacts.js`.
+The contact form loads Turnstile as the visitor approaches the form. The Worker validates the origin, challenge hostname, and contact action before asking Resend to email the owner. Submitting never opens an email app. The email link and copy button remain available independently.
+
+The Worker deploys separately from GitHub Pages. Run `npx wrangler deploy --config worker/wrangler.toml` after Worker changes. Store `TURNSTILE_SECRET_KEY` and a sending-only `RESEND_API_KEY` as encrypted Worker secrets through Cloudflare or `npx wrangler secret put NAME --config worker/wrangler.toml`. Never serve a directory containing local credentials. Serve only `dist/` for previews.
+
+Resend’s [test sender](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain) only delivers to the account address. Set `FROM_EMAIL` to an address on a verified sending domain for production. Keep `TO_EMAIL` fixed to the owner. For a new site, update `ALLOWED_ORIGIN` (without a path), the Turnstile hostname, and the public endpoint and site key in `script/contacts.js`. Local previews cannot send through the production Worker. The automated tests simulate both providers and send no mail.
 
 The 1200 × 630 link preview lives in `src/imgs/portfolio.png`. The site uses Kanit Latin weights 400–700 from Fontsource 6.0.1 and a subset of Lucide 1.96.0 and Remix Icon 4.9.0 in `src/icons.svg`. The licenses are in `src/licenses/`. Include new public files in the asset list in `tools/build.mjs`.
