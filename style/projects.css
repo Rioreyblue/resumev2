@@ -25,10 +25,21 @@
 }
 .project-wrapper .project-platform { margin-right: auto; }
 .project-wrapper .general-title { line-height: 1.22; text-wrap: balance; }
-.project-wrapper .box::before { transition: border-color .18s ease; }
-.project-wrapper .box:focus-within::before { border-color: var(--accent); }
+.project-wrapper .box::before, .featured::before {
+    transition: transform .24s ease-out, border-color .18s ease;
+}
+.project-wrapper .box:focus-within::before,
+.featured:focus-within::before { border-color: var(--accent); }
 @media (hover: hover) and (pointer: fine) {
-    .project-wrapper .box:hover::before { border-color: var(--accent); }
+    .project-wrapper .box:hover::before,
+    .featured:hover::before { border-color: var(--accent); }
+    @media (prefers-reduced-motion: no-preference) {
+        /* Open the two layers in opposite directions, leaving all copy upright. */
+        .project-wrapper .box:hover::before,
+        .featured:hover::before {
+            transform: rotate(calc(var(--box-before-rotate) * -.35));
+        }
+    }
 }
 .project-wrapper .circle-code a:is(:hover, :focus-visible) {
     color: var(--text-on-accent);

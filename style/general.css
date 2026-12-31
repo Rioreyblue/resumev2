@@ -156,15 +156,16 @@ header .name:hover, .header-mobile .name:hover strong { color: var(--accent-text
         transform: translateY(1px) scale(.97);
         transition-duration: .09s;
     }
-    .success-check { animation: confirm-action .24s ease-out; }
+    .success-check { animation: confirm-action .26s ease-out; }
 }
 .success-check {
     color: var(--accent-text);
     stroke-width: 3;
 }
 @keyframes confirm-action {
-    from { opacity: 0; transform: scale(.55) rotate(-12deg); }
-    70% { transform: scale(1.12); }
+    0% { stroke-dasharray: 0 26; transform: rotate(-6deg); }
+    36% { stroke-dasharray: 7 26; }
+    100% { stroke-dasharray: 26 26; transform: rotate(0deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
