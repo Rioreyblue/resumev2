@@ -251,6 +251,28 @@ dialog#portfolioSearch[open] {
     font-size: .82rem;
 }
 .search-keys kbd { margin-right: .15rem; }
+#portfolioSearch [data-scope=pins] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .15rem;
+    margin-left: auto;
+}
+[data-scope=pins] svg { transform: rotate(25deg); }
+#portfolioSearch .copy-pins {
+    color: var(--accent-text);
+    font-weight: 500;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+.search-footer:has(.copy-pins:not([hidden])) {
+    padding: 0;
+    flex-wrap: wrap;
+    gap: 0 .4rem;
+}
+.search-footer .study-url { width: 100%; margin: 0 0 .5rem; }
+.copy-pins:not([hidden]) ~ .search-keys { display: none; }
 @media (max-width: 640px), (max-height: 720px) {
     dialog#portfolioSearch[open] {
         margin-top: .65rem;
@@ -258,6 +280,7 @@ dialog#portfolioSearch[open] {
     }
 }
 @media (max-width: 510px) {
+    #portfolioSearch [data-scope=pins] { margin: 0; }
     .index-heading { height: 4.75rem; }
     .index-heading img { right: 2.8rem; width: 5.9rem; height: 4.35rem; }
     .index-rays { right: 8.35rem; width: 1.1rem; }
@@ -277,6 +300,7 @@ dialog#portfolioSearch[open] {
     .search-footer { padding: .55rem 0; }
 }
 @media (max-width: 360px) {
+    #portfolioSearch .search-scopes button { font-size: .8rem; min-width: 2.25rem; }
     .index-rays { display: none; }
     .index-heading img { width: 5rem; height: 4rem; }
     .search-bar { gap: .5rem; padding: 0 .6rem; }

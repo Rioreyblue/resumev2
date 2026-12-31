@@ -125,6 +125,50 @@
 .skill-evidence a:focus-visible { outline-color: var(--paper); }
 .skill-evidence a::after { content: "↗"; color: var(--overlay-accent); }
 .skill-evidence a[href^="#role-"]::after { content: "↓"; }
+.pairings {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: .83rem;
+    gap: 0 .55rem;
+    margin-top: .6rem;
+    color: var(--overlay-accent);
+}
+.pairings::after {
+    content: '';
+    width: 1.4rem;
+    border-bottom: 1px dashed;
+}
+.pairings button {
+    order: 1;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    color: var(--paper);
+    padding: .4rem .6rem;
+    min-height: 2.75rem;
+    border: 0;
+    position: relative;
+    isolation: isolate;
+}
+.pairings button::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: .35rem 0;
+    border: 1px solid #ffffff59;
+    border-radius: .4rem;
+    transform: rotate(-2deg);
+}
+.pairings button:hover::before { border-color: var(--overlay-accent); }
+.pairings button[aria-pressed=true] { color: var(--night); }
+.pairings button[aria-pressed=true]::before { background: var(--overlay-accent); }
+.pairings button:focus-visible { outline-color: var(--paper); }
+.pairings + p:not(:empty) {
+    color: var(--overlay-accent);
+    margin-top: .2rem;
+    font-style: italic;
+}
 :is(.skill-evidence, .timeline, .capstone) a:hover {
     text-decoration: underline;
     text-underline-offset: .2em;

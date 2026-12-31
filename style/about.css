@@ -99,6 +99,7 @@
     min-width: 0;
 }
 .about-collage {
+    container-type: inline-size;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(.6rem, 1vw, 1rem);
@@ -113,8 +114,7 @@
     border-radius: 1.2rem;
     width: 100%;
     min-width: 0;
-    aspect-ratio: 3 / 2;
-    min-height: 7.5rem;
+    min-height: max(8.75rem, calc(33cqw - .4rem));
     transform: rotate(1.5deg);
     transition: transform .25s ease;
 }
@@ -122,7 +122,64 @@
     color: var(--overlay-accent);
     margin-bottom: .45rem;
 }
-.about-photo span { font-size: .8rem; }
+.about-photo {
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+}
+.about-photo button {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    border: 0;
+    padding: .55rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.about-photo button::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    border: .75rem solid transparent;
+    border-left-color: var(--overlay-accent);
+    border-bottom-color: var(--overlay-accent);
+    border-radius: 0 0 0 .3rem;
+}
+.about-photo strong { display: block; }
+.about-photo span span { font-size: .8rem; }
+.about-photo:has([aria-expanded=true]) {
+    background: var(--bg-nav-active);
+    color: var(--text-primary);
+    outline: 1px solid var(--border-card);
+    transform: rotate(-2deg);
+    animation: turn-card .22s ease-out;
+}
+.about-photo [aria-expanded=true] {
+    padding: 1.25rem .65rem 0;
+    font: italic clamp(.8rem, 7cqw, 1rem)/1.35 "Segoe Print", "Bradley Hand", "Kanit", sans-serif;
+}
+.about-photo [aria-expanded=true]::after { border-left-color: var(--accent); border-bottom-color: var(--accent); }
+.about-photo a {
+    font-size: clamp(.8rem, 7cqw, .95rem);
+    color: var(--accent-text);
+    font-weight: 500;
+    line-height: 2.75rem;
+}
+.about-photo :focus-visible { outline-offset: -4px; border-radius: .8rem; }
+.about-photo [aria-expanded=false]:focus-visible { outline-color: var(--paper); }
+@keyframes turn-card { from { transform: perspective(25rem) rotateY(65deg); } }
+.about-collage-wrap::before {
+    content: 'Flip a card for my notes ↴';
+    display: block;
+    margin-bottom: .9rem;
+    color: var(--accent-text);
+    text-align: right;
+    font-style: italic;
+    transform: rotate(-1deg);
+}
 .about-photo:hover {
     transform: rotate(-1.5deg) scale(1.06);
     z-index: 1;

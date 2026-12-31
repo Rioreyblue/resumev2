@@ -2,6 +2,41 @@
 const aboutSection = document.getElementById('abouts');
 const collage = document.getElementById('aboutCollage');
 const tiles = [...collage.children];
+const captions = [
+  ['hrmax', 'I traced payroll bugs from a form to its SQL query.'],
+  ['adventure', 'I reused scene IDs so replay skips the AI call.'],
+  ['energy', 'I tied each switch in the app to a circuit.'],
+  ['energy', 'I sent relay commands through Realtime Database.'],
+  ['casa', 'I kept rooms separate from the stays booked in them.'],
+  ['energy', 'I kept the app’s metadata in Cloud Firestore.'],
+  ['hrmax', 'I tracked desktop changes in GitLab at Nexen.'],
+  ['adventure', 'I returned a job ID while the story was being written.']
+];
+tiles.forEach((tile, i) => {
+  const [key, text] = captions[i];
+  const label = tile.querySelector('strong').textContent;
+  const flip = document.createElement('button');
+  flip.type = 'button';
+  flip.title = 'Flip ' + label + ' card';
+  flip.setAttribute('aria-expanded', 'false');
+  const face = document.createElement('span');
+  face.append(...tile.childNodes);
+  const note = document.createElement('span');
+  note.textContent = text;
+  note.hidden = true;
+  const link = document.createElement('a');
+  link.href = '#case-' + key;
+  link.textContent = key === 'adventure' ? 'Story game ↗' : document.querySelector('#featured-' + key + ' h3').textContent + ' ↗';
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.hidden = true;
+  flip.append(face, note);
+  tile.append(flip, link);
+  flip.addEventListener('click', () => {
+    flip.setAttribute('aria-expanded', note.hidden);
+    for (const part of flip.children) part.hidden = !part.hidden;
+    link.hidden = note.hidden;
+  });
+});
 const dots = document.querySelectorAll('.collage-dot');
 const stickyCollage = matchMedia('(min-width: 961px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)');
 let lastScrollGroup;

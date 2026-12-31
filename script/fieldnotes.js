@@ -67,7 +67,7 @@
       target.querySelector('.left-section').append(architecture);
     }
     if (id === 'abouts') target.querySelector('.about-heading-group').append(download);
-    if (route === routes.developer && step === 1) skillExplorer.select('mobile', 'Firebase');
+    if (route === routes.developer && step === 1) skillExplorer.select('mobile', 'Realtime Database');
     label.textContent = (step + 1) + '/3 · ' + title;
     back.disabled = step === 0;
     next.textContent = step < 2 ? 'Next →' :

@@ -262,7 +262,7 @@
                         <div class="appliances">
                             <strong>Circuits</strong>
                             <button type="button" aria-pressed="true" data-watts="12"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#lightbulb"/></svg>Lights</button>
-                            <button type="button" aria-pressed="true" data-watts="80"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#fan"/></svg>Fan</button>
+                            <button class="fan-switch" type="button" aria-pressed="true" data-watts="80"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#fan"/></svg>Fan</button>
                             <button type="button" aria-pressed="false" data-watts="120"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#monitor"/></svg>TV</button>
                         </div>
                     </div>
@@ -275,7 +275,7 @@
                     <ul class="tech-list">
                         <li class="tech-used">Flutter</li>
                         <li class="tech-used">Dart</li>
-                        <li class="tech-used">Firebase</li>
+                        <li class="tech-used">Firebase Realtime Database</li>
                         <li class="tech-used">Firestore</li>
                         <li class="tech-used">ESP32</li>
                         <li class="tech-used">C++</li>
@@ -393,7 +393,7 @@
                     <ul class="tech-list">
                         <li class="tech-used">Flutter</li>
                         <li class="tech-used">Dart</li>
-                        <li class="tech-used">Firebase</li>
+                        <li class="tech-used">Firebase Realtime Database</li>
                         <li class="tech-used">Firestore</li>
                         <li class="tech-used">ESP32</li>
                         <li class="tech-used">C++</li>
@@ -533,11 +533,11 @@
                     <article id="role-energy" tabindex="-1" class="box">
                         <p class="position">Lead developer · Team Oasis</p>
                         <h3>Energy Smart</h3>
-                        <p class="work-summary">I led a four-person team building a Flutter app for energy monitoring. We connected ESP32 hardware to Firebase so people could see live readings, estimate costs, and control appliances remotely.</p>
+                        <p class="work-summary">I led a four-person team building a Flutter app for energy monitoring and cost estimates. We used Firebase Realtime Database to control appliances through the ESP32 and Cloud Firestore to store metadata.</p>
                         <ul class="tech-list">
                             <li class="tech-used">Flutter</li>
                             <li class="tech-used">Dart</li>
-                            <li class="tech-used">Firebase</li>
+                            <li class="tech-used">Firebase Realtime Database</li>
                             <li class="tech-used">Firestore</li>
                             <li class="tech-used">ESP32</li>
                             <li class="tech-used">Arduino</li>
@@ -774,6 +774,7 @@
             <button type="button" data-scope="project" aria-pressed="false">Projects</button>
             <button type="button" data-scope="skill" aria-pressed="false">Skills</button>
             <button type="button" data-scope="timeline" aria-pressed="false">Timeline</button>
+            <button type="button" data-scope="pins" aria-pressed="false" aria-label="Pinned projects" title="My shortlist"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#pin"/></svg> <span>0</span></button>
         </div>
         <ul id="searchResults" role="listbox" aria-label="Search results"></ul>
         <div class="search-empty" hidden>
@@ -782,6 +783,8 @@
         </div>
         <div class="search-footer">
             <p class="search-status" role="status"></p>
+            <button class="copy-pins" type="button" hidden>Copy shortlist link</button>
+            <input class="study-url" type="text" aria-label="Shortlist link" readonly hidden>
             <p class="search-keys" aria-hidden="true">
                 <span><kbd>↑</kbd> <kbd>↓</kbd> Move</span>
                 <span><kbd>Enter</kbd> Open</span>
@@ -813,7 +816,17 @@
                 <div class="study-panels">
                     <div class="study-demo"></div>
                     <div class="study-system" hidden>
+                    <div class="study-stage">
                         <div class="project-diagram"></div>
+                        <div class="signal-controls">
+                            <button class="trace-fan" type="button" hidden></button>
+                            <output class="signal-note"></output>
+                        </div>
+                        <div class="metadata-path">
+                            <svg class="icon" aria-hidden="true"><use href="src/icons.svg#cloud"/></svg>
+                            Cloud Firestore <span>Metadata</span>
+                        </div>
+                    </div>
                         <p></p>
                     </div>
                     <figure hidden>

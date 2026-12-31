@@ -4,6 +4,7 @@
 const sections = [...document.querySelectorAll('main > section[id], main > div[id]')];
 const links = document.querySelectorAll('.navigations a');
 let currentSection;
+let previousSection, settledSection, settleTimer;
 
 // Anchor one progress line to the sidebar edge or the active sticky header.
 const mobileNav = window.matchMedia('(max-width: 640px)');
@@ -40,6 +41,14 @@ function updateActiveNav() {
 
   if (activeId === currentSection) return;
   currentSection = activeId;
+  // Ignore sections crossed in passing during a long scroll.
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(() => {
+    if (settledSection !== activeId) {
+      previousSection = settledSection;
+      settledSection = activeId;
+    }
+  }, 350);
   links.forEach(link => {
     if (link.hash.slice(1) === activeId) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -215,6 +224,13 @@ function portfolioIcon(name) {
   svg.classList.add('icon');
   svg.setAttribute('aria-hidden', 'true');
   svg.append(use);
+  if (name === 'watch') {
+    svg.setAttribute('viewBox', '0 0 24 24');
+    const hand = document.createElementNS(ns, 'path');
+    hand.classList.add('watch-hand');
+    hand.setAttribute('d', 'M12 14V9');
+    svg.append(hand);
+  }
   return svg;
 }
 

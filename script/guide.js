@@ -30,7 +30,10 @@ const portfolioGuide = (() => {
 
   function findSkill(query) {
     // Keep C++, C#, and .NET intact and avoid matching SQL inside MySQL.
-    const words = normalize(query).replace(/\.(?![a-z])/g, ' ').split(/[^a-z0-9+.#]+/);
+    const text = normalize(query);
+    if (/\b(rtdb|real[ -]?time (db|database))\b/.test(text)) return skills.find(skill => skill.name === 'Realtime Database');
+    if (/\bfirestore\b/.test(text)) return skills.find(skill => skill.name === 'Firestore');
+    const words = text.replace(/\.(?![a-z])/g, ' ').split(/[^a-z0-9+.#]+/);
     const names = words.map(word => ({ js: 'javascript', dotnet: '.net', postgres: 'postgresql' })[word] || word);
     return skills.find(skill => names.includes(skill.name.toLowerCase()));
   }
@@ -39,10 +42,13 @@ const portfolioGuide = (() => {
     return projects.find(project => aliases[project.key].test(normalize(query)));
   }
 
+  const energyData = /\b(databases?|db|firebase|rtdb|firestore|meta ?data|controls?)\b/;
   function projectAnswer(project, query = '') {
     const { key, title, stack, study, summary, repo, demo } = project;
     let details = summary;
-    if (/\b(stack|tech|technologies|tools|languages|frameworks|built with|used)\b/.test(query)) {
+    if (key === 'energy' && energyData.test(query)) {
+      details = study.flow;
+    } else if (/\b(stack|tech|technologies|tools|languages|frameworks|built with|used)\b/.test(query)) {
       details = stack.join(' · ');
     } else if (/\b(role|contribution|when|dates?|team|responsibilities)\b/.test(query)) {
       details = study.role + ' · ' + study.context + '\n' + study.notes[1][1];
@@ -82,6 +88,10 @@ const portfolioGuide = (() => {
     if (/\b(resume|cv|pdf)\b/.test(q)) {
       return { text: 'Rey’s résumé covers his experience, education, and technical skills.',
         links: [['View résumé (PDF)', resume.href], ['Download PDF', resume.href, 'download']] };
+    }
+    const context = project || currentProject;
+    if (context?.key === 'energy' && energyData.test(q)) {
+      return projectAnswer(context, q);
     }
     if (skill && (!project || project.key in skill.examples)) return skillAnswer(skill);
     if (project) return projectAnswer(project, q);

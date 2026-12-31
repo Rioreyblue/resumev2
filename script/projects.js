@@ -17,15 +17,15 @@ const caseStudies = (() => {
     },
     energy: {
       service: 'mobile-iot',
-      marginNote: 'I connected Flutter to the ESP32 through Firebase. Tap the fan and watch the numbers below.',
+      marginNote: 'Tap the fan to send a switch command through Realtime Database to the ESP32. I used Firestore for metadata.',
       context: 'Team Oasis · Mobile & IoT',
       role: 'Lead developer · Oct 2024 – Jan 2026',
-      system: ['Flutter app', 'Firebase', 'ESP32'],
-      icons: ['smartphone', 'cloud', 'cpu'],
-      flow: 'The ESP32 sends readings through Firebase to the Flutter app. Switch commands travel in the opposite direction. Firestore stores application data.',
+      system: ['Flutter app', 'Realtime DB', 'ESP32'],
+      icons: ['smartphone', 'database', 'cpu'],
+      flow: 'When you tap a switch in Flutter, Firebase Realtime Database sends the command to the ESP32, which switches the relay. Cloud Firestore stores the app’s metadata.',
       notes: [
         ['The challenge', 'A household can see its total consumption on a bill, but that tells very little about what is drawing power right now.'],
-        ['My contribution', 'I led the Flutter app development and connected it to ESP32 hardware through Firebase. I worked on live monitoring, consumption trends, and controls for individual circuits.'],
+        ['My contribution', 'I led development of the Flutter app for live monitoring and consumption trends. I used Firebase Realtime Database for real-time circuit control and Cloud Firestore for metadata.'],
         ['What it delivers', 'People can check power draw and switch connected circuits on Android and iOS. In the preview, turning off the 80 W fan leaves only the 12 W lights. All readings here are simulated.'],
         ['Engineering takeaway', 'Keep power and energy distinct. Watts describe the load at one instant. Kilowatt-hours accumulate across a period, which is what a usage report needs.']
       ]
@@ -76,7 +76,17 @@ const caseStudies = (() => {
     ['You return the light to the tower. A second beacon answers from the sea.']
   ];
 
+  // The preview and case study share one story, including branches that converge.
+  const trail = [0];
   function showScene(preview, index) {
+    const heading = preview.querySelector('small');
+    heading.querySelector('svg')?.remove();
+    if (index === -1) {
+      heading.prepend(portfolioIcon('watch'));
+      trail.pop();
+    } else if (index === 0) trail.length = 1;
+    else trail.push(index);
+    index = trail[trail.length - 1];
     const [text, ...paths] = story[index];
     preview.querySelector('p').textContent = text;
     if (!paths.length) paths.push(['Play again', 0]);
@@ -88,6 +98,13 @@ const caseStudies = (() => {
       button.textContent = label;
       return button;
     }));
+    if (trail.length > 1) {
+      const back = element('button', 'Rewind');
+      back.type = 'button';
+      back.dataset.scene = '-1';
+      back.prepend(portfolioIcon('watch'));
+      actions.append(back);
+    }
     actions.firstElementChild.focus({ preventScroll: true });
   }
 
@@ -97,12 +114,53 @@ const caseStudies = (() => {
     return options.indexOf(selected);
   }
 
+  const fan = document.querySelector('.trace-fan');
+  function syncSignal(preview) {
+    const path = preview.querySelector('.signal');
+    find('.project-diagram').replaceChildren(...path.cloneNode(true).children);
+    fan.textContent = preview.querySelector('.fan-switch').getAttribute('aria-pressed') === 'true'
+      ? 'Switch fan off' : 'Switch fan on';
+    fan.nextElementSibling.textContent = preview.querySelector('.signal-note').textContent;
+  }
+
+  function trace(preview, button, changed = true) {
+    const path = preview.querySelector('.signal');
+    const device = button.textContent;
+    const on = button.getAttribute('aria-pressed') === 'true';
+    const command = device + (on ? ' on' : ' off');
+    const nodes = [...studies.energy.system, device].map((label, i) => {
+      const step = element('span', i === 0 ? 'Flutter' : label);
+      if (changed) step.style.setProperty('--step', i);
+      step.prepend(i === 3 ? button.querySelector('svg').cloneNode(true) : portfolioIcon(studies.energy.icons[i]));
+      return step;
+    });
+    path.replaceChildren(...nodes);
+    const watts = button.dataset.watts;
+    const caption = preview.querySelector('.signal-note');
+    if (changed) caption.textContent = command + ' · ' + (on ? '+' : '−') + watts + ' W at the relay';
+    if (preview.closest('.study-demo')) syncSignal(preview);
+  }
+
+  const energy = document.querySelector('.energy');
+  const path = element('div', '');
+  path.className = 'signal';
+  const caption = element('small', 'Switch a circuit to follow the signal.');
+  caption.className = 'signal-note';
+  caption.setAttribute('role', 'status');
+  energy.append(path, caption);
+  trace(energy, energy.querySelector('.fan-switch'), false);
+  fan.addEventListener('click', () => {
+    const preview = find('.study-demo .energy');
+    updateMeter(preview, preview.querySelector('.fan-switch'));
+  });
+
   function updateMeter(preview, button) {
     button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
     const watts = [...preview.querySelectorAll('[aria-pressed="true"]')]
       .reduce((sum, item) => sum + Number(item.dataset.watts), 0);
     preview.querySelector('.meter strong').textContent = watts + ' W';
     updateCalculation(preview);
+    trace(preview, button);
     const line = preview.querySelector('polyline');
     const readings = line.getAttribute('points').split(' ').slice(1).map(pair => pair.split(',')[1]);
     readings.push(69 - Math.round(watts * 0.25));
@@ -263,7 +321,11 @@ const caseStudies = (() => {
     showView(0);
 
     const diagram = find('.project-diagram');
-    diagram.replaceChildren(...study.system.map((label, i) => {
+    fan.hidden = key !== 'energy';
+    diagram.classList.toggle('signal', !fan.hidden);
+    fan.nextElementSibling.textContent = '';
+    if (!fan.hidden) syncSignal(find('.study-demo .energy'));
+    else diagram.replaceChildren(...study.system.map((label, i) => {
       const step = element('span', label);
       step.prepend(portfolioIcon((study.icons || ['panels-top-left', 'server', 'database'])[i]));
       return step;
