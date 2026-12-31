@@ -17,7 +17,7 @@ function placeProgress() {
   const parent = sidebar.matches ? document.body :
     mobileNav.matches ? document.querySelector('.header-mobile') : navMenu;
   parent.append(progressLine);
-  updateActiveNav();
+  // The body observer below measures the initial layout once the page is ready.
 }
 
 function updateActiveNav() {

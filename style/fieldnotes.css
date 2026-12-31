@@ -1,0 +1,190 @@
+/* Notes share the ink and angled edges of the project frames. */
+.tour-start, #notesToggle, .flow-note, #tourPicker button, #tourBar button {
+    font: inherit;
+    color: var(--accent-text);
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    min-height: 2.75rem;
+    border-radius: .45rem;
+}
+.tour-start, #notesToggle {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: .55rem;
+    font-size: .95rem;
+    font-weight: 500;
+}
+.tour-start .icon, #notesToggle .icon { width: 1.2rem; height: 1.2rem; }
+.tour-start:hover, .flow-note:hover { text-decoration: underline; text-underline-offset: .3em; }
+#featured .f-header { position: relative; padding-right: 10rem; }
+#notesToggle {
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding-inline: .85rem;
+    border: 1px dashed var(--accent-text);
+    transform: rotate(-2deg);
+}
+#notesToggle[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--text-on-accent);
+    border-color: transparent;
+}
+.margin-note {
+    position: relative;
+    margin: .9rem .5rem .25rem 3rem;
+    font: italic 1rem/1.55 "Segoe Print", "Bradley Hand", "Kanit", sans-serif;
+    color: var(--accent-text);
+    transform: rotate(-1deg);
+}
+.margin-note svg {
+    position: absolute;
+    left: -2.8rem;
+    top: -.55rem;
+    width: 2.5rem;
+    height: 2rem;
+}
+.margin-note strong {
+    display: block;
+    width: fit-content;
+    border-bottom: 2px solid var(--accent);
+}
+.flow-note { font-size: .9rem; font-weight: 500; margin-top: .5rem; }
+.featured:has(.flow-note) { scroll-margin-top: 1.5rem; }
+.download-note, .case-study .study-inquiry {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    min-height: 2.75rem;
+    gap: .5rem;
+    color: var(--accent-text);
+    font-weight: 500;
+}
+.download-note svg { width: 1.1rem; }
+.study-footer .study-inquiry { margin-right: auto; }
+.download-note:hover { text-decoration: underline; }
+.dev-status {
+    font-size: .8rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+.dev-status strong { color: var(--accent-text); font-weight: 500; }
+.contact-list .dev-status { font-size: var(--body-text); }
+.contact-list .dev-status + .contact-item { display: none; }
+.dev-status strong::before {
+    content: '';
+    display: inline-block;
+    width: .55em;
+    height: .55em;
+    margin-right: .45em;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.ph-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* The route picker opens on demand. Only a small strip stays during the tour. */
+#tourPicker[open], #tourBar {
+    background: var(--bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-card);
+    border-radius: 1.2rem;
+    box-shadow: 0 .75rem 2rem #0002;
+}
+#tourPicker[open] {
+    width: min(25rem, 92vw);
+    height: fit-content;
+    max-height: 92dvh;
+    margin: auto;
+    padding: 1.25rem;
+}
+#tourPicker::backdrop { background: #06151299; }
+#tourPicker h2 { font-size: 1.4rem; line-height: 2.75rem; margin-bottom: .75rem; }
+#tourPicker button:first-child { float: right; width: 2.75rem; font-size: 1.6rem; }
+#tourPicker button:not(:first-child) {
+    display: grid;
+    grid-template-columns: 2.15rem 1fr;
+    align-items: center;
+    column-gap: .8rem;
+    width: 100%;
+    padding: .8rem .65rem;
+    border-top: 1px dashed var(--border-card);
+    text-align: left;
+    font-weight: 500;
+}
+#tourPicker .icon {
+    grid-row: span 2;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--bg-surface);
+    color: var(--text-on-surface);
+    padding: .45rem;
+    border-radius: .4rem;
+    outline: 1px solid var(--bg-surface);
+    outline-offset: 2px;
+    transform: rotate(-4deg);
+}
+#tourPicker button[value="client"] .icon { transform: rotate(4deg); }
+#tourPicker small { display: block; color: var(--text-secondary); font-weight: 400; }
+#tourPicker button:is(:hover,:focus-visible), #tourBar button:hover { background: var(--bg-nav-active); }
+#tourBar:not([hidden]) {
+    display: flex;
+    position: fixed;
+    z-index: 810;
+    bottom: max(.75rem, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+    width: min(22rem, 94vw);
+    box-sizing: border-box;
+    padding: .25rem;
+    gap: .25rem;
+    font-size: .9rem;
+}
+#tourBar button { min-width: 2.75rem; font-size: 1.25rem; }
+#tourBar button:disabled { opacity: .35; cursor: default; }
+#tourBar button:nth-of-type(2) {
+    position: relative;
+    font-size: .9rem;
+    font-weight: 500;
+    margin-left: auto;
+    background: var(--accent);
+    color: var(--text-on-accent);
+    padding-inline: .65rem;
+}
+#tourBar button:nth-of-type(2)::before {
+    content: "";
+    position: absolute;
+    inset: 0 -2px;
+    border: 1px solid var(--accent);
+    border-radius: inherit;
+    transform: rotate(-3deg);
+    pointer-events: none;
+}
+.nav-open #tourBar:not([hidden]), body:has(dialog[open]) #tourBar:not([hidden]) { display: none; }
+body:has(#tourBar:not([hidden])) main { padding-bottom: 5rem; }
+html:has(#tourBar:not([hidden])) { scroll-padding-bottom: 5rem; }
+@media (min-width: 1025px) {
+    #tourBar:not([hidden]) { left: calc(50% + var(--sidebar-width) / 2); }
+    .featured:nth-of-type(odd) .margin-note { margin-left: 21%; }
+    .featured:nth-of-type(even) .margin-note { margin-right: 20%; }
+}
+@media (min-width: 1025px) and (max-height: 790px) {
+    header .navigations { gap: .3rem; }
+    header .nav-footer { padding-top: .75rem; gap: .32rem; }
+    .dev-status { line-height: 1.5; }
+}
+@media (max-width: 640px) {
+    #featured .f-header { padding-right: 0; }
+    #notesToggle { position: static; margin-top: .5rem; }
+    #notesToggle, .tour-start { align-self: center; }
+    #tourBar:not([hidden]) { font-size: .82rem; }
+    body:has(#contactForm :is(input, textarea):focus) #tourBar { display: none; }
+}
+@media (max-width: 375px) {
+    #tourPicker[open] { padding: .8rem; }
+    #tourPicker button:not(:first-child) { padding-inline: .4rem; gap: .2rem .65rem; }
+    #tourPicker small { font-size: .77rem; }
+    #tourBar:not([hidden]) { gap: 0; }
+}

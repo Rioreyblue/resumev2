@@ -2,6 +2,8 @@
 const caseStudies = (() => {
   const studies = {
     hrmax: {
+      service: 'other',
+      marginNote: 'I traced payroll bugs from the VB.NET form down to the query. Earnings minus deductions here should give you ₱23,200.',
       context: 'Nexen Innovation Technology Inc. · Desktop',
       role: 'Software engineer intern · Jan – May 2026',
       system: ['VB.NET desktop', 'PHP endpoints', 'PostgreSQL'],
@@ -14,6 +16,8 @@ const caseStudies = (() => {
       ]
     },
     energy: {
+      service: 'mobile-iot',
+      marginNote: 'I connected Flutter to the ESP32 through Firebase. Tap the fan and watch the numbers below.',
       context: 'Team Oasis · Mobile & IoT',
       role: 'Lead developer · Oct 2024 – Jan 2026',
       system: ['Flutter app', 'Firebase', 'ESP32'],
@@ -27,6 +31,8 @@ const caseStudies = (() => {
       ]
     },
     adventure: {
+      service: 'web-development',
+      marginNote: 'I let the server write the whole story first. Each choice here just jumps to a scene ID. Two different paths can meet at the same ending.',
       context: 'Web game · React and FastAPI',
       role: 'Full-stack developer · Sep 2026',
       system: ['React player', 'FastAPI + LLM', 'SQLite'],
@@ -39,6 +45,8 @@ const caseStudies = (() => {
       ]
     },
     casa: {
+      service: 'web-development',
+      marginNote: 'I kept rooms and stays separate. Reserve 101, switch to 102, then come back. Your booking stays with 101.',
       context: 'Not so Coder · Web',
       role: 'Lead developer · Sep 2022 – Feb 2023',
       system: ['Booking form', 'PHP', 'MySQL'],
@@ -94,10 +102,20 @@ const caseStudies = (() => {
     const watts = [...preview.querySelectorAll('[aria-pressed="true"]')]
       .reduce((sum, item) => sum + Number(item.dataset.watts), 0);
     preview.querySelector('.meter strong').textContent = watts + ' W';
+    updateCalculation(preview);
     const line = preview.querySelector('polyline');
     const readings = line.getAttribute('points').split(' ').slice(1).map(pair => pair.split(',')[1]);
     readings.push(69 - Math.round(watts * 0.25));
     line.setAttribute('points', readings.map((y, i) => i * 16 + ',' + y).join(' '));
+  }
+
+  function updateCalculation(preview) {
+    const equation = preview.parentElement.querySelector('.margin-note strong');
+    if (!equation) return;
+    const loads = [...preview.querySelectorAll('[data-watts][aria-pressed="true"]')];
+    const terms = loads.map(button => button.dataset.watts).join(' + ');
+    const total = preview.querySelector('.meter strong').textContent;
+    equation.textContent = loads.length > 1 ? terms + ' = ' + total : 'Power draw · ' + total;
   }
 
   function updateRoom(preview, button) {
@@ -193,6 +211,27 @@ const caseStudies = (() => {
   const getCard = key => document.getElementById('featured-' + key);
   const titleFor = key => getCard(key).querySelector('h3').textContent;
 
+  const notesToggle = document.getElementById('notesToggle');
+  notesToggle.addEventListener('click', () => {
+    const open = notesToggle.getAttribute('aria-pressed') !== 'true';
+    notesToggle.setAttribute('aria-pressed', open);
+    for (const key of keys) {
+      const card = getCard(key);
+      let note = card.querySelector('.margin-note');
+      if (!note) {
+        note = element('p', studies[key].marginNote);
+        note.className = 'margin-note';
+        note.prepend(portfolioIcon('note-arrow'));
+        card.querySelector('.left-section').append(note);
+        if (key === 'energy') {
+          note.append(document.createElement('strong'));
+          updateCalculation(card.querySelector('.preview'));
+        }
+      }
+      note.hidden = !open;
+    }
+  });
+
   function element(tag, text) {
     const el = document.createElement(tag);
     el.textContent = text;
@@ -204,7 +243,9 @@ const caseStudies = (() => {
     const key = dialog.dataset.project;
     if (!key) return;
     const demo = find('.study-demo .preview');
-    getCard(key).querySelector('.preview').replaceWith(demo.cloneNode(true));
+    const preview = demo.cloneNode(true);
+    getCard(key).querySelector('.preview').replaceWith(preview);
+    if (key === 'energy') updateCalculation(preview);
     delete dialog.dataset.project;
   }
 
@@ -294,7 +335,7 @@ const caseStudies = (() => {
     dismiss();
   });
   dialog.addEventListener('click', event => {
-    if (event.target.closest('.study-links a[href^="#"]') && !event.ctrlKey && !event.metaKey && !event.shiftKey) dialog.close();
+    if (event.target.closest('.study-links a[href^="#"], .study-inquiry') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) dialog.close();
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right ||

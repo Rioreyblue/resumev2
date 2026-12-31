@@ -66,6 +66,7 @@
     <link rel="stylesheet" href="style/overlays.css">
     <link rel="stylesheet" href="style/cases.css">
     <link rel="stylesheet" href="style/search.css">
+    <link rel="stylesheet" href="style/fieldnotes.css">
     <link rel="stylesheet" href="style/responsive.css">
     <script src="script/general.js" defer></script>
     <script src="script/intro.js" defer></script>
@@ -75,6 +76,7 @@
     <script src="script/about.js" defer></script>
     <script src="script/contacts.js" defer></script>
     <script src="script/guide.js" defer></script>
+    <script src="script/fieldnotes.js" defer></script>
     <script src="script/overlays.js" defer></script>
 </head>
 
@@ -131,7 +133,12 @@
                 <li><a href="https://x.com/R_Francois5" target="_blank" rel="noopener noreferrer" aria-label="X"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#twitter-x-fill"/></svg></i></a></li>
                 <li><a href="https://www.linkedin.com/in/rey-francisco-43a35a37a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i aria-hidden="true"><svg class="brand"><use href="src/icons.svg#linkedin-fill"/></svg></i></a></li>
             </ul>
-            <span>Available for freelance work</span>
+            <div class="dev-status">
+                <strong>Available for freelance work</strong>
+                <p>Building web &amp; mobile apps</p>
+                <p>Learning more about AI apps</p>
+                <p>Philippines · <time class="ph-time"></time></p>
+            </div>
             <div class="description">
                 <a class="highlight" href="mailto:franciscorey702@gmail.com">franciscorey702@gmail.com</a>
             </div>
@@ -179,6 +186,10 @@
                         </fieldset>
                     </details>
                 </div>
+                <button class="tour-start" type="button" aria-haspopup="dialog" aria-controls="tourPicker">
+                    <svg class="icon" aria-hidden="true"><use href="src/icons.svg#trail"/></svg>
+                    Explore my work
+                </button>
             </div>
 
             <div class="triangle"></div>
@@ -193,6 +204,9 @@
             <div class="f-header">
                 <h2>Notable Projects</h2>
                 <p class="subtitle">Try the previews and explore how each project works.</p>
+                <button id="notesToggle" type="button" aria-pressed="false">
+                    <svg class="icon" aria-hidden="true"><use href="src/icons.svg#pencil"/></svg>Rey’s notes
+                </button>
             </div>
 
             <article class="featured" id="featured-hrmax" tabindex="-1">
@@ -654,7 +668,7 @@
                         </div>
                         <div class="contact-item">
                             <svg class="icon" aria-hidden="true"><use href="src/icons.svg#map-pin"/></svg>
-                            <span>Based in the Philippines</span>
+                            <span>Philippines · <time class="ph-time"></time></span>
                         </div>
                         <div class="contact-item">
                             <svg class="icon" aria-hidden="true"><use href="src/icons.svg#mail"/></svg>
@@ -725,6 +739,22 @@
         </footer>
     </main>
 
+    <dialog id="tourPicker" aria-labelledby="tourTitle" closedby="any">
+        <form method="dialog">
+            <button value="" aria-label="Close tour picker">×</button>
+            <h2 id="tourTitle">Explore my work</h2>
+            <button value="recruiter"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#file-text"/></svg>Recruiter<small>Skills → Experience → Résumé</small></button>
+            <button value="client"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#briefcase"/></svg>Client<small>Projects → Services → Contact</small></button>
+            <button value="developer"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#code-xml"/></svg>Developer<small>Architecture → Stack → GitHub</small></button>
+        </form>
+    </dialog>
+    <nav id="tourBar" aria-label="Portfolio tour" hidden>
+        <button type="button" aria-label="Previous stop">←</button>
+        <span aria-live="polite"></span>
+        <button type="button">Next →</button>
+        <button type="button" aria-label="End tour">×</button>
+    </nav>
+
     <dialog id="portfolioSearch" aria-label="Portfolio search">
         <div class="search-bar">
             <svg class="icon" aria-hidden="true"><use href="src/icons.svg#search"/></svg>
@@ -780,6 +810,7 @@
             <div class="study-notes"></div>
             <div class="study-links"></div>
             <div class="study-footer">
+                <a class="study-inquiry" href="#contacts">Build something similar ↗</a>
                 <a class="study-next"></a>
             </div>
         </article>
@@ -836,6 +867,7 @@
                 <button type="button">help</button>
                 <button type="button">projects</button>
                 <button type="button">skills</button>
+                <button type="button">coffee</button>
                 <button type="button">history</button>
                 <button type="button">clear</button>
             </div>

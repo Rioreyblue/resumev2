@@ -43,6 +43,26 @@ function selectService(value) {
   });
 }
 
+// Replace only our own greeting when a visitor switches projects.
+let inquiryPrefix = '';
+document.querySelector('.study-inquiry').addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || sending) return;
+  const key = document.getElementById('caseStudy').dataset.project;
+  const title = document.getElementById('studyTitle').textContent;
+  const original = messageField.value;
+  const draft = original.startsWith(inquiryPrefix) ? original.slice(inquiryPrefix.length) : original;
+  const prefix = 'Hi Rey, I’d like to build something similar to ' + title + '.\n\n';
+  if (prefix.length + draft.length > messageField.maxLength) {
+    contactStatus.textContent = 'Your draft is full. Shorten it to add a project reference.';
+    return;
+  }
+  inquiryPrefix = prefix;
+  messageField.value = prefix + draft;
+  selectService(caseStudies[key].service);
+  clearStatus();
+  updateCount();
+});
+
 serviceChips.forEach(chip => {
   chip.addEventListener('click', () => {
     clearStatus();
@@ -170,6 +190,7 @@ contactForm.addEventListener('submit', async event => {
       contactStatus.textContent = 'Verification failed. Please verify again and retry.';
     } else if (response.ok && (await response.json()).ok === true) {
       contactForm.reset();
+      inquiryPrefix = '';
       updateCount();
       selectService('');
       const check = portfolioIcon('check');

@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <!-- Lucide 1.96.0 and Remix Icon 4.9.0. See licenses/. -->
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 15 16 3q2-2 5 1 1 2-1 4L8 20l-6 2zM14 6l4 4M4 15l4 5"/></symbol>
+  <symbol id="trail" viewBox="0 0 24 24"><circle cx="4" cy="18" r="2"/><path d="M6 18h10c5 0 5-7 0-7H9C4 11 4 5 9 5h10m-3-3 3 3-3 3"/></symbol>
+  <symbol id="note-arrow" viewBox="0 0 50 40"><path d="M47 36Q9 39 10 5M2 15Q8 6 11 3l9 11M12 5q1 22 21 28"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
   <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></symbol>
   <symbol id="arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol>

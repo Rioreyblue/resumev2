@@ -111,7 +111,8 @@
 
   // Terminal commands and tap shortcuts share a single command history.
   const commands = ['help', 'whoami', 'about', 'projects', 'project', 'skills', 'skill', 'ask',
-    'experience', 'education', 'contact', 'resume', 'goto', 'theme', 'history', 'clear', 'exit'];
+    'experience', 'education', 'contact', 'resume', 'goto', 'theme', 'history', 'clear', 'exit',
+    'neofetch', 'journey', 'favorites', 'coffee', 'credits'];
   const destinations = [...document.querySelectorAll('.navigations a')].map(a => a.hash.slice(1));
   const modes = ['light', 'dark', 'system'];
   const history = [];
@@ -139,10 +140,35 @@
           'about / whoami · experience · education · contact',
           'resume          Open the résumé PDF',
           'goto <section>  ' + destinations.join(', '),
-          'theme <mode>    ' + modes.join(', '),
+          'theme <mode>    ' + modes.join(', ') + ', random',
+          'neofetch · journey · favorites · coffee · credits',
           'history · clear · exit',
           'Tab completes a command. ↑ and ↓ recall earlier commands.'
         ].join('\n'));
+        break;
+      case 'neofetch':
+        print([
+          ' ___    rey@portfolio',
+          '| _ \\   Rey Francisco',
+          '|   /   Full-stack engineer',
+          '|_|_\\   PH · ' + document.querySelector('.ph-time').textContent,
+          '',
+          guide.skills.length + ' skills · ' + guide.projects.length + ' builds · ' + root.dataset.palette
+        ].join('\n'), 'accent');
+        break;
+      case 'journey':
+        execute('goto', 'experience');
+        break;
+      case 'favorites':
+        showReply({ text: 'My three picks. Tap one to see where I used it.',
+          prompts: ['React', 'FastAPI', 'Flutter'] });
+        break;
+      case 'coffee':
+        print('    ( (  )\n   .------.\n   | </>  |]\n   \\______/\n  ----------\nOne JavaScript, no frameworks.', 'accent');
+        break;
+      case 'credits':
+        showReply({ text: 'Built by Rey Francisco with HTML, CSS and JavaScript. Kanit type, Lucide and Remix icons. Hosted on GitHub Pages. Contact powered by Cloudflare and Resend.',
+          links: [['Source code', guide.github + '/resumev2']] });
         break;
       case 'whoami':
       case 'about':
@@ -204,7 +230,14 @@
         break;
       }
       case 'theme':
-        if (!modes.includes(arg.toLowerCase())) print('Try theme light, theme dark, or theme system.', 'error');
+        if (arg.toLowerCase() === 'random') {
+          const choices = swatches.filter(swatch => !swatch.checked);
+          const chosen = choices[Math.floor(Math.random() * choices.length)];
+          chosen.checked = true;
+          applyPalette(chosen);
+          savePreference('palette', chosen.value);
+          print('Palette switched to ' + chosen.title + '.', 'accent');
+        } else if (!modes.includes(arg.toLowerCase())) print('Try theme light, dark, system, or random.', 'error');
         else {
           window.applyTheme(arg.toLowerCase());
           print('Theme switched to ' + arg.toLowerCase() + '.', 'accent');
@@ -254,6 +287,7 @@
     ...commands,
     ...destinations.map(dest => 'goto ' + dest),
     ...modes.map(mode => 'theme ' + mode),
+    'theme random',
     ...guide.projects.map(project => 'project ' + project.title),
     ...guide.skills.map(skill => 'skill ' + skill.name)
   ];
