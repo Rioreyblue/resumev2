@@ -756,20 +756,38 @@
     </nav>
 
     <dialog id="portfolioSearch" aria-label="Portfolio search">
+        <div class="index-heading">
+            <h2>Rey’s <span>index<svg viewBox="0 0 100 14" aria-hidden="true"><path d="M2 10 Q40 0 97 4 Q60 5 19 13"/></svg></span></h2>
+            <img src="src/imgs/kurumi.png" width="460" height="460" alt="">
+            <svg class="index-rays" viewBox="0 0 32 36" aria-hidden="true"><path d="M26 14 22 2M17 20 5 11M14 29 3 31"/></svg>
+        </div>
+        <button class="search-close" type="button" aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#x"/></svg></button>
         <div class="search-bar">
             <svg class="icon" aria-hidden="true"><use href="src/icons.svg#search"/></svg>
             <input id="portfolioQuery" type="text" enterkeyhint="search" role="combobox" aria-label="Search portfolio"
                 aria-autocomplete="list" aria-controls="searchResults" aria-expanded="true" autocomplete="off"
-                autocapitalize="off" spellcheck="false" placeholder="Search projects, skills…" autofocus>
-            <button type="button" aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="src/icons.svg#x"/></svg></button>
+                autocapitalize="off" spellcheck="false" placeholder="Search my work…" autofocus>
+            <button class="search-clear" type="button" hidden>Clear</button>
         </div>
-        <p class="search-status" role="status"></p>
+        <div class="search-scopes" role="group" aria-label="Filter search">
+            <button type="button" data-scope="all" aria-pressed="true">All</button>
+            <button type="button" data-scope="project" aria-pressed="false">Projects</button>
+            <button type="button" data-scope="skill" aria-pressed="false">Skills</button>
+            <button type="button" data-scope="timeline" aria-pressed="false">Timeline</button>
+        </div>
         <ul id="searchResults" role="listbox" aria-label="Search results"></ul>
-        <p class="search-keys" aria-hidden="true">
-            <span><kbd>↑</kbd> <kbd>↓</kbd> Move</span>
-            <span><kbd>Enter</kbd> Open</span>
-            <span><kbd>Esc</kbd> Close</span>
-        </p>
+        <div class="search-empty" hidden>
+            <p>No matches here.</p>
+            <button type="button"></button>
+        </div>
+        <div class="search-footer">
+            <p class="search-status" role="status"></p>
+            <p class="search-keys" aria-hidden="true">
+                <span><kbd>↑</kbd> <kbd>↓</kbd> Move</span>
+                <span><kbd>Enter</kbd> Open</span>
+                <span><kbd>Esc</kbd> Close</span>
+            </p>
+        </div>
     </dialog>
 
     <dialog class="case-study" id="caseStudy" aria-labelledby="studyTitle">
