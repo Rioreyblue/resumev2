@@ -72,6 +72,8 @@ header .header-actions .theme-tooltip button,
 header .header-actions .header-icon-btn,
 header .navigations > li,
 header .nav-footer .social-links > li,
+header .nav-footer .dev-status > strong,
+header .nav-footer .dev-status > p,
 header .nav-footer > span,
 header .nav-footer .description {
     opacity: 0;                                     
@@ -101,9 +103,11 @@ header .nav-footer .social-links > li:nth-child(2) { animation-delay: 0.84s; }
 header .nav-footer .social-links > li:nth-child(3) { animation-delay: 0.90s; }
 header .nav-footer .social-links > li:nth-child(4) { animation-delay: 0.96s; }
 
-header .nav-footer > span                          { animation-delay: 1.02s; }
-header .nav-footer .description                    { animation-delay: 1.08s; }
-header .nav-footer .credits                        { animation-delay: 1.14s; }
+header .nav-footer .dev-status > strong            { animation-delay: 1.02s; }
+header .nav-footer .dev-status > p                 { animation-delay: 1.08s; }
+header .nav-footer > span                          { animation-delay: 1.14s; }
+header .nav-footer .description                    { animation-delay: 1.20s; }
+header .nav-footer .credits                        { animation-delay: 1.26s; }
 
 header .author {
     border-bottom: solid .5px var(--border); /* CHANGED: use theme token */
