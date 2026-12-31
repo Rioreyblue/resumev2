@@ -370,17 +370,22 @@ header .nav-footer .social-links{
 }
 .intro-container .right-section .greet,
 .intro-container .right-section .quotes,
-.intro-container .right-section .intro-btn > *{
+.intro-container .right-section .quote-toggle,
+.intro-container .right-section .intro-btn > *,
+.intro-container .right-section .tour-start
+
+{
     opacity: 0;
     animation: fadeOut .5s ease-in-out forwards;
 }
 .intro-container .right-section .greet {animation-delay: 0s;}
 .intro-container .right-section .quotes {animation-delay: .1s;}
-.intro-container .right-section .intro-btn div:nth-child(1) { animation-delay: .20s; }
-.intro-container .right-section .intro-btn div:nth-child(2) { animation-delay: .25s; }
-.intro-container .right-section .intro-btn div:nth-child(3) { animation-delay: .30s; }
-.intro-container .right-section .intro-btn div:nth-child(4) { animation-delay: .35s; }
-.intro-container .right-section .intro-btn div:nth-child(5) { animation-delay: .40s; }
+.intro-container .right-section .quote-toggle {animation-delay: .20s;}
+.intro-container .right-section .intro-btn div:nth-child(1) { animation-delay: .25s; }
+.intro-container .right-section .intro-btn div:nth-child(2) { animation-delay: .30s; }
+.intro-container .right-section .intro-btn div:nth-child(3) { animation-delay: .35s; }
+.intro-container .right-section .intro-btn div:nth-child(4) { animation-delay: .40s; }
+.intro-container .right-section .intro-btn div:nth-child(5) { animation-delay: .45s; }
 .intro-btn .action-btn :is(a,button)::after {
     content: attr(aria-label);
     position: absolute;
@@ -401,7 +406,9 @@ header .nav-footer .social-links{
 .intro-btn .action-btn svg { width: 1.5rem; height: 1.5rem; }
 .intro-btn .action-btn:focus-within { z-index: 2; }
 
-.intro-container .right-section .intro-btn .palette-picker { animation-delay: .45s; }
+.intro-container .right-section .intro-btn .palette-picker { animation-delay: .50s; }
+.intro-container .right-section .tour-start { animation-delay: .55s; }
+
 
 .intro-container .right-section {
     position: relative; /* CHANGED: keep text and buttons above decorative triangles */
