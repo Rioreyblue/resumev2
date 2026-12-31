@@ -5,9 +5,25 @@ const sections = [...document.querySelectorAll('main > section[id], main > div[i
 const links = document.querySelectorAll('.navigations a');
 let currentSection;
 
+// Anchor one progress line to the sidebar edge or the active sticky header.
+const mobileNav = window.matchMedia('(max-width: 640px)');
+const sidebar = window.matchMedia('(min-width: 1025px)');
+const navMenu = document.getElementById('navMenu');
+const progressLine = document.createElement('div');
+progressLine.className = 'reading-progress';
+progressLine.setAttribute('aria-hidden', 'true');
+
+function placeProgress() {
+  const parent = sidebar.matches ? document.body :
+    mobileNav.matches ? document.querySelector('.header-mobile') : navMenu;
+  parent.append(progressLine);
+  updateActiveNav();
+}
+
 function updateActiveNav() {
   const triggerY = window.innerHeight * 0.35;
-  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  const range = document.documentElement.scrollHeight - window.innerHeight;
+  const atBottom = window.scrollY >= range - 4;
 
   let activeId = sections[0]?.id;
   if (atBottom) {
@@ -19,6 +35,9 @@ function updateActiveNav() {
     }
   }
 
+  const progress = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0;
+  progressLine.style.transform = sidebar.matches ? `scaleY(${progress})` : `scaleX(${progress})`;
+
   if (activeId === currentSection) return;
   currentSection = activeId;
   links.forEach(link => {
@@ -27,6 +46,9 @@ function updateActiveNav() {
   });
 }
 
+placeProgress();
+sidebar.addEventListener('change', placeProgress);
+mobileNav.addEventListener('change', placeProgress);
 window.addEventListener('scroll', updateActiveNav, { passive: true });
 window.addEventListener('resize', updateActiveNav, { passive: true });
 // Wait for layout and refresh when fonts or skill examples change section heights.
@@ -139,7 +161,6 @@ const revealObserver = new IntersectionObserver(entries => {
     el.classList.add('in-view');
     el.addEventListener('transitionend', () => {
       el.style.removeProperty('--reveal-delay');
-      el.style.willChange = 'auto';
     }, { once: true });
     revealObserver.unobserve(el);
   });
@@ -148,9 +169,7 @@ const revealObserver = new IntersectionObserver(entries => {
 revealEls.forEach(el => revealObserver.observe(el));
 
 // Mobile drawer stays out of the tab order whenever it is offscreen.
-const mobileNav = window.matchMedia('(max-width: 640px)');
 const navToggle = document.getElementById('toggleAbsolute');
-const navMenu = document.getElementById('navMenu');
 const mainContent = document.querySelector('main');
 const skipLink = document.querySelector('.skip-link');
 
@@ -197,4 +216,10 @@ function portfolioIcon(name) {
   svg.setAttribute('aria-hidden', 'true');
   svg.append(use);
   return svg;
+}
+
+function setCopyFeedback(button, copied) {
+  const icon = button.querySelector('svg');
+  icon.querySelector('use').setAttribute('href', copied ? 'src/icons.svg#check' : 'src/icons.svg#copy');
+  icon.classList.toggle('success-check', copied);
 }

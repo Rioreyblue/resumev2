@@ -138,6 +138,7 @@ const caseStudies = (() => {
 
   function resetCopy() {
     clearTimeout(copyTimer);
+    setCopyFeedback(copy, false);
     copyLabel.textContent = 'Copy link';
     studyUrl.hidden = true;
   }
@@ -150,6 +151,7 @@ const caseStudies = (() => {
     try {
       await navigator.clipboard.writeText(url.href);
       if (!dialog.open || dialog.dataset.project !== key) return;
+      setCopyFeedback(copy, true);
       copyLabel.textContent = 'Copied!';
       copyTimer = setTimeout(resetCopy, 2400);
     } catch {

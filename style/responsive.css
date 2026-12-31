@@ -152,7 +152,7 @@
         min-height: 2.6rem;
         border-radius: .55rem;
     }
-    header .navigations a:is(:hover, [aria-current]) { background: var(--bg-nav-active); }
+    header .navigations a:is(:focus-visible, [aria-current]) { background: var(--bg-nav-active); }
     .intro-container { min-height: min(75dvh, 34rem); }
 }
 @media (min-width: 960px) and (max-width: 1024px) {

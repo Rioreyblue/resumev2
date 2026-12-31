@@ -10,6 +10,7 @@ ul{
     list-style: none;
 }
 body{
+    --sidebar-width: calc(190px + 3rem);
     box-sizing: border-box;
     font-family: "Kanit", sans-serif;
     color: var(--text-primary); /* CHANGED: use theme tokens from constants.css */
@@ -26,9 +27,24 @@ body{
 }
 main{
     /* Center the page in the space beside the fixed 238px sidebar. */
-    --gutter: max(4dvw, (100% - 238px - 69rem) / 2);
-    padding-inline: calc(238px + var(--gutter)) var(--gutter);
+    --gutter: max(4dvw, (100% - var(--sidebar-width) - 69rem) / 2);
+    padding-inline: calc(var(--sidebar-width) + var(--gutter)) var(--gutter);
     overflow-x: clip; /* CHANGED: clip tilted card overhang here instead of html/body to preserve fixed drawer & sticky */
+}
+.reading-progress {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: top left;
+    pointer-events: none;
+}
+body > .reading-progress {
+    position: fixed;
+    inset: 0 auto 0 var(--sidebar-width);
+    width: 2px;
+    height: auto;
+    z-index: 11;
 }
 header{
     display: flex;
@@ -39,7 +55,7 @@ header{
     backdrop-filter: blur(10px);
     z-index: 10;
     position: fixed;
-    width: 190px;
+    width: calc(var(--sidebar-width) - 3rem);
     height: calc(100dvh - 3rem);
     left: 0;
     top: 0;
@@ -60,7 +76,6 @@ header .nav-footer > span,
 header .nav-footer .description {
     opacity: 0;                                     
     animation: fadeOut .5s ease-in-out both;          
-    will-change: transform, opacity, filter;
 }
 
 header .author .name                                   { animation-delay: 0.00s; }
@@ -190,14 +205,31 @@ header .navigations svg {
     padding: .3rem;
     border-radius: .3rem;
 }
-header .navigations a:is(:hover, [aria-current]) {
+header .navigations a:is(:focus-visible, [aria-current]) {
     color: var(--accent-text);
 }
-header .navigations a:is(:hover, [aria-current]) svg {
+header .navigations a:is(:focus-visible, [aria-current]) svg {
     background-color: var(--bg-nav-active);
 }
 header .navigations a[aria-current] {
     font-weight: 600;
+}
+.navigations a span { position: relative; }
+.navigations a span::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .2s ease-out;
+}
+.navigations a:is([aria-current], :focus-visible) span::after { transform: scaleX(1); }
+@media (hover: hover) {
+    header .navigations a:hover { color: var(--accent-text); }
+    header .navigations a:hover svg { background-color: var(--bg-nav-active); }
 }
 .nav-footer .credits span {
     color: var(--accent);
@@ -210,8 +242,7 @@ header .nav-footer{
     gap: .5rem;
 }
 .nav-footer .social-links li a{
-    display: inline-block; 
-    transition: all 0.2s ;
+    display: inline-block;
     position: relative;
 }
 .nav-footer .social-links li a::before{
@@ -224,12 +255,9 @@ header .nav-footer{
     z-index: -1;
     border: solid 1.5px var(--bg-surface); /* CHANGED: use theme token */
     border-radius: .4rem;
-    transform: rotate(-3.5deg);
+    transform: rotate(var(--tilt, -3.5deg));
     box-shadow: 0 8px 15px rgba(0,0,0,.1);
     background: rgba(0,0,0,0);
-}
-.nav-footer .social-links li:hover a{
-    transform: scale(1.1);
 }
 .nav-footer .social-links li a i{
     height: 2rem;
@@ -438,7 +466,7 @@ header .nav-footer .social-links{
     position: absolute;
     border: 1px solid var(--bg-surface); /* CHANGED: use theme token */
     border-radius: .4rem;
-    transform: rotate(-3.5deg);
+    transform: rotate(var(--tilt, -3.5deg));
     top: -2%;
     left: 2%;
     z-index: -1; /* CHANGED: keep outline behind button fill */
@@ -446,7 +474,6 @@ header .nav-footer .social-links{
 .intro-container .right-section .intro-btn :is(a,button){
     text-decoration: none;
     color: var(--text-on-surface); /* CHANGED: use theme token */
-    transition: all 0.2s ;
 }
 .intro-container .right-section .intro-btn .project-btn a{
     background-color: var(--accent); /* CHANGED: use theme token */
@@ -466,13 +493,10 @@ header .nav-footer .social-links{
     left: -3px;
     top: 0;
     z-index: -1;
-    transform: rotate(-3.5deg);
+    transform: rotate(var(--tilt, -3.5deg));
     border: solid 1px var(--accent); /* CHANGED: use theme token */
     border-radius: .4rem;
 
-}
-.intro-container .right-section .intro-btn :is(a,button):hover{
-    transform: scale(1.1);
 }
 
 .palette-picker {
@@ -676,12 +700,6 @@ header .nav-footer .social-links{
     border-radius: .4rem;
     position: relative;
 }
-.f-btn .take-a-look a:hover, .f-btn .circle-code:hover{
-    transform: scale(1.1);
-}
-.f-btn .take-a-look a, .f-btn .circle-code{
-    transition: all .2s ease;
-}
 .f-btn .take-a-look a::before{
     content: "";
     border: solid 1px var(--accent); /* CHANGED: use theme token */
@@ -690,7 +708,7 @@ header .nav-footer .social-links{
     height: 100%;
     width: 100%;
     left: -3px;
-    transform: rotate(-3deg);
+    transform: rotate(var(--tilt, -3deg));
     z-index: -1; /* CHANGED: keep outline behind button fill */
 }
 /* global-3 */

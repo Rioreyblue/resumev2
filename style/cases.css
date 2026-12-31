@@ -65,7 +65,14 @@
     font-weight: 500;
     transition: background-color .15s, transform .15s;
 }
-.preview button:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: no-preference) {
+    .preview button:active { transform: scale(.97); }
+    @media (hover: hover) and (pointer: fine) {
+        .featured .preview { transition: transform .24s ease-out; }
+        .featured:hover .preview { transform: scale(1.018); }
+        .preview button:hover:not(:active) { transform: translateY(-2px); }
+    }
+}
 .preview button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
 .payroll button:focus-visible, .lodging button:focus-visible { outline-color: #132942; }
 .preview small { font-size: .8em; font-weight: 400; }

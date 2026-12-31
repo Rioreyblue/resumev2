@@ -127,7 +127,6 @@ header .name:hover, .header-mobile .name:hover strong { color: var(--accent-text
     transition:
         opacity var(--reveal-duration) ease var(--reveal-delay),
         transform var(--reveal-duration) var(--reveal-ease) var(--reveal-delay);
-    will-change: opacity, transform;
 }
 
 .reveal.in-view {
@@ -135,11 +134,37 @@ header .name:hover, .header-mobile .name:hover strong { color: var(--accent-text
     transform: translateY(0);
 }
 
-/* ADDED: Shared hover lift for .box cards (replaces duplicate rules in projects.css & experience.css) */
-.box.reveal.in-view:hover {
-    --reveal-duration: .2s;
-    --reveal-delay: 0ms;
-    transform: translateY(-4px);
+/* The tilted outlines follow their controls without moving surrounding content. */
+@media (prefers-reduced-motion: no-preference) {
+    :is(.intro-btn a, .intro-btn button, .take-a-look a, .circle-code a, .social-links a, .contact-submit),
+    :is(.intro-btn a, .intro-btn button, .take-a-look a, .social-links a, .contact-submit)::before {
+        transition: transform .18s ease-out;
+    }
+    @media (hover: hover) and (pointer: fine) {
+        :is(.intro-btn a, .intro-btn button, .take-a-look a, .circle-code a, .social-links a, .contact-submit):not(:disabled):hover {
+            --tilt: 0deg;
+            transform: translateY(-3px);
+        }
+        .box.reveal.in-view:hover {
+            --reveal-duration: .2s;
+            --reveal-delay: 0ms;
+            transform: translateY(-4px);
+        }
+    }
+    :is(.intro-btn a, .intro-btn button, .take-a-look a, .circle-code a, .social-links a, .contact-submit):not(:disabled):active {
+        --tilt: 0deg;
+        transform: translateY(1px) scale(.97);
+        transition-duration: .09s;
+    }
+    .success-check { animation: confirm-action .24s ease-out; }
+}
+.success-check {
+    color: var(--accent-text);
+    stroke-width: 3;
+}
+@keyframes confirm-action {
+    from { opacity: 0; transform: scale(.55) rotate(-12deg); }
+    70% { transform: scale(1.12); }
 }
 
 @media (prefers-reduced-motion: reduce) {

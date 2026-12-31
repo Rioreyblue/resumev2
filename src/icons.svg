@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <!-- Lucide 1.96.0 and Remix Icon 4.9.0. See licenses/. -->
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
   <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></symbol>
   <symbol id="arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol>
   <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol>

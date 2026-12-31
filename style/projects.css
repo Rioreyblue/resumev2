@@ -25,6 +25,11 @@
 }
 .project-wrapper .project-platform { margin-right: auto; }
 .project-wrapper .general-title { line-height: 1.22; text-wrap: balance; }
+.project-wrapper .box::before { transition: border-color .18s ease; }
+.project-wrapper .box:focus-within::before { border-color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+    .project-wrapper .box:hover::before { border-color: var(--accent); }
+}
 .project-wrapper .circle-code a:is(:hover, :focus-visible) {
     color: var(--text-on-accent);
     background-color: var(--accent);

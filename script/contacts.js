@@ -20,15 +20,20 @@ function updateCount() {
 }
 
 copyButton.addEventListener('click', async () => {
+  setCopyFeedback(copyButton, false);
   try {
     await navigator.clipboard.writeText(emailLink.textContent.trim());
+    setCopyFeedback(copyButton, true);
     copyStatus.textContent = 'Email copied!';
   } catch {
     window.getSelection().selectAllChildren(emailLink);
     copyStatus.textContent = 'Address selected. Use Copy to save it.';
   }
   clearTimeout(copyTimer);
-  copyTimer = setTimeout(() => { copyStatus.textContent = ''; }, 3000);
+  copyTimer = setTimeout(() => {
+    setCopyFeedback(copyButton, false);
+    copyStatus.textContent = '';
+  }, 3000);
 });
 
 function selectService(value) {
@@ -167,7 +172,9 @@ contactForm.addEventListener('submit', async event => {
       contactForm.reset();
       updateCount();
       selectService('');
-      contactStatus.textContent = 'Message sent. Thanks for getting in touch!';
+      const check = portfolioIcon('check');
+      check.classList.add('success-check');
+      contactStatus.replaceChildren(check, 'Message sent. Thanks for getting in touch!');
     } else {
       contactStatus.textContent = 'Couldn’t send your message. Try again or email me directly.';
     }
